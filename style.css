@@ -297,3 +297,7 @@ html{scroll-padding-top:100px}
 .command-close{width:36px;height:36px;flex:0 0 auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font-size:1.35rem;line-height:1;cursor:pointer;display:grid;place-items:center}
 .command-close:hover{border-color:color-mix(in srgb,var(--cyan) 35%,var(--line));color:var(--cyan)}
 @media(max-width:560px){.command-input-row{gap:8px;padding:13px}.command-close{width:40px;height:40px}}
+
+/* Project filter count badges */
+.filter-count{display:inline-flex;align-items:center;justify-content:center;min-width:1.4em;height:1.4em;padding:0 .35em;border-radius:999px;background:var(--bg2);font:500 .65rem "DM Mono";line-height:1}
+.filter.active .filter-count{background:rgba(103,229,236,.13);opacity:1}
