@@ -220,3 +220,24 @@ body.modal-open{overflow:hidden}
  #projectsGrid .project-card{border-radius:18px}
 }
 @media(prefers-reduced-motion:reduce){#projectsGrid .project-card{transition:none}#projectsGrid .project-card:hover{transform:none;box-shadow:none}}
+
+/* Project modal — compact case-study reading experience */
+.project-modal{width:min(760px,calc(100vw - 30px));padding:clamp(24px,4vw,42px);border:1px solid color-mix(in srgb,var(--cyan) 20%,var(--line));border-radius:24px;background:var(--surface);box-shadow:0 30px 100px rgba(0,0,0,.42)}
+.project-modal .modal-label{display:flex;align-items:center;gap:10px;color:var(--cyan);font:700 .64rem "DM Mono";letter-spacing:.18em}
+.project-modal .modal-label:before{content:"";width:22px;height:1px;background:currentColor}
+.project-modal h2{font-size:clamp(1.65rem,4vw,2.5rem);line-height:1.13;letter-spacing:-.055em;margin:13px 42px 13px 0}
+#modalDescription{max-width:650px;font-size:.91rem;line-height:1.82;color:var(--muted);margin-bottom:20px}
+#modalStory{counter-reset:story;gap:12px}
+#modalStory .modal-story-item{counter-increment:story;position:relative;min-height:118px;padding:17px 17px 17px 46px;border-radius:15px;background:color-mix(in srgb,var(--bg2) 64%,transparent);transition:border-color .2s,transform .2s}
+#modalStory .modal-story-item:before{content:"0" counter(story);position:absolute;left:16px;top:17px;color:var(--cyan);font:700 .62rem "DM Mono";opacity:.8}
+#modalStory .modal-story-item:hover{border-color:color-mix(in srgb,var(--cyan) 30%,var(--line));transform:translateY(-2px)}
+#modalStory .modal-story-item h3{font-size:.64rem;letter-spacing:.13em;margin-bottom:8px}
+#modalStory .modal-story-item p{font-size:.76rem;line-height:1.7}
+#modalTech{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+#modalTech span{font-size:.7rem;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 55%,transparent)}
+#modalActions{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px;padding-top:20px;border-top:1px solid var(--line)}
+#modalActions a{display:inline-flex;align-items:center;gap:7px;padding:11px 15px;border-radius:11px;border:1px solid color-mix(in srgb,var(--cyan) 26%,var(--line));background:color-mix(in srgb,var(--cyan) 7%,var(--surface));font-weight:750;font-size:.78rem;text-decoration:none;transition:transform .2s,background .2s}
+#modalActions a:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--cyan) 12%,var(--surface))}
+.modal-close{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-size:1.3rem}
+@media(max-width:560px){.project-modal{padding:23px 18px;border-radius:18px}#modalStory{grid-template-columns:1fr}#modalStory .modal-story-item{min-height:unset}}
+@media(prefers-reduced-motion:reduce){#modalStory .modal-story-item,#modalActions a{transition:none!important}#modalStory .modal-story-item:hover,#modalActions a:hover{transform:none}}
