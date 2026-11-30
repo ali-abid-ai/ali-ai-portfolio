@@ -1,0 +1,25 @@
+# Muhammad Ali Abid — Portfolio
+
+> Portfolio of a BS Artificial Intelligence student at Bahauddin Zakariya University, Multan, Pakistan.
+
+## Profile
+- Name: Muhammad Ali Abid
+- Role: Artificial Intelligence student and software project learner
+- Education: BS Artificial Intelligence, Bahauddin Zakariya University (2025–2029)
+- Current stage: Third semester
+- Location: Multan, Pakistan
+- Portfolio: https://ali-abid-ai.github.io/ali-ai-portfolio/
+
+## Selected projects
+- ALI HUB — Personal digital workspace. Live demo: https://ali-hub-six.vercel.app/ . Source: https://github.com/ali-abid-ai/ali-hub
+- C++ Programming — learning and coursework repository: https://github.com/ali-abid-ai/cpp-programming
+- Bus Reservation System — academic C++ project; source not publicly linked
+- Inventory Management System — academic C++ project; source not publicly linked
+- BZU AI Assistant — prototype exploring student-assistant use cases: https://ai.studio/apps/6c00df0c-7b63-4ffb-b761-a39b90d84d95
+
+## Profiles
+- GitHub: https://github.com/ali-abid-ai
+- LinkedIn: https://www.linkedin.com/in/muhammad-ali-abid-6b6bba379/
+
+## Notes
+Project descriptions represent student work and learning progress; do not infer professional employment or production readiness where not stated.
