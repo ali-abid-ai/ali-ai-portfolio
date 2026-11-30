@@ -4,191 +4,105 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080d18">
-  <meta name="description" content="Muhammad Ali Abid is a BS Artificial Intelligence student at Bahauddin Zakariya University, exploring C++, software development, and practical AI.">
+  <meta name="description" content="Muhammad Ali Abid — Artificial Intelligence student at BZU Multan. Explore projects in software, programming, and practical AI.">
   <meta name="author" content="Muhammad Ali Abid">
-  <meta property="og:title" content="Muhammad Ali Abid | AI Student & Developer">
-  <meta property="og:description" content="Where problem-solving meets intelligent technology. Explore my learning journey and projects.">
+  <meta property="og:title" content="Muhammad Ali Abid — AI Student & Builder">
+  <meta property="og:description" content="A student portfolio featuring projects, technical learning, and a journey into Artificial Intelligence.">
   <meta property="og:type" content="website">
-  <title>Muhammad Ali Abid | AI Student & Developer</title>
+  <meta property="og:url" content="https://ali-abid-ai.github.io/ali-ai-portfolio/">
+  <title>Muhammad Ali Abid — AI Student & Builder</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Muhammad Ali Abid home">MA<span>.</span></a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <a class="brand" href="#home" aria-label="Muhammad Ali Abid home"><span class="brand-mark">M</span><span>ALI<span class="brand-dot">.</span></span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
       <div class="nav-links" id="navLinks">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#journey">Journey</a>
-        <a href="#contact">Contact</a>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">☼</button>
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Toggle theme"><span class="theme-icon">☼</span></button>
       </div>
     </nav>
   </header>
-
   <main id="main">
     <section class="hero container" id="home">
       <div class="hero-copy reveal">
         <p class="eyebrow"><span class="status-dot"></span> BS Artificial Intelligence · BZU Multan</p>
-        <p class="intro-label">Hello, I'm</p>
-        <h1>Muhammad Ali<br><span class="gradient-text">Abid.</span></h1>
-        <p class="hero-role">Aspiring <span id="roleText">AI Engineer</span><span class="typing-cursor" aria-hidden="true"></span></p>
-        <p class="hero-description">I’m a BS Artificial Intelligence student who enjoys turning ideas into working software. I combine curiosity, problem-solving, and hands-on learning to build practical projects while developing a strong foundation for a future in AI.</p>
+        <p class="intro-label">Hello, I’m</p>
+        <h1>Muhammad Ali<br><span class="gradient-text">Abid<span class="hero-period">.</span></span></h1>
+        <p class="hero-role"><span class="role-prefix">Aspiring</span> <span id="roleText">AI Engineer</span><span class="typing-cursor" aria-hidden="true"></span></p>
+        <p class="hero-description">I’m an AI student who learns by building. I enjoy solving problems, exploring how software works, and turning concepts from class into practical projects.</p>
         <div class="button-row">
-          <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
-          <a class="button button-quiet" href="https://www.linkedin.com/in/muhammad-ali-abid-6b6bba379/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+          <a class="button button-primary" href="#projects">Explore projects <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="https://www.linkedin.com/in/muhammad-ali-abid-6b6bba379/" target="_blank" rel="noopener noreferrer">Let’s connect</a>
         </div>
-        <div class="social-links" aria-label="Social profiles">
-          <a href="https://github.com/ali-abid-ai" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/muhammad-ali-abid-6b6bba379/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        </div>
+        <div class="social-links"><a href="https://github.com/ali-abid-ai" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a href="https://www.linkedin.com/in/muhammad-ali-abid-6b6bba379/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a></div>
+        <div class="hero-scroll-hint"><span class="scroll-line"></span> Scroll to explore</div>
       </div>
       <div class="hero-visual reveal">
-        <div class="visual-glow"></div>
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="profile-card">
-          <img src="assets/profile.jpg" alt="Portrait of Muhammad Ali Abid" width="420" height="560">
-          <div class="profile-card-caption"><span class="caption-dot"></span><span>Learning · Building · Improving</span></div>
-        </div>
-        <div class="floating-note note-top"><span class="note-symbol">⌘</span><span><strong>C++</strong><small>Programming</small></span></div>
-        <div class="floating-note note-bottom"><span class="note-symbol">✳</span><span><strong>Artificial Intelligence</strong><small>My field of study</small></span></div>
+        <div class="visual-grid" aria-hidden="true"></div><div class="visual-glow"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="profile-card"><img src="assets/profile.jpg" alt="Portrait of Muhammad Ali Abid" width="420" height="560"><div class="profile-card-caption"><span class="caption-dot"></span><span>Curious mind. Builder’s mindset.</span></div></div>
+        <div class="floating-note note-top"><span class="note-symbol">01</span><span><strong>Problem solving</strong><small>Think · Learn · Iterate</small></span></div>
+        <div class="floating-note note-bottom"><span class="note-symbol">AI</span><span><strong>Artificial Intelligence</strong><small>My field of study</small></span></div>
+        <div class="orbit-label orbit-label-a">C++ / DSA</div><div class="orbit-label orbit-label-b">BUILD • LEARN</div>
       </div>
     </section>
-
-    <section class="highlight-strip container" aria-label="Portfolio highlights">
-      <article class="highlight-item"><span class="highlight-number">03</span><span class="highlight-label">Current semester</span><strong>AI student at BZU</strong></article>
-      <article class="highlight-item"><span class="highlight-number">05</span><span class="highlight-label">Project showcases</span><strong>Learning by building</strong></article>
-      <article class="highlight-item"><span class="highlight-number">01</span><span class="highlight-label">Live full-stack project</span><strong>ALI HUB</strong></article>
+    <section class="stats container reveal" aria-label="Portfolio summary">
+      <div class="stat"><strong>BS AI</strong><span>Degree in progress</span></div><div class="stat"><strong>03</strong><span>Current semester</span></div><div class="stat"><strong>05</strong><span>Projects & prototypes</span></div><div class="stat"><strong>∞</strong><span>Curiosity to learn</span></div>
     </section>
-
-
     <section class="section" id="about">
       <div class="container">
-        <div class="section-heading reveal"><p class="section-kicker">01 / About</p><h2>Curiosity turns into<br><span class="gradient-text">things worth building.</span></h2><p class="section-lead">I’m learning how thoughtful software and intelligent systems can solve practical problems.</p></div>
+        <div class="section-heading reveal"><p class="section-kicker">01 / About me</p><h2>Learning today.<br><span class="gradient-text">Building for tomorrow.</span></h2><p class="section-lead">I’m developing the fundamentals to create thoughtful software and eventually build useful intelligent systems.</p></div>
         <div class="about-layout">
-          <article class="surface about-main reveal">
-            <h3>A student who enjoys building and understanding how things work.</h3>
-            <p>I’m pursuing a BS in Artificial Intelligence at Bahauddin Zakariya University, Multan. My current focus is programming, C++, object-oriented programming, data structures, algorithms, databases, and AI foundations.</p>
-            <p>I learn best by building: exploring a concept, applying it in a project, and improving the result. I’m especially interested in practical software, AI-powered tools, and creating technology that makes everyday work easier.</p>
-          </article>
-          <aside class="surface quick-facts reveal" aria-label="Quick facts">
-            <div class="fact-row"><span>Focus</span><strong>Artificial Intelligence</strong></div>
-            <div class="fact-row"><span>University</span><strong>BZU, Multan</strong></div>
-            <div class="fact-row"><span>Current semester</span><strong>3rd Semester</strong></div>
-            <div class="fact-row"><span>Session</span><strong>2025–2029</strong></div>
-            <div class="fact-row"><span>Location</span><strong>Multan, Pakistan</strong></div>
-          </aside>
+          <article class="surface about-main reveal"><div class="about-icon">✦</div><h3>From classroom concepts to real projects.</h3><p>I’m pursuing a BS in Artificial Intelligence at Bahauddin Zakariya University, Multan. My current studies include programming, C++, object-oriented programming, data structures, algorithms, databases, and AI foundations.</p><p>What motivates me most is making an idea work: understanding the problem, learning what I need, building a solution, and improving it. I’m interested in software, practical AI, and technology that makes everyday tasks easier.</p><p class="about-signature">Currently learning, always improving. <span>— Ali</span></p></article>
+          <aside class="surface quick-facts reveal" aria-label="Profile details"><p class="facts-heading">A quick snapshot</p><div class="fact-row"><span>Field</span><strong>Artificial Intelligence</strong></div><div class="fact-row"><span>University</span><strong>BZU · Multan</strong></div><div class="fact-row"><span>Semester</span><strong>03 / 08</strong></div><div class="fact-row"><span>Academic session</span><strong>2025–2029</strong></div><div class="fact-row"><span>Based in</span><strong>Pakistan</strong></div><div class="fact-row"><span>Current focus</span><strong>Programming & AI</strong></div></aside>
         </div>
       </div>
     </section>
-
     <section class="section section-alt" id="skills">
       <div class="container">
-        <div class="section-heading reveal"><p class="section-kicker">02 / Skills</p><h2>My learning toolkit.</h2><p class="section-lead">An honest snapshot of the concepts and tools I’m studying and practising. No artificial proficiency scores.</p></div>
+        <div class="section-heading reveal"><p class="section-kicker">02 / Skills & interests</p><h2>Tools I use.<br><span class="gradient-text">Concepts I explore.</span></h2><p class="section-lead">An honest snapshot of my current learning. I focus on fundamentals and practice rather than inflated proficiency labels.</p></div>
         <div class="skills-grid">
-          <article class="surface skill-card reveal"><span class="skill-icon">C++</span><h3>Programming</h3><p>C++ fundamentals, control flow, functions, arrays, and problem-solving practice.</p><div class="skill-tags"><span>C++</span><span>Programming Logic</span></div></article>
-          <article class="surface skill-card reveal"><span class="skill-icon">DS</span><h3>Data Structures</h3><p>Learning how data is organized, stored, and accessed in common structures.</p><div class="skill-tags"><span>Linked Lists</span><span>Stacks & Queues</span><span>Trees</span></div></article>
-          <article class="surface skill-card reveal"><span class="skill-icon">A↗</span><h3>Algorithms</h3><p>Building problem-solving foundations and understanding algorithm efficiency.</p><div class="skill-tags"><span>Searching</span><span>Sorting</span><span>Complexity</span></div></article>
-          <article class="surface skill-card reveal"><span class="skill-icon">AI</span><h3>Artificial Intelligence</h3><p>Exploring AI concepts, search strategies, and practical AI applications.</p><div class="skill-tags"><span>AI Foundations</span><span>Informed Search</span></div></article>
-          <article class="surface skill-card reveal"><span class="skill-icon">DB</span><h3>Databases</h3><p>Studying database concepts, relational design, and SQL practice.</p><div class="skill-tags"><span>DBMS</span><span>SQL</span><span>ER Modelling</span></div></article>
-          <article class="surface skill-card reveal"><span class="skill-icon">UI</span><h3>Web & Productivity</h3><p>Learning the structure of web pages and using productivity tools for academic work.</p><div class="skill-tags"><span>HTML</span><span>CSS</span><span>Word</span><span>Excel</span></div></article>
+          <article class="surface skill-card reveal"><div class="skill-card-top"><span class="skill-icon">C++</span><span class="skill-number">01</span></div><h3>Programming</h3><p>Writing programs, structuring logic, and solving problems through practice.</p><div class="skill-tags"><span>C++</span><span>Functions</span><span>Arrays</span><span>OOP</span></div></article>
+          <article class="surface skill-card reveal"><div class="skill-card-top"><span class="skill-icon">DS</span><span class="skill-number">02</span></div><h3>Data Structures</h3><p>Learning how to organize information and understand operations and trade-offs.</p><div class="skill-tags"><span>Linked Lists</span><span>Stacks</span><span>Queues</span><span>Trees</span></div></article>
+          <article class="surface skill-card reveal"><div class="skill-card-top"><span class="skill-icon">A↗</span><span class="skill-number">03</span></div><h3>Algorithms</h3><p>Building a foundation in algorithmic thinking and efficiency.</p><div class="skill-tags"><span>Search</span><span>Sort</span><span>Complexity</span><span>Problem solving</span></div></article>
+          <article class="surface skill-card reveal"><div class="skill-card-top"><span class="skill-icon">AI</span><span class="skill-number">04</span></div><h3>Artificial Intelligence</h3><p>Exploring AI concepts, search strategies, and applied AI experiences.</p><div class="skill-tags"><span>AI foundations</span><span>Search</span><span>Generative AI</span></div></article>
+          <article class="surface skill-card reveal"><div class="skill-card-top"><span class="skill-icon">DB</span><span class="skill-number">05</span></div><h3>Database systems</h3><p>Learning relational thinking, data models, and database operations.</p><div class="skill-tags"><span>DBMS</span><span>SQL</span><span>ER modelling</span></div></article>
+          <article class="surface skill-card reveal"><div class="skill-card-top"><span class="skill-icon">WEB</span><span class="skill-number">06</span></div><h3>Web & productivity</h3><p>Creating web pages and using productivity tools for academic projects.</p><div class="skill-tags"><span>HTML</span><span>CSS</span><span>JavaScript basics</span><span>Office</span></div></article>
         </div>
+        <div class="learning-note reveal"><span class="learning-note-icon">↗</span><p><strong>My approach:</strong> learn a concept, practise it, apply it in a project, and document what I discover.</p></div>
       </div>
     </section>
-
     <section class="section" id="projects">
       <div class="container">
-        <div class="section-heading reveal"><p class="section-kicker">03 / Projects</p><h2>Learning through<br><span class="gradient-text">real work.</span></h2><p class="section-lead">Coursework and personal experiments that help me turn concepts into practice.</p></div>
+        <div class="section-heading reveal"><p class="section-kicker">03 / Selected work</p><h2>Ideas, experiments<br><span class="gradient-text">and things I’ve built.</span></h2><p class="section-lead">A mix of personal development, academic work, and prototypes. Each project represents a step in learning through implementation.</p></div>
         <div class="projects-grid">
-          <article class="surface project-card featured reveal">
-            <div class="project-topline"><span class="project-icon">⌘</span><span class="project-label">Ongoing learning repository</span></div>
-            <h3>C++ Programming</h3>
-            <p>A topic-wise repository for C++ practice, university exercises, data structures, algorithms, and programming projects. I’m using it to document my progress as I learn.</p>
-            <div class="skill-tags"><span>C++</span><span>OOP</span><span>DSA</span><span>Problem Solving</span></div>
-            <a class="project-link" href="https://github.com/ali-abid-ai/cpp-programming" target="_blank" rel="noopener noreferrer">Explore repository <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="surface project-card featured reveal">
-            <div class="project-topline"><span class="project-icon">✦</span><span class="project-label">Full-stack personal project</span></div>
-            <h3>ALI HUB — Personal Digital Hub</h3>
-            <p>A personal productivity workspace built with React, Vite, and Supabase. ALI HUB combines an AI assistant, document library, books, reminders, assignments, quizzes, projects, calendar, website and repository managers, plus user authentication and cloud data.</p>
-            <div class="skill-tags"><span>React</span><span>Supabase</span><span>Gemini AI</span><span>PostgreSQL</span><span>Vercel</span></div>
-            <a class="project-link" href="https://github.com/ali-abid-ai/ali-hub" target="_blank" rel="noopener noreferrer">Explore source code <span aria-hidden="true">↗</span></a>
-            <a class="project-link" href="https://ali-hub-six.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="surface project-card reveal">
-            <div class="project-topline"><span class="project-icon">🚌</span><span class="project-label">Academic project</span></div>
-            <h3>Bus Reservation System</h3>
-            <p>A C++ coursework project for practising object-oriented design, bus details, seat availability, and booking operations.</p>
-            <div class="skill-tags"><span>C++</span><span>OOP</span><span>Arrays</span><span>File Handling</span></div>
-            <p class="project-note">Coursework project focused on practising core C++ and object-oriented programming concepts.</p>
-          </article>
-          <article class="surface project-card reveal">
-            <div class="project-topline"><span class="project-icon">▦</span><span class="project-label">Academic project</span></div>
-            <h3>Inventory Management System</h3>
-            <p>A C++ project exploring product records and inventory operations using object-oriented programming and collection-based data management.</p>
-            <div class="skill-tags"><span>C++</span><span>OOP</span><span>Vectors</span></div>
-            <p class="project-note">Coursework project focused on modelling product records and common inventory operations.</p>
-          </article>
-          <article class="surface project-card reveal">
-            <div class="project-topline"><span class="project-icon">✳</span><span class="project-label">AI Studio prototype</span></div>
-            <h3>BZU AI Assistant</h3>
-            <p>A prototype exploring a conversational study and university-information assistant. University facts should be grounded in official documents rather than assumptions.</p>
-            <div class="skill-tags"><span>AI Assistant</span><span>Gemini AI Studio</span><span>Prompt Design</span></div>
-            <a class="project-link" href="https://ai.studio/apps/6c00df0c-7b63-4ffb-b761-a39b90d84d95" target="_blank" rel="noopener noreferrer">View prototype <span aria-hidden="true">↗</span></a>
-          </article>
+          <article class="surface project-card project-featured reveal"><div class="project-visual hub-visual"><div class="visual-window"><div class="window-bar"><i></i><i></i><i></i><span>ALI HUB / workspace</span></div><div class="window-content"><div class="mock-sidebar"><b>AH</b><span>▣</span><span>▤</span><span>◷</span><span>⌘</span></div><div class="mock-main"><small>PERSONAL WORKSPACE</small><strong>Good evening, Ali</strong><div class="mock-cards"><i></i><i></i><i></i></div><div class="mock-line"></div><div class="mock-line short"></div></div></div></div><span class="project-visual-label">FEATURED PROJECT</span></div><div class="project-content"><div class="project-topline"><span class="project-category">Full-stack · Personal project</span><span class="project-index">01</span></div><h3>ALI HUB — Personal Digital Workspace</h3><p>A cloud-connected workspace to organize learning and personal tasks, with documents, books, reminders, assignments, quizzes, projects, calendar, repository and website managers, plus an AI assistant.</p><div class="skill-tags"><span>React</span><span>Vite</span><span>Supabase</span><span>PostgreSQL</span><span>Gemini AI</span></div><div class="project-actions"><a class="project-link" href="https://ali-hub-six.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo <span>↗</span></a><a class="project-link" href="https://github.com/ali-abid-ai/ali-hub" target="_blank" rel="noopener noreferrer">Source code <span>↗</span></a></div></div></article>
+          <article class="surface project-card reveal"><div class="project-visual cpp-visual"><div class="code-art"><span class="code-muted">// practice & progress</span><b><span class="code-blue">#include</span> &lt;iostream&gt;</b><b><span class="code-violet">int</span> main() {</b><b class="indent">std::cout &lt;&lt; <span class="code-green">"Hello, C++!"</span>;</b><b class="indent">return <span class="code-blue">0</span>;</b><b>}</b><span class="code-cursor">_</span></div><span class="project-visual-label">PROGRAMMING</span></div><div class="project-content"><div class="project-topline"><span class="project-category">Learning repository</span><span class="project-index">02</span></div><h3>C++ Programming</h3><p>A topic-wise collection of university exercises, practice code, OOP, data structures, algorithms, and programming experiments.</p><div class="skill-tags"><span>C++</span><span>OOP</span><span>DSA</span><span>Problem solving</span></div><div class="project-actions"><a class="project-link" href="https://github.com/ali-abid-ai/cpp-programming" target="_blank" rel="noopener noreferrer">View repository <span>↗</span></a></div></div></article>
+          <article class="surface project-card reveal"><div class="project-visual bus-visual"><div class="bus-art"><span class="bus-top">TRANSIT / BOOKING</span><div class="bus-body"><div class="bus-window"></div><div class="bus-window"></div><div class="bus-window"></div><div class="bus-door"></div></div><div class="bus-wheel wheel-one"></div><div class="bus-wheel wheel-two"></div><div class="bus-road"></div></div><span class="project-visual-label">C++ / OOP</span></div><div class="project-content"><div class="project-topline"><span class="project-category">Academic project</span><span class="project-index">03</span></div><h3>Bus Reservation System</h3><p>A C++ coursework project designed to practise bus information, seat availability, booking operations, and object-oriented program structure.</p><div class="skill-tags"><span>C++</span><span>OOP</span><span>Arrays</span><span>File handling</span></div><p class="project-note">Academic implementation; repository link is not yet published.</p></div></article>
+          <article class="surface project-card reveal"><div class="project-visual inventory-visual"><div class="inventory-art"><div class="inventory-header"><span>INVENTORY / OVERVIEW</span><b>●●●</b></div><div class="inventory-row"><i>▦</i><span>Products</span><strong>Records</strong></div><div class="inventory-row"><i>↕</i><span>Stock</span><strong>Tracking</strong></div><div class="inventory-row"><i>⌕</i><span>Search</span><strong>Manage</strong></div><div class="inventory-bars"><b></b><b></b><b></b><b></b><b></b><b></b></div></div><span class="project-visual-label">C++ / DATA</span></div><div class="project-content"><div class="project-topline"><span class="project-category">Academic project</span><span class="project-index">04</span></div><h3>Inventory Management System</h3><p>A C++ project exploring product records and inventory operations, using OOP and collection-based data management.</p><div class="skill-tags"><span>C++</span><span>OOP</span><span>Vectors</span><span>Data management</span></div><p class="project-note">Academic implementation; repository link is not yet published.</p></div></article>
+          <article class="surface project-card reveal"><div class="project-visual assistant-visual"><div class="assistant-art"><div class="assistant-orb">✦</div><div class="assistant-chat"><span>STUDENT ASSISTANT</span><b>How can I help<br>you learn today?</b><i>Explore · Ask · Understand</i></div></div><span class="project-visual-label">AI PROTOTYPE</span></div><div class="project-content"><div class="project-topline"><span class="project-category">Prototype · AI Studio</span><span class="project-index">05</span></div><h3>BZU AI Assistant</h3><p>A prototype exploring a conversational study assistant and university information. Its university-related responses should be grounded in official information sources.</p><div class="skill-tags"><span>Generative AI</span><span>Prompt design</span><span>Prototype</span></div><div class="project-actions"><a class="project-link" href="https://ai.studio/apps/6c00df0c-7b63-4ffb-b761-a39b90d84d95" target="_blank" rel="noopener noreferrer">View prototype <span>↗</span></a></div></div></article>
         </div>
+        <div class="project-footnote reveal"><span>↳</span> I’m actively learning and improving these projects. More work will be added as it becomes ready to share.</div>
       </div>
     </section>
-
     <section class="section section-alt" id="education">
-      <div class="container">
-        <div class="section-heading reveal"><p class="section-kicker">04 / Education</p><h2>Building my foundations.</h2></div>
-        <article class="surface education-card reveal">
-          <div class="education-mark">BZU</div>
-          <div><p class="education-status">2025–2029 · In progress</p><h3>BS Artificial Intelligence</h3><p class="education-place">Bahauddin Zakariya University (BZU)</p><p class="education-detail">Multan, Pakistan · Currently studying in the 3rd semester</p></div>
-        </article>
-      </div>
+      <div class="container"><div class="section-heading reveal"><p class="section-kicker">04 / Education</p><h2>Where the journey<br><span class="gradient-text">is taking shape.</span></h2></div><article class="surface education-card reveal"><div class="education-mark"><span>BZU</span></div><div class="education-info"><p class="education-status"><span class="status-dot"></span> In progress · 2025–2029</p><h3>Bachelor of Science in Artificial Intelligence</h3><p class="education-place">Bahauddin Zakariya University</p><p class="education-detail">Multan, Pakistan · Third semester</p></div><div class="education-side"><span>UNDERGRADUATE</span><strong>BS AI</strong><small>2025 — 2029</small></div></article></div>
     </section>
-
     <section class="section" id="journey">
-      <div class="container">
-        <div class="section-heading reveal"><p class="section-kicker">05 / Learning journey</p><h2>One concept at a time.</h2><p class="section-lead">The direction I’m working toward, with strong fundamentals at the centre.</p></div>
-        <div class="journey-grid">
-          <article class="surface journey-card reveal"><span>01</span><h3>Strengthen fundamentals</h3><p>Practise C++, mathematics, databases, data structures, and algorithms.</p></article>
-          <article class="surface journey-card reveal"><span>02</span><h3>Build and document</h3><p>Turn what I learn into small, understandable projects and keep the code organized.</p></article>
-          <article class="surface journey-card reveal"><span>03</span><h3>Explore applied AI</h3><p>Connect programming and AI concepts to useful applications and real-world needs.</p></article>
-        </div>
-      </div>
+      <div class="container"><div class="section-heading reveal"><p class="section-kicker">05 / My direction</p><h2>Progress is a process.</h2><p class="section-lead">The next steps I’m working toward as I build a foundation for a career in AI and software.</p></div><div class="journey-grid"><article class="surface journey-card reveal"><span class="journey-number">01</span><div class="journey-icon">⌘</div><h3>Strengthen fundamentals</h3><p>Develop confidence in programming, mathematics, databases, data structures, and algorithms.</p><span class="journey-status">CURRENT FOCUS</span></article><article class="surface journey-card reveal"><span class="journey-number">02</span><div class="journey-icon">↗</div><h3>Build & document</h3><p>Keep creating projects, organize source code, learn from mistakes, and share progress.</p><span class="journey-status">IN PRACTICE</span></article><article class="surface journey-card reveal"><span class="journey-number">03</span><div class="journey-icon">✦</div><h3>Explore applied AI</h3><p>Move from foundational concepts toward useful AI applications and responsible problem-solving.</p><span class="journey-status">LONG-TERM GOAL</span></article></div></div>
     </section>
-
-    <section class="section contact-section" id="contact">
-      <div class="container">
-        <div class="contact-panel reveal">
-          <p class="section-kicker">06 / Contact</p>
-          <h2>Let’s connect and<br><span class="gradient-text">keep learning.</span></h2>
-          <p>I’m interested in learning opportunities, constructive collaboration, and connecting with people who enjoy building useful technology.</p>
-          <div class="button-row centered">
-            <a class="button button-primary" href="https://www.linkedin.com/in/muhammad-ali-abid-6b6bba379/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
-            <a class="button button-quiet" href="https://github.com/ali-abid-ai" target="_blank" rel="noopener noreferrer">Visit GitHub ↗</a>
-            <a class="button button-quiet" id="emailLink" href="#" hidden>Email me</a>
-          </div>
-          <p class="email-config-note" id="emailNote">Professional email contact can be enabled in the site configuration when ready.</p>
-        </div>
-      </div>
-    </section>
+    <section class="section contact-section" id="contact"><div class="container"><div class="contact-panel reveal"><div class="contact-decoration">✦</div><p class="section-kicker">06 / Contact</p><h2>Open to learning.<br><span class="gradient-text">Ready to connect.</span></h2><p>I’m always interested in learning opportunities, constructive collaboration, and conversations about software and AI.</p><div class="button-row centered"><a class="button button-primary" href="https://www.linkedin.com/in/muhammad-ali-abid-6b6bba379/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a><a class="button button-outline" href="https://github.com/ali-abid-ai" target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a><a class="button button-outline" id="emailLink" href="mailto:raoa99075@gmail.com">Email me ↗</a></div><p class="contact-small">Multan, Pakistan · BS Artificial Intelligence</p></div></div></section>
   </main>
-
-  <footer class="site-footer"><div class="container footer-inner"><span>© <span id="year"></span> Muhammad Ali Abid</span><span>BS Artificial Intelligence · BZU Multan</span><a href="#home">Back to top ↑</a></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="#home">ALI<span>.</span></a><span>© <span id="year"></span> Muhammad Ali Abid · Built with curiosity.</span><a class="back-top" href="#home">Back to top ↑</a></div></footer>
+  <a class="back-to-top" id="backToTop" href="#home" aria-label="Back to top">↑</a>
 </body>
 </html>
