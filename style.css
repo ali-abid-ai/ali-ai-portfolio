@@ -189,3 +189,34 @@ body.modal-open{overflow:hidden}
  .hero-intro{max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){.portrait-wrap,.floating-panel{transition:none!important}}
+
+/* Project showcase — featured work becomes an editorial case-study spread */
+#projectsGrid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:22px}
+#projectsGrid .project-card{height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+#projectsGrid .project-card:hover{transform:translateY(-5px);box-shadow:0 22px 55px rgba(0,0,0,.16)}
+#projectsGrid .project-card.featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}
+#projectsGrid .featured .project-visual{min-height:430px;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+#projectsGrid .featured .project-body{display:flex;flex-direction:column;justify-content:center;padding:clamp(26px,4vw,48px)}
+#projectsGrid .featured .project-body h3{font-size:clamp(1.65rem,3vw,2.4rem)}
+#projectsGrid .featured .project-body p{font-size:.9rem;line-height:1.8}
+#projectsGrid .featured .project-meta{margin-bottom:14px}
+#projectsGrid .project-visual{flex:1;min-height:300px}
+#projectsGrid .project-body{flex:1}
+#projectsGrid .project-card:not(.featured) .project-body{padding:26px}
+#projectsGrid .project-card:not(.featured) .project-links{margin-top:auto;padding-top:18px}
+#projectsGrid .project-visual .visual-kicker{font-size:.65rem;letter-spacing:.15em}
+#projectsGrid .project-meta span:first-child{color:var(--muted)}
+#projectsGrid .tags span{border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 60%,transparent)}
+@media(max-width:900px){
+ #projectsGrid{grid-template-columns:1fr}
+ #projectsGrid .project-card.featured{grid-column:auto;grid-template-columns:1fr}
+ #projectsGrid .featured .project-visual{min-height:320px}
+ #projectsGrid .featured .project-body{padding:25px}
+}
+@media(max-width:560px){
+ #projectsGrid{gap:15px}
+ #projectsGrid .project-card:not(.featured) .project-body{padding:21px}
+ #projectsGrid .featured .project-visual{min-height:270px}
+ #projectsGrid .project-card{border-radius:18px}
+}
+@media(prefers-reduced-motion:reduce){#projectsGrid .project-card{transition:none}#projectsGrid .project-card:hover{transform:none;box-shadow:none}}
