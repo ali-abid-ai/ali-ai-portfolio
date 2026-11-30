@@ -1,102 +1,29 @@
-// Site configuration: add a professional email address here when you are ready.
-const CONTACT_EMAIL = "raoa99075@gmail.com";
-
-const body = document.body;
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-const themeToggle = document.getElementById("themeToggle");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// Mobile navigation
-menuToggle?.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
-});
-
-navLinks?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuToggle?.setAttribute("aria-expanded", "false");
-    menuToggle?.setAttribute("aria-label", "Open navigation");
-  });
-});
-
-// Allow keyboard users to close the mobile menu and return focus to its toggle.
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && navLinks?.classList.contains("open")) {
-    navLinks.classList.remove("open");
-    menuToggle?.setAttribute("aria-expanded", "false");
-    menuToggle?.setAttribute("aria-label", "Open navigation");
-    menuToggle?.focus();
-  }
-});
-
-// Theme preference
-try {
-  if (localStorage.getItem("portfolio-theme") === "light") body.classList.add("light");
-} catch {
-  // The site still works if browser storage is unavailable.
-}
-
-function updateThemeControl() {
-  const isLight = body.classList.contains("light");
-  themeToggle?.setAttribute(
-    "aria-label",
-    isLight ? "Switch to dark theme" : "Switch to light theme"
-  );
-}
-
+const body=document.body;
+const menuToggle=document.getElementById("menuToggle");
+const navLinks=document.getElementById("navLinks");
+const themeToggle=document.getElementById("themeToggle");
+const themeIcon=themeToggle?.querySelector(".theme-icon");
+const progress=document.getElementById("scrollProgress");
+const backToTop=document.getElementById("backToTop");
+const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+try{if(localStorage.getItem("portfolio-theme")==="light")body.classList.add("light")}catch{}
+function updateThemeControl(){const light=body.classList.contains("light");themeToggle?.setAttribute("aria-label",light?"Switch to dark theme":"Switch to light theme");if(themeIcon)themeIcon.textContent=light?"☾":"☼"}
 updateThemeControl();
-
-themeToggle?.addEventListener("click", () => {
-  body.classList.toggle("light");
-  updateThemeControl();
-  try {
-    localStorage.setItem("portfolio-theme", body.classList.contains("light") ? "light" : "dark");
-  } catch {
-    // Theme switching remains available for the current page session.
-  }
-});
-
-// Small role rotation; disabled for visitors who prefer reduced motion.
-const roleText = document.getElementById("roleText");
-const roles = ["AI Engineer", "Software Developer", "Problem Solver"];
-if (roleText && !reducedMotion) {
-  let roleIndex = 0;
-  window.setInterval(() => {
-    roleIndex = (roleIndex + 1) % roles.length;
-    roleText.textContent = roles[roleIndex];
-  }, 2600);
-}
-
-// Reveal sections as they enter the viewport.
-const revealItems = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window && !reducedMotion) {
-  const observer = new IntersectionObserver((entries, currentObserver) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        currentObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  revealItems.forEach((item) => observer.observe(item));
-} else {
-  revealItems.forEach((item) => item.classList.add("is-visible"));
-}
-
-// Optional email link. It remains hidden until CONTACT_EMAIL is configured.
-const emailLink = document.getElementById("emailLink");
-const emailNote = document.getElementById("emailNote");
-if (emailLink && CONTACT_EMAIL.trim()) {
-  emailLink.href = `mailto:${CONTACT_EMAIL.trim()}`;
-  emailLink.hidden = false;
-  if (emailNote) emailNote.hidden = true;
-}
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-// Enable scroll-reveal styling only after this script has initialized successfully.
-// If JavaScript is unavailable or fails to load, all page content stays visible.
+themeToggle?.addEventListener("click",()=>{body.classList.toggle("light");updateThemeControl();try{localStorage.setItem("portfolio-theme",body.classList.contains("light")?"light":"dark")}catch{}});
 document.documentElement.classList.add("js-enabled");
+menuToggle?.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Close navigation":"Open navigation")});
+function closeMenu(){navLinks?.classList.remove("open");menuToggle?.setAttribute("aria-expanded","false");menuToggle?.setAttribute("aria-label","Open navigation")}
+navLinks?.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&navLinks?.classList.contains("open")){closeMenu();menuToggle?.focus()}});
+document.addEventListener("click",e=>{if(navLinks?.classList.contains("open")&&!navLinks.contains(e.target)&&!menuToggle?.contains(e.target))closeMenu()});
+const roleText=document.getElementById("roleText");
+const roles=["AI Engineer","Software Developer","Problem Solver"];
+if(roleText&&!reducedMotion){let index=0;window.setInterval(()=>{index=(index+1)%roles.length;roleText.textContent=roles[index]},3000)}
+const revealItems=document.querySelectorAll(".reveal");
+if("IntersectionObserver"in window&&!reducedMotion){const observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");obs.unobserve(entry.target)}}),{threshold:.12});revealItems.forEach(item=>observer.observe(item))}else revealItems.forEach(item=>item.classList.add("is-visible"));
+const sections=[...document.querySelectorAll("main section[id]")];
+const navAnchors=[...navLinks.querySelectorAll('a[href^="#"]')];
+function onScroll(){const scrollable=document.documentElement.scrollHeight-window.innerHeight;const pct=scrollable>0?(window.scrollY/scrollable)*100:0;if(progress)progress.style.width=pct+"%";backToTop?.classList.toggle("visible",window.scrollY>500);let active="home";for(const section of sections){if(section.getBoundingClientRect().top<=140)active=section.id}navAnchors.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+active))}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
+const emailLink=document.getElementById("emailLink");if(emailLink)emailLink.href="mailto:raoa99075@gmail.com";
