@@ -2,9 +2,9 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const body=document.body,nav=$$("#navLinks a"),menu=$("#menuToggle"),navBox=$("#navLinks"),theme=$("#themeToggle"),progress=$("#scrollProgress"),toast=$("#toast");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-try{if(localStorage.getItem("portfolio-theme")==="light")body.classList.add("light")}catch{}
+try{if(localStorage.getItem("portfolio-theme")==="dark")body.classList.add("light")}catch{}
 function themeUpdate(){theme?.setAttribute("aria-label",body.classList.contains("light")?"Switch to dark theme":"Switch to light theme");theme.textContent=body.classList.contains("light")?"☾":"◐"}
-themeUpdate();theme?.addEventListener("click",()=>{body.classList.toggle("light");themeUpdate();try{localStorage.setItem("portfolio-theme",body.classList.contains("light")?"light":"dark")}catch{}});
+themeUpdate();theme?.addEventListener("click",()=>{body.classList.toggle("light");themeUpdate();try{localStorage.setItem("portfolio-theme",body.classList.contains("light")?"dark":"light")}catch{}});
 menu?.addEventListener("click",()=>{const opened=navBox.classList.toggle("open");menu.setAttribute("aria-expanded",String(opened));menu.setAttribute("aria-label",opened?"Close menu":"Open menu")});
 function closeMenu(){navBox?.classList.remove("open");menu?.setAttribute("aria-expanded","false");menu?.setAttribute("aria-label","Open menu")}
 nav.forEach(a=>a.addEventListener("click",closeMenu));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&navBox?.classList.contains("open")){closeMenu();menu?.focus()}});
