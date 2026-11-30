@@ -1,5 +1,5 @@
 // Site configuration: add a professional email address here when you are ready.
-const CONTACT_EMAIL = "";
+const CONTACT_EMAIL = "raoa99075@gmail.com";
 
 const body = document.body;
 const menuToggle = document.getElementById("menuToggle");
