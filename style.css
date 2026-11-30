@@ -270,3 +270,25 @@ body.modal-open{overflow:hidden}
 .footer{border-top:1px solid var(--line)}
 @media(max-width:720px){:root{--section-space:76px}.section-head{margin-bottom:30px}.section-sub{font-size:.88rem}.about-card,.fact-card,.toolkit-card,.timeline-item,.contact-card{border-radius:18px}.timeline-item:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.fact-card,.toolkit-card,.timeline-item{transition:none!important}.fact-card:hover,.toolkit-card:hover,.timeline-item:hover{transform:none!important}}
+
+/* Final accessibility and interaction polish */
+:where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid var(--cyan);outline-offset:4px;border-radius:8px}
+button:disabled{cursor:not-allowed;opacity:.6}
+html{scroll-padding-top:100px}
+[id]{scroll-margin-top:100px}
+.project-modal,.command-panel{overscroll-behavior:contain}
+.project-modal[hidden],.command-backdrop[hidden],.modal-backdrop[hidden]{display:none!important}
+.project-modal :where(p,li),.command-panel{overflow-wrap:anywhere}
+@media(max-width:720px){
+ .nav-links.open{max-height:min(78vh,520px);overflow-y:auto}
+ .hero-social{gap:10px}
+ .contact-actions .btn{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media(forced-colors:active){
+ :where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:2px solid Highlight}
+ .filter.active{border:2px solid Highlight}
+}
