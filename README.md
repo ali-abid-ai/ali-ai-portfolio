@@ -1,47 +1,44 @@
-# Muhammad Ali Abid — AI Student & Builder
+# Muhammad Ali Abid — Portfolio
 
-Personal portfolio for my learning journey as a BS Artificial Intelligence student at Bahauddin Zakariya University, Multan.
+A responsive, accessible portfolio website for my BS Artificial Intelligence learning and building journey at Bahauddin Zakariya University, Multan.
 
-## Live portfolio
+## Live site
 https://ali-abid-ai.github.io/ali-ai-portfolio/
 
 ## Featured project
-**ALI HUB — Personal Digital Workspace**  
-A cloud-connected personal productivity application featuring documents, books, assignments, quizzes, reminders, projects, calendar, repositories, website manager, and an AI assistant.
-- Live demo: https://ali-hub-six.vercel.app/
+**ALI HUB — Personal Digital Workspace**
+- Live: https://ali-hub-six.vercel.app/
 - Source: https://github.com/ali-abid-ai/ali-hub
 
-## Other projects
-- **C++ Programming:** Topic-wise practice, coursework, OOP, DSA and problem-solving. https://github.com/ali-abid-ai/cpp-programming
-- **Bus Reservation System:** Academic C++ coursework project.
-- **Inventory Management System:** Academic C++ coursework project.
-- **BZU AI Assistant:** AI Studio prototype exploring a student/university assistant.
+## Projects featured
+- **ALI HUB:** React + Vite + Supabase personal workspace
+- **C++ Programming:** learning and practice repository
+- **Bus Reservation System:** academic C++ coursework (not published)
+- **Inventory Management System:** academic C++ coursework (not published)
+- **BZU AI Assistant:** AI Studio prototype
 
-## Features
-- Responsive layout across desktop, tablet and mobile
-- Dark/light theme with saved preference
-- Mobile navigation with keyboard support
-- Scroll progress indicator and back-to-top button
-- Active section navigation state
-- Reveal animations, reduced-motion support and fail-open content behavior
-- CSS-built project preview mockups
-- Accessible focus states, skip link, descriptive labels and semantic sections
-- No framework or build step required
+## Highlights
+- Responsive portfolio layout for desktop, tablet, and mobile
+- Dark/light theme with preference persistence
+- Project category filters and live search
+- Project detail modal with accessible dialog semantics
+- Keyboard command palette (Ctrl/Cmd + K) with quick navigation
+- Copy-email utility with toast feedback
+- Mobile navigation, active section highlighting, scroll progress
+- Reveal transitions, reduced-motion support, fail-open content behavior
+- Semantic HTML, skip link, visible keyboard focus
+- CSS project preview illustrations; no external image dependency beyond profile asset
+- Static website: no build tool, backend, or API key required
 
 ## Technology
-HTML · CSS · JavaScript · GitHub Pages
+HTML · CSS · Vanilla JavaScript · GitHub Pages
 
-## Local preview
-Open `index.html` directly or use VS Code Live Server. No package installation or API key required.
+## Run locally
+Open `index.html` or run VS Code Live Server.
 
 ## Contact
 - GitHub: https://github.com/ali-abid-ai
 - LinkedIn: https://www.linkedin.com/in/muhammad-ali-abid-6b6bba379/
 - Email: raoa99075@gmail.com
 
-Built by Muhammad Ali Abid.
-
-
-## Interactive details
-- Filter project cards by personal, academic, and prototype work
-- Copy the contact email with a confirmation toast
+Made with curiosity by Muhammad Ali Abid.
