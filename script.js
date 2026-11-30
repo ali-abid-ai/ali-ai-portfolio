@@ -1,52 +1,36 @@
-const body=document.body;
-const menuToggle=document.getElementById("menuToggle");
-const navLinks=document.getElementById("navLinks");
-const themeToggle=document.getElementById("themeToggle");
-const themeIcon=themeToggle?.querySelector(".theme-icon");
-const progress=document.getElementById("scrollProgress");
-const backToTop=document.getElementById("backToTop");
-const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+(()=>{"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const body=document.body,nav=$$("#navLinks a"),menu=$("#menuToggle"),navBox=$("#navLinks"),theme=$("#themeToggle"),progress=$("#scrollProgress"),toast=$("#toast");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 try{if(localStorage.getItem("portfolio-theme")==="light")body.classList.add("light")}catch{}
-function updateThemeControl(){const light=body.classList.contains("light");themeToggle?.setAttribute("aria-label",light?"Switch to dark theme":"Switch to light theme");if(themeIcon)themeIcon.textContent=light?"☾":"☼"}
-updateThemeControl();
-themeToggle?.addEventListener("click",()=>{body.classList.toggle("light");updateThemeControl();try{localStorage.setItem("portfolio-theme",body.classList.contains("light")?"light":"dark")}catch{}});
+function themeUpdate(){theme?.setAttribute("aria-label",body.classList.contains("light")?"Switch to dark theme":"Switch to light theme");theme.textContent=body.classList.contains("light")?"☾":"◐"}
+themeUpdate();theme?.addEventListener("click",()=>{body.classList.toggle("light");themeUpdate();try{localStorage.setItem("portfolio-theme",body.classList.contains("light")?"light":"dark")}catch{}});
+menu?.addEventListener("click",()=>{const opened=navBox.classList.toggle("open");menu.setAttribute("aria-expanded",String(opened));menu.setAttribute("aria-label",opened?"Close menu":"Open menu")});
+function closeMenu(){navBox?.classList.remove("open");menu?.setAttribute("aria-expanded","false");menu?.setAttribute("aria-label","Open menu")}
+nav.forEach(a=>a.addEventListener("click",closeMenu));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&navBox?.classList.contains("open")){closeMenu();menu?.focus()}});
+document.addEventListener("click",e=>{if(navBox?.classList.contains("open")&&!navBox.contains(e.target)&&!menu?.contains(e.target))closeMenu()});
+const roles=["Artificial Intelligence Student","Software & AI Learner","Curious Problem Solver"];
+const role=$("#rotatingRole");if(role&&!reduced){let i=0;setInterval(()=>{i=(i+1)%roles.length;role.textContent=roles[i]},3100)}
 document.documentElement.classList.add("js-enabled");
-menuToggle?.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Close navigation":"Open navigation")});
-function closeMenu(){navLinks?.classList.remove("open");menuToggle?.setAttribute("aria-expanded","false");menuToggle?.setAttribute("aria-label","Open navigation")}
-navLinks?.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&navLinks?.classList.contains("open")){closeMenu();menuToggle?.focus()}});
-document.addEventListener("click",e=>{if(navLinks?.classList.contains("open")&&!navLinks.contains(e.target)&&!menuToggle?.contains(e.target))closeMenu()});
-const roleText=document.getElementById("roleText");
-const roles=["AI Engineer","Software Developer","Problem Solver"];
-if(roleText&&!reducedMotion){let index=0;window.setInterval(()=>{index=(index+1)%roles.length;roleText.textContent=roles[index]},3000)}
-const revealItems=document.querySelectorAll(".reveal");
-if("IntersectionObserver"in window&&!reducedMotion){const observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");obs.unobserve(entry.target)}}),{threshold:.12});revealItems.forEach(item=>observer.observe(item))}else revealItems.forEach(item=>item.classList.add("is-visible"));
-const sections=[...document.querySelectorAll("main section[id]")];
-const navAnchors=[...navLinks.querySelectorAll('a[href^="#"]')];
-function onScroll(){const scrollable=document.documentElement.scrollHeight-window.innerHeight;const pct=scrollable>0?(window.scrollY/scrollable)*100:0;if(progress)progress.style.width=pct+"%";backToTop?.classList.toggle("visible",window.scrollY>500);let active="home";for(const section of sections){if(section.getBoundingClientRect().top<=140)active=section.id}navAnchors.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+active))}
-window.addEventListener("scroll",onScroll,{passive:true});onScroll();
-const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
-const emailLink=document.getElementById("emailLink");if(emailLink)emailLink.href="mailto:raoa99075@gmail.com";
-
-
-// Interactive project filters with keyboard-friendly button states.
-const filterButtons=[...document.querySelectorAll(".filter-chip")];
-const projectCards=[...document.querySelectorAll(".project-card[data-project-type]")];
-const filterStatus=document.getElementById("projectFilterStatus");
-filterButtons.forEach(button=>button.addEventListener("click",()=>{
-  const filter=button.dataset.filter;
-  let visible=0;
-  projectCards.forEach(card=>{
-    const match=filter==="all"||card.dataset.projectType===filter;
-    card.classList.toggle("is-filtered-out",!match);
-    if(match)visible++;
-  });
-  filterButtons.forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active))});
-  if(filterStatus)filterStatus.textContent=filter==="all"?`Showing all ${visible} projects`:`Showing ${visible} ${filter} project${visible===1?"":"s"}`;
-}));
-const toast=document.getElementById("siteToast");
-let toastTimer;
-function showToast(message){if(!toast)return;toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2400)}
-document.getElementById("copyEmail")?.addEventListener("click",async()=>{
-  try{await navigator.clipboard.writeText("raoa99075@gmail.com");showToast("Email copied to clipboard")}catch{showToast("Copy unavailable — use the Email me button")}
-});
+const reveals=$$(".reveal");if("IntersectionObserver"in window&&!reduced){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target)}}),{threshold:.12});reveals.forEach(el=>io.observe(el))}else reveals.forEach(el=>el.classList.add("visible"));
+const sections=$$("main section[id]");function scrollUpdate(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%";let active="";sections.forEach(s=>{if(s.getBoundingClientRect().top<=155)active=s.id});nav.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+active))}addEventListener("scroll",scrollUpdate,{passive:true});scrollUpdate();
+$("#year").textContent=new Date().getFullYear();
+const filters=$$(".filter"),cards=$$(".project-card"),search=$("#projectSearch"),count=$("#resultCount"),empty=$("#emptyState");let currentFilter="all";
+function filterProjects(){const query=(search.value||"").trim().toLowerCase();let visible=0;cards.forEach(card=>{const category=currentFilter==="all"||card.dataset.type===currentFilter;const match=!query||(card.dataset.search+" "+card.innerText).toLowerCase().includes(query);const show=category&&match;card.classList.toggle("hidden",!show);if(show)visible++});count.textContent=visible+" project"+(visible===1?"":"s");empty.hidden=visible>0}
+filters.forEach(btn=>btn.addEventListener("click",()=>{currentFilter=btn.dataset.filter;filters.forEach(b=>{const active=b===btn;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});filterProjects()}));search?.addEventListener("input",filterProjects);
+const projectDetails={hub:{title:"ALI HUB — Personal Digital Workspace",desc:"My main personal build: a cloud-connected workspace for managing study materials and personal tasks. It brings together books, knowledge notes, documents, quizzes, assignments, websites, repositories, projects, reminders, calendar, and an AI assistant. Built as an evolving project with offline-first considerations and cloud sync.",tech:["React","Vite","Supabase","PostgreSQL","Gemini"],links:[["Live demo","https://ali-hub-six.vercel.app/"],["Source code","https://github.com/ali-abid-ai/ali-hub"]]},cpp:{title:"C++ Programming",desc:"A topic-organized repository for practice and coursework. It is a learning record covering programming fundamentals, object-oriented programming, data structures, algorithms, and exercises as I develop my skills.",tech:["C++","OOP","DSA","Practice"],links:[["GitHub repository","https://github.com/ali-abid-ai/cpp-programming"]]},bus:{title:"Bus Reservation System",desc:"Academic C++ coursework that explores a reservation workflow, bus information, seat availability, and booking-related operations. The project is currently presented as an academic implementation; a public source repository is not available.",tech:["C++","OOP","Arrays","File handling"],links:[]},inventory:{title:"Inventory Management System",desc:"Academic C++ coursework exploring product records, inventory operations, and data handling through structured program logic. This is an academic implementation and has not been published as a repository.",tech:["C++","OOP","Vectors","Data management"],links:[]},bzu:{title:"BZU AI Assistant — Prototype",desc:"An AI Studio prototype exploring a conversational student assistant and university-information use cases. The project concept emphasizes grounding university-specific answers in verified sources instead of guessing.",tech:["Generative AI","Prompt design","Prototype"],links:[["Open prototype","https://ai.studio/apps/6c00df0c-7b63-4ffb-b761-a39b90d84d95"]]}};
+const modal=$("#projectModal"),modalTitle=$("#modalTitle"),modalDesc=$("#modalDescription"),modalTech=$("#modalTech"),modalActions=$("#modalActions"),modalClose=$("#modalClose");let modalReturn=null;
+function openProject(id){const d=projectDetails[id];if(!d)return;modalReturn=document.activeElement;modalTitle.textContent=d.title;modalDesc.textContent=d.desc;modalTech.replaceChildren();d.tech.forEach(t=>{const span=document.createElement("span");span.textContent=t;modalTech.append(span)});modalActions.replaceChildren();d.links.forEach(([label,url])=>{const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label+" ↗";modalActions.append(a)});modal.hidden=false;body.classList.add("modal-open");modalClose.focus()}
+$$(".details-btn").forEach(b=>b.addEventListener("click",()=>openProject(b.dataset.project)));
+function closeProject(){modal.hidden=true;body.classList.remove("modal-open");modalReturn?.focus()}modalClose.addEventListener("click",closeProject);modal.addEventListener("click",e=>{if(e.target===modal)closeProject()});
+let toastTimer;function showToast(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2400)}
+$("#copyEmail")?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("raoa99075@gmail.com");showToast("Email address copied")}catch{showToast("Clipboard unavailable — use the email link")}});
+const commandBackdrop=$("#commandBackdrop"),commandInput=$("#commandInput"),commandItems=$("#commandItems");const commands=[{label:"Go to About",hint="Section",href:"#about"},{label:"Go to Projects",hint="Section",href:"#work"},{label:"Go to Toolkit",hint="Section",href:"#toolkit"},{label:"Go to Journey",hint="Section",href:"#journey"},{label:"Go to Contact",hint="Section",href:"#contact"},{label:"Open GitHub profile",hint="External",href:"https://github.com/ali-abid-ai"},{label:"Open LinkedIn profile",hint:"External",href:"https://www.linkedin.com/in/muhammad-ali-abid-6b6bba379/"},{label:"Toggle theme",hint="Action",action:"theme"},{label:"Clear project search",hint="Action",action:"clear"}];let selected=0,filtered=commands;
+function renderCommands(){const q=commandInput.value.toLowerCase().trim();filtered=commands.filter(c=>c.label.toLowerCase().includes(q));selected=0;commandItems.replaceChildren();filtered.forEach((c,i)=>{const b=document.createElement("button");b.className="command-item"+(i===selected?" selected":"");b.type="button";b.innerHTML="<span></span><small></small>";b.querySelector("span").textContent=c.label;b.querySelector("small").textContent=c.hint;b.addEventListener("click",()=>runCommand(c));commandItems.append(b)})}
+function openCommands(){commandBackdrop.hidden=false;commandInput.value="";renderCommands();commandInput.focus()}
+function closeCommands(){commandBackdrop.hidden=true}
+function runCommand(c){closeCommands();if(c.href?.startsWith("#"))$(c.href)?.scrollIntoView({behavior:reduced?"auto":"smooth"});else if(c.href)window.open(c.href,"_blank","noopener");else if(c.action==="theme")theme.click();else if(c.action==="clear"){search.value="";currentFilter="all";filters[0].click()}}
+commandInput.addEventListener("input",renderCommands);commandInput.addEventListener("keydown",e=>{if(e.key==="ArrowDown"){e.preventDefault();selected=(selected+1)%filtered.length;renderCommands();commandItems.children[selected]?.classList.add("selected")}else if(e.key==="ArrowUp"){e.preventDefault();selected=(selected-1+filtered.length)%filtered.length;renderCommands();commandItems.children[selected]?.classList.add("selected")}else if(e.key==="Enter"&&filtered[selected])runCommand(filtered[selected])});
+commandBackdrop.addEventListener("click",e=>{if(e.target===commandBackdrop)closeCommands()});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openCommands()}if(e.key==="Escape"){if(!modal.hidden)closeProject();if(!commandBackdrop.hidden)closeCommands()}});
+})();
