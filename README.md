@@ -1,46 +1,42 @@
-# Muhammad Ali Abid — AI & Software Portfolio
+# Muhammad Ali Abid — AI Student & Builder
 
-A responsive, polished portfolio showcasing my learning journey as a BS Artificial Intelligence student at Bahauddin Zakariya University, Multan.
+Personal portfolio for my learning journey as a BS Artificial Intelligence student at Bahauddin Zakariya University, Multan.
 
-## Live website
+## Live portfolio
 https://ali-abid-ai.github.io/ali-ai-portfolio/
 
-## Featured work
-- **ALI HUB — Personal Digital Hub:** React, Vite, Supabase, Gemini AI, PostgreSQL. [Live demo](https://ali-hub-six.vercel.app/) · [Source repository](https://github.com/ali-abid-ai/ali-hub)
-- **C++ Programming:** practice repository for programming, OOP, data structures, algorithms, and university exercises. [Repository](https://github.com/ali-abid-ai/cpp-programming)
-- **Bus Reservation System:** academic C++ project.
-- **Inventory Management System:** academic C++ project.
-- **BZU AI Assistant:** AI Studio prototype for student study and university information.
+## Featured project
+**ALI HUB — Personal Digital Workspace**  
+A cloud-connected personal productivity application featuring documents, books, assignments, quizzes, reminders, projects, calendar, repositories, website manager, and an AI assistant.
+- Live demo: https://ali-hub-six.vercel.app/
+- Source: https://github.com/ali-abid-ai/ali-hub
 
-## Site features
-- Responsive layouts for desktop, tablet, and mobile
-- Dark and light theme toggle with saved preference
-- Accessible mobile navigation and keyboard controls
-- Subtle motion and scroll-reveal effects (respects reduced-motion preferences)
-- Project showcases, education, skills, learning journey, and contact links
-- No framework build required; static HTML, CSS, and JavaScript
+## Other projects
+- **C++ Programming:** Topic-wise practice, coursework, OOP, DSA and problem-solving. https://github.com/ali-abid-ai/cpp-programming
+- **Bus Reservation System:** Academic C++ coursework project.
+- **Inventory Management System:** Academic C++ coursework project.
+- **BZU AI Assistant:** AI Studio prototype exploring a student/university assistant.
 
-## Structure
-```
-ali-ai-portfolio/
-├── index.html
-├── style.css
-├── script.js
-└── assets/
-    ├── profile.jpg
-    └── favicon.svg
-```
+## Features
+- Responsive layout across desktop, tablet and mobile
+- Dark/light theme with saved preference
+- Mobile navigation with keyboard support
+- Scroll progress indicator and back-to-top button
+- Active section navigation state
+- Reveal animations, reduced-motion support and fail-open content behavior
+- CSS-built project preview mockups
+- Accessible focus states, skip link, descriptive labels and semantic sections
+- No framework or build step required
 
-## Run locally
-Open `index.html` in a browser or use VS Code Live Server. No build tool, API key, or dependency installation is required.
+## Technology
+HTML · CSS · JavaScript · GitHub Pages
 
-## Deployment
-The site is published with GitHub Pages from the repository's main branch.
+## Local preview
+Open `index.html` directly or use VS Code Live Server. No package installation or API key required.
 
 ## Contact
 - GitHub: https://github.com/ali-abid-ai
 - LinkedIn: https://www.linkedin.com/in/muhammad-ali-abid-6b6bba379/
 - Email: raoa99075@gmail.com
 
----
-Built and maintained by Muhammad Ali Abid.
+Built by Muhammad Ali Abid.
