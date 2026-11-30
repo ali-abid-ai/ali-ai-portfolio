@@ -120,3 +120,13 @@ body.light .focus-primary{background:linear-gradient(145deg,#27344e,#1c231d 75%)
 body.light .focus-card p,body.light .focus-index{color:var(--muted)}
 body.light .focus-card a{color:#91a8ff}
 body.light .focus-icon{background:#b7f34a;color:#171a14}
+
+/* Accessibility and final interaction polish */
+.command-empty{padding:22px 18px;margin:0;color:var(--muted);font-size:.85rem}
+.command-item:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+.project-modal,.command-panel{max-height:min(84vh,760px);overflow:auto;overscroll-behavior:contain}
+body.modal-open{overflow:hidden}
+.focus-card:focus-within{outline:2px solid var(--cyan);outline-offset:2px}
+.project-card:focus-within{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:720px){.focus-section{padding-inline:0}.focus-heading p{font-size:.82rem}.intro-strip{border-radius:18px}.hero-shortcut{margin-left:0;width:100%;margin-top:4px}.nav-links.open{max-height:calc(100vh - 90px);overflow:auto}.project-search input{min-width:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transition:none!important}.pulse{animation:none!important}}
