@@ -27,3 +27,26 @@ function onScroll(){const scrollable=document.documentElement.scrollHeight-windo
 window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
 const emailLink=document.getElementById("emailLink");if(emailLink)emailLink.href="mailto:raoa99075@gmail.com";
+
+
+// Interactive project filters with keyboard-friendly button states.
+const filterButtons=[...document.querySelectorAll(".filter-chip")];
+const projectCards=[...document.querySelectorAll(".project-card[data-project-type]")];
+const filterStatus=document.getElementById("projectFilterStatus");
+filterButtons.forEach(button=>button.addEventListener("click",()=>{
+  const filter=button.dataset.filter;
+  let visible=0;
+  projectCards.forEach(card=>{
+    const match=filter==="all"||card.dataset.projectType===filter;
+    card.classList.toggle("is-filtered-out",!match);
+    if(match)visible++;
+  });
+  filterButtons.forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active))});
+  if(filterStatus)filterStatus.textContent=filter==="all"?`Showing all ${visible} projects`:`Showing ${visible} ${filter} project${visible===1?"":"s"}`;
+}));
+const toast=document.getElementById("siteToast");
+let toastTimer;
+function showToast(message){if(!toast)return;toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2400)}
+document.getElementById("copyEmail")?.addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText("raoa99075@gmail.com");showToast("Email copied to clipboard")}catch{showToast("Copy unavailable — use the Email me button")}
+});
