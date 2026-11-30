@@ -130,3 +130,28 @@ body.modal-open{overflow:hidden}
 .project-card:focus-within{outline:2px solid var(--cyan);outline-offset:3px}
 @media(max-width:720px){.focus-section{padding-inline:0}.focus-heading p{font-size:.82rem}.intro-strip{border-radius:18px}.hero-shortcut{margin-left:0;width:100%;margin-top:4px}.nav-links.open{max-height:calc(100vh - 90px);overflow:auto}.project-search input{min-width:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transition:none!important}.pulse{animation:none!important}}
+
+/* Portfolio refinement — editorial hierarchy and more deliberate surfaces */
+.hero{padding-top:82px;padding-bottom:72px;min-height:700px}
+.hero-left{max-width:620px}
+.hero h1{font-size:clamp(3.8rem,8vw,7.2rem);line-height:.94;letter-spacing:-.092em}
+.hero-intro{font-size:1rem;line-height:1.82;max-width:520px}
+.hero-overline{margin-top:34px}
+.hero-right{min-height:540px}
+.portrait-wrap{width:min(320px,78%);height:430px;border-radius:28px;transform:rotate(1deg);box-shadow:0 30px 90px rgba(0,0,0,.32),0 0 0 8px rgba(103,229,236,.025)}
+.ring-a{width:465px;height:465px}.ring-b{width:385px;height:385px}
+.floating-panel{border-radius:16px;padding:14px 17px}
+.intro-strip{margin-bottom:58px}
+.section{padding:112px 0}
+.section-head{margin-bottom:48px}
+.section-head h2{max-width:780px}
+.project-card,.about-card,.fact-card,.toolkit-card{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+.project-card:hover,.toolkit-card:hover,.fact-card:hover{transform:translateY(-3px);border-color:rgba(103,229,236,.24)}
+.project-body p{font-size:.83rem;line-height:1.8}
+.project-visual{min-height:280px}
+.featured .project-visual{min-height:390px}
+.focus-card{transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.focus-card:hover{transform:translateY(-4px)}
+@media(max-width:1000px){.hero{min-height:620px;padding-top:62px}.hero h1{font-size:clamp(3.5rem,9vw,6rem)}.portrait-wrap{height:390px}.hero-right{min-height:490px}}
+@media(max-width:720px){.hero{padding-top:42px;min-height:0;padding-bottom:45px}.hero h1{font-size:clamp(3.35rem,14vw,5.4rem)}.hero-intro{font-size:.9rem}.hero-right{min-height:420px}.portrait-wrap{height:350px;width:270px}.ring-a{width:360px;height:360px}.ring-b{width:305px;height:305px}.section{padding:76px 0}.section-head{margin-bottom:32px}.project-visual{min-height:240px}.featured .project-visual{min-height:290px}}
+@media(prefers-reduced-motion:reduce){.focus-card:hover,.project-card:hover,.toolkit-card:hover,.fact-card:hover{transform:none}}
