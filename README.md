@@ -40,3 +40,8 @@ Open `index.html` directly or use VS Code Live Server. No package installation o
 - Email: raoa99075@gmail.com
 
 Built by Muhammad Ali Abid.
+
+
+## Interactive details
+- Filter project cards by personal, academic, and prototype work
+- Copy the contact email with a confirmation toast
