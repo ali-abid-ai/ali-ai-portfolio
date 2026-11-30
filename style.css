@@ -155,3 +155,10 @@ body.modal-open{overflow:hidden}
 @media(max-width:1000px){.hero{min-height:620px;padding-top:62px}.hero h1{font-size:clamp(3.5rem,9vw,6rem)}.portrait-wrap{height:390px}.hero-right{min-height:490px}}
 @media(max-width:720px){.hero{padding-top:42px;min-height:0;padding-bottom:45px}.hero h1{font-size:clamp(3.35rem,14vw,5.4rem)}.hero-intro{font-size:.9rem}.hero-right{min-height:420px}.portrait-wrap{height:350px;width:270px}.ring-a{width:360px;height:360px}.ring-b{width:305px;height:305px}.section{padding:76px 0}.section-head{margin-bottom:32px}.project-visual{min-height:240px}.featured .project-visual{min-height:290px}}
 @media(prefers-reduced-motion:reduce){.focus-card:hover,.project-card:hover,.toolkit-card:hover,.fact-card:hover{transform:none}}
+
+/* Project modal case-study details */
+.modal-story{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.modal-story-item{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(100,132,200,.045)}
+.modal-story-item h3{margin:0 0 6px;color:var(--cyan);font:500 .61rem "DM Mono";letter-spacing:.08em;text-transform:uppercase}
+.modal-story-item p{margin:0;font-size:.72rem;line-height:1.65;color:var(--muted)}
+@media(max-width:560px){.modal-story{grid-template-columns:1fr}.project-modal{max-height:calc(100vh - 36px);overflow-y:auto}}
