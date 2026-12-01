@@ -313,3 +313,39 @@ html{scroll-padding-top:100px}
  .filters{row-gap:8px}
  .filter{min-height:42px}
 }
+
+
+/* 2026 professional finish: cleaner depth, clearer hierarchy, and a discreet utility */
+:root{--line-strong:color-mix(in srgb,var(--cyan) 25%,var(--line));--surface-raised:color-mix(in srgb,var(--surface) 82%,var(--bg2));}
+.section-head{max-width:760px}
+.section-head h2{letter-spacing:-.065em}
+.section-label{font-weight:700}
+.section-sub{max-width:680px}
+.project-card,.about-card,.toolkit-card,.fact-card,.timeline-item{border-color:var(--line);box-shadow:0 12px 34px rgba(0,0,0,.07)}
+.project-card:hover,.toolkit-card:hover,.fact-card:hover,.timeline-item:hover{border-color:var(--line-strong)}
+.project-card:focus-within,.toolkit-card:focus-within{border-color:var(--cyan);box-shadow:0 0 0 1px color-mix(in srgb,var(--cyan) 18%,transparent),var(--shadow)}
+.hero-intro{max-width:600px}
+.hero-title{font-weight:700}
+.hero-right{filter:drop-shadow(0 16px 36px rgba(20,60,120,.12))}
+.portrait-wrap img{object-fit:cover}
+.intro-strip{border-color:var(--line-strong)}
+.focus-card{box-shadow:0 14px 36px rgba(0,0,0,.08)}
+.focus-primary{background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 92%,var(--blue)),var(--surface))}
+.focus-card h3{letter-spacing:-.025em}
+.contact-card{position:relative;overflow:hidden;border-color:var(--line-strong)}
+.contact-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 55%,color-mix(in srgb,var(--cyan) 6%,transparent));}
+.footer{border-top-color:var(--line-strong)}
+.back-to-top{position:fixed;right:max(18px,calc((100vw - 1200px)/2));bottom:24px;z-index:80;width:48px;height:48px;border:1px solid var(--line-strong);border-radius:15px;background:color-mix(in srgb,var(--surface) 88%,transparent);color:var(--cyan);font-size:1.3rem;box-shadow:0 12px 32px rgba(0,0,0,.18);backdrop-filter:blur(12px);cursor:pointer;display:grid;place-items:center;transition:transform .2s,border-color .2s,background .2s}
+.back-to-top:hover{transform:translateY(-3px);border-color:var(--cyan);background:var(--surface)}
+.back-to-top[hidden]{display:none}
+@media(hover:hover) and (pointer:fine){
+ .project-card,.toolkit-card,.fact-card,.timeline-item{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+ .project-card:hover,.toolkit-card:hover,.fact-card:hover,.timeline-item:hover{transform:translateY(-4px)}
+}
+@media(max-width:720px){
+ .back-to-top{right:14px;bottom:16px;width:46px;height:46px;border-radius:14px}
+ .section-head h2{letter-spacing:-.05em}
+ .hero-right{filter:none}
+}
+@media(prefers-reduced-motion:reduce){.back-to-top,.project-card,.toolkit-card,.fact-card,.timeline-item{transition:none!important}.back-to-top:hover{transform:none}}
+body.light .back-to-top{background:rgba(255,255,255,.9);box-shadow:0 12px 30px rgba(38,58,94,.12)}

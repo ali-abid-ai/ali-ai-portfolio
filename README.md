@@ -27,7 +27,7 @@ Print-friendly layout includes a save-as-PDF option.
 - Accessible navigation, focus states, reduced-motion support
 - CV page with print/save-PDF action
 - SEO metadata, structured profile data, sitemap, robots.txt, and llms.txt
-- Static HTML/CSS/JavaScript; no build tool, backend, or API key required
+- Static HTML/CSS/JavaScript; no build tool, backend, or API key required\n- Scroll progress announced accessibly; floating back-to-top control appears after scrolling\n- Final visual polish for card depth, focus-within states, contrast-aware surfaces, and motion-respecting hover effects
 
 ## Quality & maintenance notes
 - GitHub Pages deployment workflow is enabled; latest checked deployment completed successfully.
