@@ -32,6 +32,7 @@ Print-friendly layout includes a save-as-PDF option.
 - Final visual polish for card depth, focus-within states, contrast-aware surfaces, and motion-respecting hover effects
 
 ## Quality & maintenance notes
+- Automated browser smoke tests cover filters, search, modal, theme, keyboard command palette, CV and mobile overflow on pushes and pull requests.
 - GitHub Pages deployment workflow is enabled; latest checked deployment completed successfully.
 - Latest static checks report zero duplicate IDs, zero unsafe external links, zero buttons missing explicit types, zero images missing alt text, and zero malformed monospace CSS declarations. CV social metadata and keyboard-focus styling were also improved.
 - Browser-based device testing and Lighthouse scores are not yet recorded; do not treat static checks as a substitute for them. The latest maintenance pass also corrected malformed monospace font-family declarations and reinforced modal/command-panel keyboard focus containment.
