@@ -25,7 +25,7 @@ Print-friendly layout includes a save-as-PDF option.
 - Project categories, live search, case-study modal
 - Ctrl/Cmd + K keyboard command palette
 - Accessible navigation, focus states, reduced-motion support
-- CV page with print/save-PDF action
+- CV page with print/save-PDF action and keyboard skip link\n- Native device sharing with copy-link fallback; project search can clear using Escape
 - SEO metadata, structured profile data, sitemap, robots.txt, and llms.txt
 - Static HTML/CSS/JavaScript; no build tool, backend, or API key required
 - Scroll progress announced accessibly; floating back-to-top control appears after scrolling
