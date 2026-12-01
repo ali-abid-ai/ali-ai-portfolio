@@ -14,6 +14,9 @@ for (const link of cv.matchAll(/href=["']#([^"']+)["']/g)) if (!cvIds.includes(l
 for (const link of cv.matchAll(/(?:href|src)=["']([^"']+)["']/gi)) { const value=link[1]; if (/^(https?:|mailto:|tel:|#|data:|javascript:)/i.test(value)) continue; const local=value.split(/[?#]/)[0]; if(local && !fs.existsSync(local)) errors.push("CV local asset missing: "+local); }
 if (!cv.includes('id="cv-main"')) errors.push("CV skip-link target missing.");
 if (!cv.includes("window.print()")) errors.push("CV print/save-PDF action missing.");
+if (!cv.includes(".cv-skip:focus{top:12px}")) errors.push("CV skip-link must have visible keyboard-focus positioning outside print styles.");
+if (!cv.includes("a:focus-visible,button:focus-visible{outline:3px solid var(--accent)")) errors.push("CV screen keyboard-focus indicator missing.");
+if (cv.includes("section{break-inside:avoid}")) errors.push("CV should not force large sections to break awkwardly across pages.");
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
 const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
