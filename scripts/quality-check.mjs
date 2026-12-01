@@ -8,8 +8,8 @@ const cv = fs.readFileSync("cv.html", "utf8");
 const cvIds = [...cv.matchAll(/id="([^"]+)"/g)].map(m => m[1]);
 const cvDuplicateIds = cvIds.filter((id, i) => cvIds.indexOf(id) !== i);
 if (cvDuplicateIds.length) errors.push("CV duplicate IDs: " + [...new Set(cvDuplicateIds)].join(", "));
-for (const button of cv.matchAll(/<button\\b[^>]*>/gi)) if (!/type=["'](?:button|submit|reset)["']/i.test(button[0])) errors.push("CV button missing explicit type: " + button[0]);
-for (const image of cv.matchAll(/<img\\b[^>]*>/gi)) if (!/alt=["']/i.test(image[0])) errors.push("CV image missing alt text: " + image[0]);
+for (const button of cv.matchAll(/<button\b[^>]*>/gi)) if (!/type=["'](?:button|submit|reset)["']/i.test(button[0])) errors.push("CV button missing explicit type: " + button[0]);
+for (const image of cv.matchAll(/<img\b[^>]*>/gi)) if (!/alt=["']/i.test(image[0])) errors.push("CV image missing alt text: " + image[0]);
 for (const link of cv.matchAll(/href=["']#([^"']+)["']/g)) if (!cvIds.includes(link[1])) errors.push("CV anchor target missing: #" + link[1]);
 for (const link of cv.matchAll(/(?:href|src)=["']([^"']+)["']/gi)) { const value=link[1]; if (/^(https?:|mailto:|tel:|#|data:|javascript:)/i.test(value)) continue; const local=value.split(/[?#]/)[0]; if(local && !fs.existsSync(local)) errors.push("CV local asset missing: "+local); }
 if (!cv.includes('id="cv-main"')) errors.push("CV skip-link target missing.");

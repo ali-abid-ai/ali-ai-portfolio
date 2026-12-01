@@ -4,7 +4,7 @@ const browser=await chromium.launch({headless:true});
 const page=await browser.newPage({viewport:{width:1365,height:900}});
 const errors=[]; page.on("pageerror",e=>errors.push(e.message));
 try {
- await page.goto("http://127.0.0.1:4173/ali-ai-portfolio/",{waitUntil:"networkidle"});
+ await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
  assert.equal(await page.locator(".project-card").count(),5);
  await page.getByRole("button",{name:/Academic/}).click();
  assert.equal(await page.locator(".project-card:not(.hidden)").count(),2);
@@ -18,7 +18,7 @@ try {
  await page.getByRole("button",{name:"Switch theme"}).click(); assert.equal(await page.locator("body").evaluate(el=>el.classList.contains("light")),true);
  await page.keyboard.press("Control+k"); assert.equal(await page.locator("#commandBackdrop").isVisible(),true);
  await page.getByRole("combobox",{name:"Search quick navigation commands"}).fill("toolkit"); await page.keyboard.press("Enter");
- await page.goto("http://127.0.0.1:4173/ali-ai-portfolio/cv.html",{waitUntil:"networkidle"});
+ await page.goto("http://127.0.0.1:4173/cv.html",{waitUntil:"networkidle"});
  assert.equal(await page.locator("#cv-main h1").textContent(),"Muhammad Ali Abid");
  await page.setViewportSize({width:390,height:844}); assert.equal(await page.locator("body").evaluate(el=>el.scrollWidth<=window.innerWidth),true,"Mobile width overflow");
  assert.equal(errors.length,0,"Browser runtime errors: "+errors.join("; "));
