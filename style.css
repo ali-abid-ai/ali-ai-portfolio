@@ -301,3 +301,15 @@ html{scroll-padding-top:100px}
 /* Project filter count badges */
 .filter-count{display:inline-flex;align-items:center;justify-content:center;min-width:1.4em;height:1.4em;padding:0 .35em;border-radius:999px;background:var(--bg2);font:500 .65rem monospace;line-height:1}
 .filter.active .filter-count{background:rgba(103,229,236,.13);opacity:1}
+
+/* Touch-friendly control sizing and CV keyboard focus */
+@media (pointer:coarse){
+ .menu-btn,.theme-btn,.filter,.search-clear,.details-btn,.modal-close,.command-close{min-width:44px;min-height:44px}
+ .nav-links a{min-height:44px;display:flex;align-items:center}
+ .filter{padding-inline:12px}
+}
+@media(max-width:720px){
+ .menu-btn,.theme-btn{min-width:44px;min-height:44px}
+ .filters{row-gap:8px}
+ .filter{min-height:42px}
+}
