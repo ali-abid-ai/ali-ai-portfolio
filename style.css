@@ -371,3 +371,54 @@ body.light .back-to-top{background:rgba(255,255,255,.9);box-shadow:0 12px 30px r
  .footer-inner{gap:12px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Visual hierarchy refinement — December 2026 */
+.hero{isolation:isolate}
+.hero-left{max-width:650px}
+.hero h1{letter-spacing:-.075em;line-height:.98}
+.hero-intro{font-size:clamp(1rem,1.35vw,1.12rem);line-height:1.82;color:var(--muted)}
+.hero-actions .btn{min-height:48px}
+.hero-right{isolation:isolate}
+.hero-right:before{content:"";position:absolute;inset:7% 6%;z-index:-1;border-radius:50%;background:radial-gradient(ellipse,rgba(95,125,255,.12),rgba(65,205,220,.05) 45%,transparent 72%);filter:blur(10px)}
+.portrait-wrap{border:1px solid color-mix(in srgb,var(--cyan) 32%,var(--line));box-shadow:0 24px 80px rgba(0,0,0,.24),0 0 0 8px color-mix(in srgb,var(--cyan) 4%,transparent)}
+.portrait-label{backdrop-filter:blur(14px)}
+.section{scroll-margin-top:92px}
+.section-head{max-width:790px}
+.section-head h2{letter-spacing:-.065em;line-height:1.08}
+.section-sub{max-width:650px;line-height:1.8}
+.intro-strip{border-radius:20px;box-shadow:0 14px 38px rgba(0,0,0,.08)}
+.feature-card,.fact-card,.toolkit-card,.timeline-item{border-color:color-mix(in srgb,var(--line-strong) 72%,var(--line))}
+.feature-card{box-shadow:var(--shadow)}
+.fact-card{transition:border-color .2s,background .2s}
+.fact-card:hover{border-color:color-mix(in srgb,var(--cyan) 38%,var(--line))}
+.project-card{overflow:hidden;position:relative;transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+.project-card:focus-within{border-color:color-mix(in srgb,var(--cyan) 45%,var(--line))}
+.project-card.featured{border-color:color-mix(in srgb,var(--blue) 36%,var(--line));box-shadow:0 22px 60px rgba(40,65,125,.12)}
+.project-card.featured .project-visual{background-image:linear-gradient(145deg,rgba(104,137,255,.1),transparent 55%)}
+.project-visual{min-height:275px}
+.featured .project-visual{min-height:390px}
+.project-body h3{letter-spacing:-.04em}
+.project-body p{line-height:1.78}
+.project-links{padding-top:4px}
+.details-btn{border-color:color-mix(in srgb,var(--cyan) 24%,var(--line))}
+.toolkit-card{border-radius:18px;background:linear-gradient(155deg,color-mix(in srgb,var(--surface) 96%,var(--blue)),var(--surface))}
+.toolkit-card h3{letter-spacing:-.035em}
+.timeline-item{background:linear-gradient(155deg,color-mix(in srgb,var(--surface) 96%,var(--cyan)),var(--surface))}
+.contact-card{box-shadow:0 24px 70px rgba(30,60,125,.12)}
+.contact-actions{gap:12px}
+.footer{padding-block:28px}
+body.light .hero-right:before{background:radial-gradient(ellipse,rgba(95,125,255,.15),rgba(65,205,220,.07) 45%,transparent 72%)}
+body.light .portrait-wrap{box-shadow:0 24px 70px rgba(38,58,94,.15),0 0 0 8px rgba(70,120,190,.04)}
+body.light .intro-strip{box-shadow:0 14px 38px rgba(38,58,94,.06)}
+body.light .project-card.featured{box-shadow:0 22px 60px rgba(40,65,125,.1)}
+@media(max-width:720px){
+ .hero h1{letter-spacing:-.07em}
+ .section{scroll-margin-top:78px}
+ .section-head{margin-bottom:30px}
+ .project-visual{min-height:230px}
+ .featured .project-visual{min-height:290px}
+ .project-card.featured .project-visual{background-image:linear-gradient(145deg,rgba(104,137,255,.08),transparent 55%)}
+ .feature-card{padding:24px}
+ .intro-strip{border-radius:16px}
+}
+@media(prefers-reduced-motion:reduce){.project-card,.fact-card{transition:none!important}}

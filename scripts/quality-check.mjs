@@ -26,6 +26,8 @@ if (!html.includes('href="#main"')) errors.push("Missing skip-to-content link.")
 if (!js.includes('setAttribute("aria-current","location")')) errors.push("Navigation active state must expose aria-current.");
 if (!js.includes('setAttribute("aria-pressed",String(light))')) errors.push("Theme toggle must expose its pressed state.");
 if (!css.includes(":focus-visible")) errors.push("Missing visible keyboard focus styling.");
+for (const rule of [".hero h1{",".portrait-wrap{",".project-card.featured{",".toolkit-card{",".timeline-item{"]) if (!css.includes(rule)) errors.push("Missing visual refinement rule: "+rule);
+if (!css.includes(".project-card:focus-within")) errors.push("Project cards need a visible focus-within state.");
 if (!css.includes("prefers-reduced-motion:reduce")) errors.push("Missing reduced-motion CSS handling.");
 
 for (const meta of ['name="description"','rel="canonical"','property="og:title"','property="og:description"','property="og:image"','name="twitter:card"']) {
@@ -57,4 +59,4 @@ if (errors.length) {
 }
 console.log("Portfolio quality checks passed.");
 console.log("HTML IDs: " + ids.length + " (no duplicates)");
-console.log("Buttons, image alt text, external link safety, selector references, interactive collections, keyboard focus, reduced motion, active navigation, theme state, local files, SEO/social tags, structured data, sitemap and robots verified.");
+console.log("Buttons, image alt text, external link safety, selector references, interactive collections, keyboard focus, visual refinement rules, reduced motion, active navigation, theme state, local files, SEO/social tags, structured data, sitemap and robots verified.");
