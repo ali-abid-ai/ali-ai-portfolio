@@ -32,7 +32,7 @@ Print-friendly layout includes a save-as-PDF option.
 ## Quality & maintenance notes
 - GitHub Pages deployment workflow is enabled; latest checked deployment completed successfully.
 - Static markup checks previously reported no duplicate IDs, missing anchor targets, missing image alt text, unlabeled inputs, or unsafe `target="_blank"` links.
-- Browser-based device testing and Lighthouse scores are not yet recorded; do not treat static checks as a substitute for them.
+- Browser-based device testing and Lighthouse scores are not yet recorded; do not treat static checks as a substitute for them. The latest maintenance pass also corrected malformed monospace font-family declarations and reinforced modal/command-panel keyboard focus containment.
 - Social preview currently uses an SVG asset. A PNG version remains a compatibility improvement to complete.
 
 ## Run locally
