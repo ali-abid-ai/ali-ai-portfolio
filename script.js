@@ -1,6 +1,7 @@
 (()=>{"use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const body=document.body,nav=$("#navLinks a"),menu=$("#menuToggle"),navBox=$("#navLinks"),theme=$("#themeToggle"),progress=$("#scrollProgress"),progressTrack=$(".progress-track"),toast=$("#toast");\nconst topButton=document.createElement("button");topButton.type="button";topButton.className="back-to-top";topButton.setAttribute("aria-label","Back to top");topButton.title="Back to top";topButton.innerHTML="<span aria-hidden=\\"true\\">↑</span>";topButton.hidden=true;document.body.append(topButton);topButton.addEventListener("click",()=>window.scrollTo({top:0,behavior:reduced?"auto":"smooth"}));
+const body=document.body,nav=$("#navLinks a"),menu=$("#menuToggle"),navBox=$("#navLinks"),theme=$("#themeToggle"),progress=$("#scrollProgress"),progressTrack=$(".progress-track"),toast=$("#toast");
+const topButton=document.createElement("button");topButton.type="button";topButton.className="back-to-top";topButton.setAttribute("aria-label","Back to top");topButton.title="Back to top";topButton.innerHTML="<span aria-hidden=\\"true\\">↑</span>";topButton.hidden=true;document.body.append(topButton);topButton.addEventListener("click",()=>window.scrollTo({top:0,behavior:reduced?"auto":"smooth"}));
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 try{if(localStorage.getItem("portfolio-theme")==="light")body.classList.add("light")}catch{}
 function themeUpdate(){const light=body.classList.contains("light");theme?.setAttribute("aria-label",light?"Switch to dark theme":"Switch to light theme");theme.textContent=light?"☾":"◐";document.querySelector('meta[name="theme-color"]')?.setAttribute("content",light?"#f4f3ed":"#090d16")}
