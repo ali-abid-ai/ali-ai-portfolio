@@ -2,6 +2,7 @@ import fs from "node:fs";
 
 const html = fs.readFileSync("index.html", "utf8");
 const js = fs.readFileSync("script.js", "utf8");
+const css = fs.readFileSync("style.css", "utf8");
 const errors = [];
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
 const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
@@ -22,6 +23,10 @@ if (!js.includes('nav=$$("#navLinks a")')) errors.push("Navigation links must be
 if (!js.includes('filters=$$(".filter"),cards=$$(".project-card")')) errors.push("Project filter/card selectors must be collections.");
 if (!html.includes('id="main"')) errors.push("Missing main content target for skip link.");
 if (!html.includes('href="#main"')) errors.push("Missing skip-to-content link.");
+if (!js.includes('setAttribute("aria-current","location")')) errors.push("Navigation active state must expose aria-current.");
+if (!js.includes('setAttribute("aria-pressed",String(light))')) errors.push("Theme toggle must expose its pressed state.");
+if (!css.includes(":focus-visible")) errors.push("Missing visible keyboard focus styling.");
+if (!css.includes("prefers-reduced-motion:reduce")) errors.push("Missing reduced-motion CSS handling.");
 
 for (const meta of ['name="description"','rel="canonical"','property="og:title"','property="og:description"','property="og:image"','name="twitter:card"']) {
   if (!html.includes(meta)) errors.push("Missing SEO/social metadata: " + meta);
@@ -52,4 +57,4 @@ if (errors.length) {
 }
 console.log("Portfolio quality checks passed.");
 console.log("HTML IDs: " + ids.length + " (no duplicates)");
-console.log("Buttons, image alt text, external link safety, selector references, interactive collections, local files, SEO/social tags, structured data, sitemap and robots verified.");
+console.log("Buttons, image alt text, external link safety, selector references, interactive collections, keyboard focus, reduced motion, active navigation, theme state, local files, SEO/social tags, structured data, sitemap and robots verified.");

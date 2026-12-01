@@ -349,3 +349,25 @@ html{scroll-padding-top:100px}
 }
 @media(prefers-reduced-motion:reduce){.back-to-top,.project-card,.toolkit-card,.fact-card,.timeline-item{transition:none!important}.back-to-top:hover{transform:none}}
 body.light .back-to-top{background:rgba(255,255,255,.9);box-shadow:0 12px 30px rgba(38,58,94,.12)}
+
+/* Final interaction and mobile clarity pass */
+:where(a,button,input,[tabindex]):focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:5px}
+.nav-links a[aria-current="location"]{color:var(--cyan);position:relative}
+.nav-links a[aria-current="location"]:not(.nav-contact):after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.filter[aria-pressed="true"]{border-color:color-mix(in srgb,var(--cyan) 50%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--cyan) 12%,transparent) inset}
+.project-search:focus-within{border-color:var(--line-strong);box-shadow:0 0 0 3px color-mix(in srgb,var(--cyan) 8%,transparent)}
+.project-card .project-links{align-items:center;flex-wrap:wrap;gap:12px}
+.project-card .details-btn{margin-left:auto}
+@media(max-width:720px){
+ .hero{padding-top:42px;padding-bottom:32px;min-height:auto}
+ .hero-intro{font-size:.91rem;line-height:1.75}
+ .hero-social{gap:10px}
+ .hero-shortcut{width:100%;margin-left:0}
+ .work-controls{gap:12px}
+ .project-search{width:100%;max-width:none}
+ .result-count{margin-left:0}
+ .project-card .details-btn{margin-left:0}
+ .contact-actions .btn{flex:1 1 145px}
+ .footer-inner{gap:12px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
