@@ -4,6 +4,17 @@ const html = fs.readFileSync("index.html", "utf8");
 const js = fs.readFileSync("script.js", "utf8");
 const css = fs.readFileSync("style.css", "utf8");
 const errors = [];
+const cv = fs.readFileSync("cv.html", "utf8");
+const cvIds = [...cv.matchAll(/id="([^"]+)"/g)].map(m => m[1]);
+const cvDuplicateIds = cvIds.filter((id, i) => cvIds.indexOf(id) !== i);
+if (cvDuplicateIds.length) errors.push("CV duplicate IDs: " + [...new Set(cvDuplicateIds)].join(", "));
+for (const button of cv.matchAll(/<button\\b[^>]*>/gi)) if (!/type=["'](?:button|submit|reset)["']/i.test(button[0])) errors.push("CV button missing explicit type: " + button[0]);
+for (const image of cv.matchAll(/<img\\b[^>]*>/gi)) if (!/alt=["']/i.test(image[0])) errors.push("CV image missing alt text: " + image[0]);
+for (const link of cv.matchAll(/href=["']#([^"']+)["']/g)) if (!cvIds.includes(link[1])) errors.push("CV anchor target missing: #" + link[1]);
+for (const link of cv.matchAll(/(?:href|src)=["']([^"']+)["']/gi)) { const value=link[1]; if (/^(https?:|mailto:|tel:|#|data:|javascript:)/i.test(value)) continue; const local=value.split(/[?#]/)[0]; if(local && !fs.existsSync(local)) errors.push("CV local asset missing: "+local); }
+if (!cv.includes('id="cv-main"')) errors.push("CV skip-link target missing.");
+if (!cv.includes("window.print()")) errors.push("CV print/save-PDF action missing.");
+
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
 const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
 if (duplicates.length) errors.push("Duplicate HTML IDs: " + [...new Set(duplicates)].join(", "));
@@ -61,5 +72,6 @@ if (errors.length) {
   process.exit(1);
 }
 console.log("Portfolio quality checks passed.");
+console.log("CV static checks passed: IDs, anchors, button types, alt text, local files, skip link and print action.");
 console.log("HTML IDs: " + ids.length + " (no duplicates)");
 console.log("Buttons, image alt text, external link safety, selector references, interactive collections, keyboard focus, visual refinement rules, reduced motion, active navigation, theme state, native sharing, search Escape-clear, local files, SEO/social tags, structured data, sitemap, robots and contact card verified.");
