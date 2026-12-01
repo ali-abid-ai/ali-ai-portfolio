@@ -5,6 +5,9 @@ A responsive, accessible portfolio website for my BS Artificial Intelligence lea
 ## Live site
 https://ali-abid-ai.github.io/ali-ai-portfolio/
 
+## CV
+View the CV page: https://ali-abid-ai.github.io/ali-ai-portfolio/cv.html
+
 ## Featured project
 **ALI HUB — Personal Digital Workspace**
 - Live: https://ali-hub-six.vercel.app/
