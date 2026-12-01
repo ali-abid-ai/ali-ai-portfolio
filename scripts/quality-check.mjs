@@ -37,7 +37,7 @@ const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/scr
 if (!jsonLd) errors.push("Missing JSON-LD structured data.");
 else { try { JSON.parse(jsonLd[1]); } catch { errors.push("JSON-LD structured data is invalid JSON."); } }
 
-for (const required of ["robots.txt","sitemap.xml","llms.txt"]) if (!fs.existsSync(required)) errors.push("Missing discoverability file: " + required);
+for (const required of ["robots.txt","sitemap.xml","llms.txt","contact.vcf"]) if (!fs.existsSync(required)) errors.push("Missing discoverability file: " + required);
 if (fs.existsSync("robots.txt") && !fs.readFileSync("robots.txt","utf8").includes("sitemap.xml")) errors.push("robots.txt does not point to sitemap.xml");
 if (fs.existsSync("sitemap.xml")) {
   const map=fs.readFileSync("sitemap.xml","utf8");
@@ -59,4 +59,4 @@ if (errors.length) {
 }
 console.log("Portfolio quality checks passed.");
 console.log("HTML IDs: " + ids.length + " (no duplicates)");
-console.log("Buttons, image alt text, external link safety, selector references, interactive collections, keyboard focus, visual refinement rules, reduced motion, active navigation, theme state, local files, SEO/social tags, structured data, sitemap and robots verified.");
+console.log("Buttons, image alt text, external link safety, selector references, interactive collections, keyboard focus, visual refinement rules, reduced motion, active navigation, theme state, local files, SEO/social tags, structured data, sitemap, robots and contact card verified.");
