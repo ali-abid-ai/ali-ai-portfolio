@@ -1,28 +1,41 @@
 import fs from "node:fs";
-import path from "node:path";
 
 const html = fs.readFileSync("index.html", "utf8");
 const js = fs.readFileSync("script.js", "utf8");
 const errors = [];
-const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map(m => m[1]);
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
 const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
 if (duplicates.length) errors.push("Duplicate HTML IDs: " + [...new Set(duplicates)].join(", "));
 
-for (const tag of html.matchAll(/<button\\b[^>]*>/gi)) {
-  if (!/\\btype=["'](?:button|submit|reset)["']/i.test(tag[0])) errors.push("Button without explicit type: " + tag[0]);
+for (const tag of html.matchAll(/<button\b[^>]*>/gi)) {
+  if (!/\btype=["'](?:button|submit|reset)["']/i.test(tag[0])) errors.push("Button without explicit type: " + tag[0]);
 }
-for (const tag of html.matchAll(/<img\\b[^>]*>/gi)) {
-  if (!/\\balt=["']/i.test(tag[0])) errors.push("Image without alt text: " + tag[0]);
+for (const tag of html.matchAll(/<img\b[^>]*>/gi)) {
+  if (!/\balt=["']/i.test(tag[0])) errors.push("Image without alt text: " + tag[0]);
 }
-for (const tag of html.matchAll(/<a\\b[^>]*target=["']_blank["'][^>]*>/gi)) {
-  if (!/\\brel=["'][^"']*noopener/i.test(tag[0])) errors.push("External blank link missing noopener: " + tag[0]);
+for (const tag of html.matchAll(/<a\b[^>]*target=["']_blank["'][^>]*>/gi)) {
+  if (!/\brel=["'][^"']*noopener/i.test(tag[0])) errors.push("External blank link missing noopener: " + tag[0]);
 }
-const staticIds = [...js.matchAll(/\\$\\("#([^"]+)"\\)/g)].map(m => m[1]).filter(id => !id.includes(" "));
+const staticIds = [...js.matchAll(/\$\("#([^"]+)"\)/g)].map(m => m[1]).filter(id => !id.includes(" "));
 for (const id of [...new Set(staticIds)]) if (!ids.includes(id)) errors.push("Script selector references missing HTML ID: #" + id);
 if (!js.includes('nav=$$("#navLinks a")')) errors.push("Navigation links must be selected as a collection.");
 if (!js.includes('filters=$$(".filter"),cards=$$(".project-card")')) errors.push("Project filter/card selectors must be collections.");
 if (!html.includes('id="main"')) errors.push("Missing main content target for skip link.");
 if (!html.includes('href="#main"')) errors.push("Missing skip-to-content link.");
+
+for (const meta of ['name="description"','rel="canonical"','property="og:title"','property="og:description"','property="og:image"','name="twitter:card"']) {
+  if (!html.includes(meta)) errors.push("Missing SEO/social metadata: " + meta);
+}
+const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+if (!jsonLd) errors.push("Missing JSON-LD structured data.");
+else { try { JSON.parse(jsonLd[1]); } catch { errors.push("JSON-LD structured data is invalid JSON."); } }
+
+for (const required of ["robots.txt","sitemap.xml","llms.txt"]) if (!fs.existsSync(required)) errors.push("Missing discoverability file: " + required);
+if (fs.existsSync("robots.txt") && !fs.readFileSync("robots.txt","utf8").includes("sitemap.xml")) errors.push("robots.txt does not point to sitemap.xml");
+if (fs.existsSync("sitemap.xml")) {
+  const map=fs.readFileSync("sitemap.xml","utf8");
+  for (const url of ["https://ali-abid-ai.github.io/ali-ai-portfolio/","https://ali-abid-ai.github.io/ali-ai-portfolio/cv.html"]) if (!map.includes(url)) errors.push("Sitemap missing expected URL: "+url);
+}
 
 const localFiles = new Set();
 for (const match of html.matchAll(/(?:href|src)=["']([^"']+)["']/gi)) {
@@ -30,14 +43,13 @@ for (const match of html.matchAll(/(?:href|src)=["']([^"']+)["']/gi)) {
   if (/^(?:https?:|mailto:|tel:|#|data:|javascript:)/i.test(url)) continue;
   localFiles.add(url.split(/[?#]/)[0]);
 }
-for (const file of localFiles) {
-  if (file && !fs.existsSync(file)) errors.push("Missing local file: " + file);
-}
+for (const file of localFiles) if (file && !fs.existsSync(file)) errors.push("Missing local file: " + file);
+
 if (errors.length) {
   console.error("Portfolio quality checks FAILED:");
   errors.forEach(e => console.error(" - " + e));
   process.exit(1);
 }
 console.log("Portfolio quality checks passed.");
-console.log("IDs: " + ids.length + " (no duplicates)");
-console.log("Buttons, image alt text, external link safety, static selectors, key interactive collections, and local files verified.");
+console.log("HTML IDs: " + ids.length + " (no duplicates)");
+console.log("Buttons, image alt text, external link safety, selector references, interactive collections, local files, SEO/social tags, structured data, sitemap and robots verified.");
