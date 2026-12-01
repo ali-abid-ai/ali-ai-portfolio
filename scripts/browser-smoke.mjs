@@ -15,7 +15,7 @@ try {
  await search.fill("bus"); await search.press("Escape"); assert.equal(await search.inputValue(),"");
  await page.locator('[data-project="hub"]').click(); assert.equal(await page.locator("#projectModal").isVisible(),true);
  assert.equal(await page.locator("#modalStory .modal-story-item").count(),4); await page.keyboard.press("Escape"); assert.equal(await page.locator("#projectModal").isHidden(),true);
- await page.getByRole("button",{name:"Switch theme"}).click(); assert.equal(await page.locator("body").evaluate(el=>el.classList.contains("light")),true);
+ await page.locator("#themeToggle").click(); assert.equal(await page.locator("body").evaluate(el=>el.classList.contains("light")),true);
  await page.keyboard.press("Control+k"); assert.equal(await page.locator("#commandBackdrop").isVisible(),true);
  await page.getByRole("combobox",{name:"Search quick navigation commands"}).fill("toolkit"); await page.keyboard.press("Enter");
  await page.goto("http://127.0.0.1:4173/cv.html",{waitUntil:"networkidle"});
