@@ -54,7 +54,10 @@ const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/scr
 if (!jsonLd) errors.push("Missing JSON-LD structured data.");
 else { try { JSON.parse(jsonLd[1]); } catch { errors.push("JSON-LD structured data is invalid JSON."); } }
 
-for (const required of ["robots.txt","sitemap.xml","llms.txt","contact.vcf"]) if (!fs.existsSync(required)) errors.push("Missing discoverability file: " + required);
+const notFound = fs.readFileSync("404.html", "utf8");
+if (!notFound.includes("<title>Page not found") || !notFound.includes("Back to portfolio") || !notFound.includes('href="cv.html"')) errors.push("Custom 404 page must include a title, home, and CV navigation.");
+if (!notFound.includes('name="robots" content="noindex,follow"')) errors.push("404 page should be excluded from indexing.");
+for (const required of ["robots.txt","sitemap.xml","llms.txt","contact.vcf","404.html"]) if (!fs.existsSync(required)) errors.push("Missing discoverability file: " + required);
 if (fs.existsSync("robots.txt") && !fs.readFileSync("robots.txt","utf8").includes("sitemap.xml")) errors.push("robots.txt does not point to sitemap.xml");
 if (fs.existsSync("sitemap.xml")) {
   const map=fs.readFileSync("sitemap.xml","utf8");
@@ -77,4 +80,4 @@ if (errors.length) {
 console.log("Portfolio quality checks passed.");
 console.log("CV static checks passed: IDs, anchors, button types, alt text, local files, skip link and print action.");
 console.log("HTML IDs: " + ids.length + " (no duplicates)");
-console.log("Buttons, image alt text, external link safety, selector references, interactive collections, keyboard focus, visual refinement rules, reduced motion, active navigation, theme state, native sharing, search Escape-clear, local files, SEO/social tags, structured data, sitemap, robots and contact card verified.");
+console.log("Buttons, image alt text, external link safety, selector references, interactive collections, keyboard focus, visual refinement rules, reduced motion, active navigation, theme state, native sharing, search Escape-clear, local files, SEO/social tags, structured data, sitemap, robots, contact card and custom 404 verified.");

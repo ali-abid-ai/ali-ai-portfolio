@@ -22,11 +22,15 @@ try {
  await page.locator("#themeToggle").click(); assert.equal(await page.locator("body").evaluate(el=>el.classList.contains("light")),true);
  await page.keyboard.press("Control+k"); assert.equal(await page.locator("#commandBackdrop").isVisible(),true);
  await page.getByRole("combobox",{name:"Search quick navigation commands"}).fill("toolkit"); await page.keyboard.press("Enter");
+ await page.goto("http://127.0.0.1:4173/404.html",{waitUntil:"networkidle"});
+ assert.equal(await page.locator("h1").textContent(),"That page isn’t here.");
+ assert.equal(await page.getByRole("link",{name:"Back to portfolio"}).getAttribute("href"),"./");
+ assert.equal(await page.getByRole("link",{name:"View CV"}).getAttribute("href"),"cv.html");
  await page.goto("http://127.0.0.1:4173/cv.html",{waitUntil:"networkidle"});
  assert.equal(await page.locator("#cv-main h1").textContent(),"Muhammad Ali Abid");
  const skip=page.locator(".cv-skip"); await skip.focus();
  assert.equal(await skip.evaluate(el=>getComputedStyle(el).top),"12px","CV skip-link should become visible when focused");
  await page.setViewportSize({width:390,height:844}); assert.equal(await page.locator("body").evaluate(el=>el.scrollWidth<=window.innerWidth),true,"Mobile width overflow");
  assert.equal(errors.length,0,"Browser runtime errors: "+errors.join("; "));
- console.log("Smoke tests passed: filters, search, empty state, Escape, modal, theme, command palette, CV and mobile width.");
+ console.log("Smoke tests passed: filters, search, empty state, Escape, modal, theme, command palette, 404 page, CV and mobile width.");
 } finally { await browser.close(); }
