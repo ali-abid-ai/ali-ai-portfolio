@@ -21,7 +21,10 @@ const staticIds = [...js.matchAll(/\$\("#([^"]+)"\)/g)].map(m => m[1]).filter(id
 for (const id of [...new Set(staticIds)]) if (!ids.includes(id)) errors.push("Script selector references missing HTML ID: #" + id);
 if (!js.includes('nav=$$("#navLinks a")')) errors.push("Navigation links must be selected as a collection.");
 if (!js.includes('filters=$$(".filter"),cards=$$(".project-card")')) errors.push("Project filter/card selectors must be collections.");
-if (!html.includes('id="main"')) errors.push("Missing main content target for skip link.");\nif (!html.includes('id="nativeShare"')) errors.push("Missing native share button.");\nif (!js.includes('navigator.share')) errors.push("Native share enhancement is missing.");\nif (!js.includes('e.key==="Escape"&&search.value')) errors.push("Project search should clear on Escape.");
+if (!html.includes('id="main"')) errors.push("Missing main content target for skip link.");
+if (!html.includes('id="nativeShare"')) errors.push("Missing native share button.");
+if (!js.includes('navigator.share')) errors.push("Native share enhancement is missing.");
+if (!js.includes('e.key==="Escape"&&search.value')) errors.push("Project search should clear on Escape.");
 if (!html.includes('href="#main"')) errors.push("Missing skip-to-content link.");
 if (!js.includes('setAttribute("aria-current","location")')) errors.push("Navigation active state must expose aria-current.");
 if (!js.includes('setAttribute("aria-pressed",String(light))')) errors.push("Theme toggle must expose its pressed state.");
