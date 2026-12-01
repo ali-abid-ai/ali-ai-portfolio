@@ -6,7 +6,7 @@ Responsive portfolio for my BS Artificial Intelligence learning and building jou
 https://ali-abid-ai.github.io/ali-ai-portfolio/
 
 ## CV
-View the CV page: https://ali-abid-ai.github.io/ali-ai-portfolio/cv.html
+View the CV page: https://ali-abid-ai.github.io/ali-ai-portfolio/cv.html  
 Print-friendly layout includes a save-as-PDF option.
 
 ## Featured project: ALI HUB
@@ -29,10 +29,16 @@ Print-friendly layout includes a save-as-PDF option.
 - SEO metadata, structured profile data, sitemap, robots.txt, and llms.txt
 - Static HTML/CSS/JavaScript; no build tool, backend, or API key required
 
+## Quality & maintenance notes
+- GitHub Pages deployment workflow is enabled; latest checked deployment completed successfully.
+- Static markup checks previously reported no duplicate IDs, missing anchor targets, missing image alt text, unlabeled inputs, or unsafe `target="_blank"` links.
+- Browser-based device testing and Lighthouse scores are not yet recorded; do not treat static checks as a substitute for them.
+- Social preview currently uses an SVG asset. A PNG version remains a compatibility improvement to complete.
+
 ## Run locally
-Open index.html or use VS Code Live Server.
+Open `index.html` or use VS Code Live Server.
 
 ## Contact
-GitHub: https://github.com/ali-abid-ai
-LinkedIn: https://www.linkedin.com/in/muhammad-ali-abid-6b6bba379/
+GitHub: https://github.com/ali-abid-ai  
+LinkedIn: https://www.linkedin.com/in/muhammad-ali-abid-6b6bba379/  
 Email: raoa99075@gmail.com
