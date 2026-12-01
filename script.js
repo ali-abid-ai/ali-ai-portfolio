@@ -1,6 +1,6 @@
 (()=>{"use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const body=document.body,nav=$("#navLinks a"),menu=$("#menuToggle"),navBox=$("#navLinks"),theme=$("#themeToggle"),progress=$("#scrollProgress"),progressTrack=$(".progress-track"),toast=$("#toast");
+const body=document.body,nav=$$("#navLinks a"),menu=$("#menuToggle"),navBox=$("#navLinks"),theme=$("#themeToggle"),progress=$("#scrollProgress"),progressTrack=$(".progress-track"),toast=$("#toast");
 const topButton=document.createElement("button");topButton.type="button";topButton.className="back-to-top";topButton.setAttribute("aria-label","Back to top");topButton.title="Back to top";topButton.textContent="↑";topButton.hidden=true;document.body.append(topButton);topButton.addEventListener("click",()=>window.scrollTo({top:0,behavior:reduced?"auto":"smooth"}));
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 try{if(localStorage.getItem("portfolio-theme")==="light")body.classList.add("light")}catch{}
