@@ -41,9 +41,12 @@ try {
  const skip=page.locator(".cv-skip"); await skip.focus();
  assert.equal(await skip.evaluate(el=>getComputedStyle(el).top),"12px","CV skip-link should become visible when focused");
  await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
+ for (const width of [320,360,390,430]) {
+  await page.setViewportSize({width,height:844});
+  const mobileOverflow=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth,elements:[...document.querySelectorAll("body *")].map(el=>({tag:el.tagName,id:el.id,className:typeof el.className==="string"?el.className:"",left:Math.round(el.getBoundingClientRect().left),right:Math.round(el.getBoundingClientRect().right),width:Math.round(el.getBoundingClientRect().width)})).filter(x=>x.width>0&&(x.left < -1||x.right>innerWidth+1)).slice(0,15)}));
+  assert.equal(mobileOverflow.body<=mobileOverflow.viewport,true,"Mobile width overflow at "+width+"px: "+JSON.stringify(mobileOverflow));
+ }
  await page.setViewportSize({width:390,height:844});
- const mobileOverflow=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth,elements:[...document.querySelectorAll("body *")].map(el=>({tag:el.tagName,id:el.id,className:typeof el.className==="string"?el.className:"",left:Math.round(el.getBoundingClientRect().left),right:Math.round(el.getBoundingClientRect().right),width:Math.round(el.getBoundingClientRect().width)})).filter(x=>x.width>0&&(x.left < -1||x.right>innerWidth+1)).slice(0,15)}));
- assert.equal(mobileOverflow.body<=mobileOverflow.viewport,true,"Mobile width overflow: "+JSON.stringify(mobileOverflow));
  const menu=page.locator("#menuToggle");
  await menu.click(); assert.equal(await menu.getAttribute("aria-expanded"),"true","Mobile menu should open accessibly");
  await page.keyboard.press("Escape"); assert.equal(await menu.getAttribute("aria-expanded"),"false","Escape should close mobile menu");
