@@ -8,11 +8,11 @@ try {
  assert.equal(await page.locator(".project-card").count(),5);
 
  assert.equal(await page.locator("#studio").count(),1,"Decision Studio should render");
- await page.locator("#fixedCost").fill("100000");
+ await page.locator("#fixedCost").evaluate(el=>{el.value="100000";el.dispatchEvent(new Event("input",{bubbles:true}))});
  assert.equal((await page.locator("#breakEvenUnits").textContent()).trim(),"286 units","Break-even model should recalculate from inputs");
- await page.locator("#reviewThreshold").fill("90");
+ await page.locator("#reviewThreshold").evaluate(el=>{el.value="90";el.dispatchEvent(new Event("input",{bubbles:true}))});
  assert.equal((await page.locator("#humanCount").textContent()).trim(),"7","Human review count should update with threshold");
- await page.locator("#gdSteps").fill("4");
+ await page.locator("#gdSteps").evaluate(el=>{el.value="4";el.dispatchEvent(new Event("input",{bubbles:true}))});
  assert.equal((await page.locator("#gdStepsValue").textContent()).trim(),"4 steps");
  assert.equal(await page.locator("#learning").count(),1,"Learning Hub should render");
  await page.locator("#flashReveal").click();
