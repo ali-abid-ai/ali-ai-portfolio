@@ -39,8 +39,8 @@ document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 
 /* Interactive AI learning lab — local, deterministic demonstrations. */
 const graph={A:["B","C"],B:["D","E"],C:["F","G"],D:[],E:[],F:[],G:[]};
-const graphNodes=$(".graph-node"),visitOrder=$("#visitOrder"),frontierOrder=$("#frontierOrder"),searchExplanation=$("#searchExplanation");
-const searchStep=$("#searchStep"),searchRun=$("#searchRun"),searchReset=$("#searchReset"),algorithmButtons=$(".algorithm-btn");
+const graphNodes=$$(".graph-node"),visitOrder=$("#visitOrder"),frontierOrder=$("#frontierOrder"),searchExplanation=$("#searchExplanation");
+const searchStep=$("#searchStep"),searchRun=$("#searchRun"),searchReset=$("#searchReset"),algorithmButtons=$$(".algorithm-btn");
 let searchAlgorithm="bfs",frontier=[],visited=[],activeNode=null,runTimer=null;
 function stopSearchRun(){if(runTimer!==null){clearInterval(runTimer);runTimer=null}if(searchRun)searchRun.textContent="Run"}
 function resetSearch(){stopSearchRun();frontier=["A"];visited=[];activeNode=null;renderSearch("Start at node A. Choose “Next step” to begin exploring the graph.");}
