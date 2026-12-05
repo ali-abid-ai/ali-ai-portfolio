@@ -89,6 +89,11 @@ if (!js.includes("function updateBreakEven()") || !js.includes("function updateR
 if (!js.includes("const flashDecks=") || !js.includes("const careerPaths=")) errors.push("Learning Hub flashcards or career navigator are missing.");
 if (!css.includes(".studio-grid{") || !css.includes(".learning-hub-grid{") || !css.includes(".career-roadmap{")) errors.push("Decision Studio or Learning Hub layout styles are missing.");
 
+
+for (const id of ["guideNew","guideHistorySearch","guideHistory","guideTitle","guideMessages","guideForm","guideInput","guideCopy","guideExport","guideRoadmap"]) if (id!=="guideRoadmap"&&!html.includes('id="'+id+'"')) errors.push("Portfolio Guide control missing: #"+id);
+if (!js.includes("function guideAsk(") || !js.includes("function guideRenderHistory()") || !js.includes("function guideAnswer(")) errors.push("Portfolio Guide conversation features are incomplete.");
+if (!css.includes(".guide-workspace{") || !css.includes(".guide-message.user") || !css.includes("@media(max-width:760px){.guide-workspace")) errors.push("Portfolio Guide responsive workspace styling is missing.");
+
 if (errors.length) {
   console.error("Portfolio quality checks FAILED:");
   errors.forEach(e => console.error(" - " + e));
