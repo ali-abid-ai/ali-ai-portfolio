@@ -82,6 +82,10 @@ try {
  assert.equal(await page.locator("#modalClose").evaluate(el=>document.activeElement===el),true,"Modal should focus its close button");
  await page.keyboard.press("Escape"); assert.equal(await page.locator("#projectModal").isHidden(),true);
  assert.equal(await hubDetails.evaluate(el=>document.activeElement===el),true,"Modal should return focus to its trigger");
+ await page.locator('[data-project="bzu"]').click();
+ assert.equal(await page.locator("#modalStory .modal-story-item").count(),6,"BZU AI Assistant case study should include trust and next-step notes");
+ assert.match(await page.locator("#modalStory").textContent(),/verified official material/i);
+ await page.locator("#modalClose").click();
  await page.locator("#themeToggle").click(); assert.equal(await page.locator("body").evaluate(el=>el.classList.contains("light")),true);
  await page.keyboard.press("Control+k"); assert.equal(await page.locator("#commandBackdrop").isVisible(),true);
  assert.equal(await page.locator("body").evaluate(el=>el.classList.contains("command-open")),true);
