@@ -28,7 +28,7 @@ Academic work without a public source repository is labelled clearly rather than
 ## Portfolio features
 
 - Responsive desktop, tablet, and mobile layout with dark/light theme.
-- Project categories, live search, and project case-study dialogs.\n- Interactive AI Lab with a step-by-step BFS/DFS graph explorer and a local AI fundamentals quiz.\n- Decision Studio with a break-even calculator, confidence-threshold simulation, and gradient-descent visualizer.\n- Learning Hub with local flashcards, a five-day study-plan generator, and a career-pathway navigator.\n- Searchable portfolio-guide workspace with topic modes, session history, copy and text export; it uses curated local answers rather than a live AI service.
+- Project categories, live search, and project case-study dialogs.\n- Interactive AI Lab with a step-by-step BFS/DFS graph explorer, a local AI fundamentals quiz, and a perspective feature-space concept explorer for classification, clustering, and optimization.\n- Decision Studio with a break-even calculator, confidence-threshold simulation, and gradient-descent visualizer.\n- Learning Hub with local flashcards, a five-day study-plan generator, and a career-pathway navigator.\n- Searchable portfolio-guide workspace with topic modes, session history, copy and text export; it uses curated local answers rather than a live AI service.
 - Ctrl/Cmd + K keyboard command palette.
 - Accessible navigation, visible focus states, and reduced-motion support.
 - CV page with print/save-PDF action and keyboard skip link.
@@ -42,7 +42,7 @@ Academic work without a public source repository is labelled clearly rather than
 
 - Automated browser smoke tests cover project filters, search, empty state, Escape handling, project modal, theme switching, command palette, custom 404 page, CV navigation, mobile horizontal overflow, and browser runtime errors.
 - Automated static checks cover duplicate HTML IDs, unsafe external links, button types, image alt text, selector references, keyboard focus, reduced motion, SEO metadata, structured data, sitemap, robots.txt, and contact-card files.
-- The latest completed browser smoke-test and portfolio quality-check runs for the application source commit completed successfully on GitHub Actions.
+- The latest quality-check workflow completed successfully for the current source changes. Browser smoke tests are being rerun after a JavaScript selector defect was fixed; deployment status should be checked in GitHub Actions before sharing a new release.
 - This README update changes documentation only; it does not change application source or claim a new browser-test run.
 - Automated checks do not replace manual testing on physical devices or a Lighthouse audit. Lighthouse scores and cross-device manual test results have not yet been recorded.
 
