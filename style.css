@@ -425,3 +425,10 @@ body.light .project-card.featured{box-shadow:0 22px 60px rgba(40,65,125,.1)}
 
 /* Dialogs remain usable on short screens and touch devices. */
 .project-modal,.command-panel{max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain}
+
+/* Prevent decorative geometry from creating horizontal page overflow on phones. */
+@media(max-width:720px){
+ .hero-right{overflow:clip;contain:paint}
+ .contact-card{overflow:clip}
+ .contact-orbit{width:min(430px,100%);height:auto;aspect-ratio:1}
+}
