@@ -73,6 +73,23 @@
 <p class="quiz-feedback" id="quizFeedback" aria-live="polite">Choose an answer to check your understanding.</p>
 <div class="quiz-footer"><span id="quizScore">Score: 0 / 0</span><button type="button" class="btn btn-ghost" id="quizNext" disabled>Next question →</button></div>
 </article>
+<article class="lab-card feature-lab reveal">
+<div class="lab-card-head"><div><span class="lab-kicker">3D CONCEPT EXPLORER · 03</span><h3>Inside an AI feature space</h3><p>Explore how data points can be grouped, separated, or moved toward a better fit.</p></div><span class="lab-mark">◎</span></div>
+<div class="feature-mode-switch" role="group" aria-label="Choose feature-space concept">
+<button type="button" class="feature-mode active" data-feature-mode="classification" aria-pressed="true">Classification</button>
+<button type="button" class="feature-mode" data-feature-mode="clustering" aria-pressed="false">Clustering</button>
+<button type="button" class="feature-mode" data-feature-mode="optimization" aria-pressed="false">Optimization</button>
+</div>
+<div class="feature-space-stage" data-feature-scene="classification" role="img" aria-label="Perspective feature-space visualization with two separated groups of data points">
+<div class="feature-space-grid"></div>
+<div class="feature-axis axis-x">FEATURE 1</div><div class="feature-axis axis-y">FEATURE 2</div><div class="feature-axis axis-z">FEATURE 3</div>
+<div class="feature-cloud cloud-a"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="feature-cloud cloud-b"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="feature-boundary"></div>
+</div>
+<div class="feature-readout"><span class="feature-status">MODEL CONCEPT</span><strong id="featureTitle">Classification</strong><p id="featureDescription" aria-live="polite">A decision boundary separates examples into predicted classes using their feature values.</p></div>
+<p class="feature-note">Conceptual illustration only · not a trained model or measured dataset.</p>
+</article>
 </div>
 <p class="lab-footnote reveal"><span>↳</span> These are self-contained educational demos—not a live AI service. They run in your browser and need no account or API key.</p>
 </div></section>
