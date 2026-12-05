@@ -7,6 +7,25 @@ try {
  await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
  assert.equal(await page.locator(".project-card").count(),5);
 
+ assert.equal(await page.locator("#studio").count(),1,"Decision Studio should render");
+ await page.locator("#fixedCost").fill("100000");
+ assert.equal((await page.locator("#breakEvenUnits").textContent()).trim(),"286 units","Break-even model should recalculate from inputs");
+ await page.locator("#reviewThreshold").fill("90");
+ assert.equal((await page.locator("#humanCount").textContent()).trim(),"7","Human review count should update with threshold");
+ await page.locator("#gdSteps").fill("4");
+ assert.equal((await page.locator("#gdStepsValue").textContent()).trim(),"4 steps");
+ assert.equal(await page.locator("#learning").count(),1,"Learning Hub should render");
+ await page.locator("#flashReveal").click();
+ assert.equal(await page.locator("#flashAnswer").isVisible(),true,"Flashcard should reveal its answer");
+ await page.locator("#flashDeck").selectOption("dsa");
+ assert.match(await page.locator("#flashQuestion").textContent(),/stack/i);
+ await page.locator("#generatePlan").click();
+ assert.equal(await page.locator("#studyPlan .plan-day").count(),5,"Study planner should generate five days");
+ assert.equal(await page.locator("#copyPlan").isEnabled(),true);
+ await page.locator('.career-option[data-career="data"]').click();
+ assert.equal((await page.locator("#careerRoadmap h4").textContent()).trim(),"Data Scientist");
+
+
  assert.equal(await page.locator("#lab").count(),1,"Interactive AI Lab section should render");
  assert.equal(await page.locator('.nav-links a[href="#lab"]').count(),1,"AI Lab should be reachable from navigation");
  await page.locator("#searchStep").click();
