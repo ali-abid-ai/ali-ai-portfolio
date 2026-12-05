@@ -83,6 +83,12 @@ for (const id of ["searchStep","searchRun","searchReset","quizQuestion","quizOpt
 if (!js.includes("function searchOneStep()") || !js.includes("function renderQuiz()")) errors.push("Interactive AI Lab behaviours are missing.");
 if (!css.includes(".lab-grid{") || !css.includes(".graph-node.is-current")) errors.push("Interactive AI Lab responsive or graph-state styling is missing.");
 
+
+for (const id of ["fixedCost","sellingPrice","variableCost","reviewThreshold","gdSteps","flashDeck","flashReveal","generatePlan","copyPlan","careerRoadmap"]) if (!html.includes('id="'+id+'"')) errors.push("Decision Studio or Learning Hub control missing: #"+id);
+if (!js.includes("function updateBreakEven()") || !js.includes("function updateReview()") || !js.includes("function updateGradient()") || !js.includes("function buildPlan()")) errors.push("Decision Studio interactive models are incomplete.");
+if (!js.includes("const flashDecks=") || !js.includes("const careerPaths=")) errors.push("Learning Hub flashcards or career navigator are missing.");
+if (!css.includes(".studio-grid{") || !css.includes(".learning-hub-grid{") || !css.includes(".career-roadmap{")) errors.push("Decision Studio or Learning Hub layout styles are missing.");
+
 if (errors.length) {
   console.error("Portfolio quality checks FAILED:");
   errors.forEach(e => console.error(" - " + e));
