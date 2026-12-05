@@ -103,6 +103,23 @@ software:{title:"Software Engineer",steps:["Programming fundamentals, OOP and da
 $(".career-option").forEach(button=>button.addEventListener("click",()=>{const path=careerPaths[button.dataset.career];$(".career-option").forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active))});const panel=$("#careerRoadmap");panel.replaceChildren();const label=document.createElement("span");label.className="roadmap-label";label.textContent="FOUNDATION ROADMAP";const title=document.createElement("h4");title.textContent=path.title;const list=document.createElement("ol");path.steps.forEach(step=>{const li=document.createElement("li");li.textContent=step;list.append(li)});panel.append(label,title,list)}));
 
 
+/* Interactive feature-space concept explorer */
+const featureConcepts={
+classification:{title:"Classification",description:"A decision boundary separates examples into predicted classes using their feature values."},
+clustering:{title:"Clustering",description:"An unsupervised method groups nearby examples by similarity without relying on predefined class labels."},
+optimization:{title:"Optimization",description:"A learning process adjusts model parameters to reduce an objective such as prediction error."}
+};
+$(".feature-mode").forEach(button=>button.addEventListener("click",()=>{
+ const mode=button.dataset.featureMode,concept=featureConcepts[mode];
+ if(!concept)return;
+ $(".feature-mode").forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active))});
+ const stage=$(".feature-space-stage");
+ if(stage)stage.dataset.featureScene=mode;
+ const title=$("#featureTitle"),description=$("#featureDescription");
+ if(title)title.textContent=concept.title;
+ if(description)description.textContent=concept.description;
+}));
+
 /* Portfolio Guide: curated local Q&A, with session-only searchable conversation history. */
 const guideAnswers=[
 {mode:"profile",keys:["who","about","background","study","university","bzu","semester","education"],title:"About Ali",answer:"I'm Muhammad Ali Abid, a BS Artificial Intelligence student at Bahauddin Zakariya University in Multan (2025–2029). I'm building foundations in programming, data structures, algorithms, databases, mathematics and AI. My approach is to learn concepts, practise them, and turn them into useful projects."},
