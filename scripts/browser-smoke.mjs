@@ -11,6 +11,7 @@ try {
 
  assert.equal(await page.locator("#guide").count(),1,"Portfolio Guide should render");
  await page.locator("#guideStarters [data-guide-prompt]").first().click();
+ if(errors.length) console.error("Runtime errors before Guide assertion:",errors);
  assert.equal(await page.locator(".guide-message.user").count(),1,"Guide should record the question");
  assert.equal(await page.locator(".guide-message.guide").count(),1,"Guide should provide a curated answer");
  assert.match(await page.locator(".guide-message.guide").textContent(),/ALI HUB/i);
