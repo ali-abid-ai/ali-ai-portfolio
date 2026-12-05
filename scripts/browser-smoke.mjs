@@ -6,11 +6,14 @@ const errors=[]; page.on("pageerror",e=>errors.push(e.message));
 try {
  await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
  assert.equal(await page.locator(".project-card").count(),5);
+ assert.equal(await page.getByRole("link",{name:"CV ↗"}).getAttribute("href"),"cv.html");
+ assert.equal(await page.locator(".details-btn").first().getAttribute("aria-haspopup"),"dialog");
  await page.getByRole("button",{name:/Academic/}).click();
  assert.equal(await page.locator(".project-card:not(.hidden)").count(),2);
  await page.getByRole("button",{name:/All/}).click();
  const search=page.getByRole("searchbox",{name:"Search projects"});
  await search.fill("inventory"); assert.equal(await page.locator(".project-card:not(.hidden)").count(),1);
+ assert.equal(await page.locator("#clearProjectSearch").isVisible(),true);
  await search.fill("not-found"); assert.equal(await page.locator("#emptyState").isVisible(),true);
  await search.fill("bus"); await search.press("Escape"); assert.equal(await search.inputValue(),"");
  const hubDetails=page.locator('[data-project="hub"]');
@@ -21,6 +24,10 @@ try {
  assert.equal(await hubDetails.evaluate(el=>document.activeElement===el),true,"Modal should return focus to its trigger");
  await page.locator("#themeToggle").click(); assert.equal(await page.locator("body").evaluate(el=>el.classList.contains("light")),true);
  await page.keyboard.press("Control+k"); assert.equal(await page.locator("#commandBackdrop").isVisible(),true);
+ assert.equal(await page.locator("body").evaluate(el=>el.classList.contains("command-open")),true);
+ await page.keyboard.press("Escape"); assert.equal(await page.locator("#commandBackdrop").isHidden(),true);
+ assert.equal(await page.locator("body").evaluate(el=>el.classList.contains("command-open")),false);
+ await page.keyboard.press("Control+k"); assert.equal(await page.locator("#commandBackdrop").isVisible(),true);
  await page.getByRole("combobox",{name:"Search quick navigation commands"}).fill("toolkit"); await page.keyboard.press("Enter");
  await page.goto("http://127.0.0.1:4173/404.html",{waitUntil:"networkidle"});
  assert.equal(await page.locator("h1").textContent(),"That page isn’t here.");
@@ -28,6 +35,9 @@ try {
  assert.equal(await page.getByRole("link",{name:"View CV"}).getAttribute("href"),"cv.html");
  await page.goto("http://127.0.0.1:4173/cv.html",{waitUntil:"networkidle"});
  assert.equal(await page.locator("#cv-main h1").textContent(),"Muhammad Ali Abid");
+ await page.emulateMedia({media:"print"});
+ assert.equal(await page.locator(".actions").evaluate(el=>getComputedStyle(el).display),"none","CV controls should be hidden in print output");
+ await page.emulateMedia({media:"screen"});
  const skip=page.locator(".cv-skip"); await skip.focus();
  assert.equal(await skip.evaluate(el=>getComputedStyle(el).top),"12px","CV skip-link should become visible when focused");
  await page.setViewportSize({width:390,height:844}); assert.equal(await page.locator("body").evaluate(el=>el.scrollWidth<=window.innerWidth),true,"Mobile width overflow");
