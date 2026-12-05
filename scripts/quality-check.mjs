@@ -14,6 +14,11 @@ for (const link of cv.matchAll(/href=["']#([^"']+)["']/g)) if (!cvIds.includes(l
 for (const link of cv.matchAll(/(?:href|src)=["']([^"']+)["']/gi)) { const value=link[1]; if (/^(https?:|mailto:|tel:|#|data:|javascript:)/i.test(value)) continue; const local=value.split(/[?#]/)[0]; if(local && !fs.existsSync(local)) errors.push("CV local asset missing: "+local); }
 if (!cv.includes('id="cv-main"')) errors.push("CV skip-link target missing.");
 if (!cv.includes("window.print()")) errors.push("CV print/save-PDF action missing.");
+if (!cv.includes('name="description"') || !cv.includes('name="author"') || !cv.includes('rel="canonical"')) errors.push("CV SEO metadata is incomplete.");
+if (!html.includes('href="cv.html">CV ↗</a>')) errors.push("Main navigation must expose the CV directly.");
+if (!html.includes('aria-haspopup="dialog"')) errors.push("Project detail triggers should announce their dialog behavior.");
+if (!js.includes('body.classList.add("command-open")') || !js.includes('body.classList.remove("command-open")')) errors.push("Quick navigation must lock and restore background scrolling.");
+if (!css.includes("max-height:calc(100dvh - 40px)")) errors.push("Dialogs must remain scrollable within short viewports.");
 if (!cv.includes(".cv-skip:focus{top:12px}")) errors.push("CV skip-link must have visible keyboard-focus positioning outside print styles.");
 if (!cv.includes("a:focus-visible,button:focus-visible{outline:3px solid var(--accent)")) errors.push("CV screen keyboard-focus indicator missing.");
 if (cv.includes("section{break-inside:avoid}")) errors.push("CV should not force large sections to break awkwardly across pages.");
