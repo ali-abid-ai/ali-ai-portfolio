@@ -6,6 +6,28 @@ const errors=[]; page.on("pageerror",e=>errors.push(e.message));
 try {
  await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
  assert.equal(await page.locator(".project-card").count(),5);
+
+ assert.equal(await page.locator("#lab").count(),1,"Interactive AI Lab section should render");
+ assert.equal(await page.locator('.nav-links a[href="#lab"]').count(),1,"AI Lab should be reachable from navigation");
+ await page.locator("#searchStep").click();
+ assert.equal((await page.locator("#visitOrder").textContent()).trim(),"A","BFS first step should visit A");
+ await page.locator("#searchStep").click();
+ await page.locator("#searchStep").click();
+ assert.equal((await page.locator("#visitOrder").textContent()).trim(),"A → B → C","BFS should explore breadth-first");
+ await page.locator('.algorithm-btn[data-algorithm="dfs"]').click();
+ await page.locator("#searchStep").click();
+ await page.locator("#searchStep").click();
+ await page.locator("#searchStep").click();
+ assert.equal((await page.locator("#visitOrder").textContent()).trim(),"A → B → D","DFS should follow a branch before backtracking");
+ await page.locator("#searchReset").click();
+ assert.equal((await page.locator("#visitOrder").textContent()).trim(),"—","Search reset should clear the traversal");
+ await page.locator('#quizOptions [data-answer="1"]').click();
+ assert.match(await page.locator("#quizFeedback").textContent(),/^Correct\./);
+ assert.equal(await page.locator("#quizNext").isEnabled(),true,"Quiz should unlock the next question after an answer");
+ await page.locator("#quizNext").click();
+ await page.locator('#quizOptions [data-answer="0"]').click();
+ assert.equal((await page.locator("#quizScore").textContent()).trim(),"Score: 2 / 2");
+
  assert.equal(await page.locator('.nav-links a[href="cv.html"]').getAttribute("href"),"cv.html");
  assert.equal(await page.locator(".details-btn").first().getAttribute("aria-haspopup"),"dialog");
  await page.getByRole("button",{name:/Academic/}).click();
