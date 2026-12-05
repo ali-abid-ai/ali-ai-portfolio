@@ -16,6 +16,9 @@ try {
  assert.equal(await page.locator(".guide-message.guide").count(),1,"Guide should provide a curated answer");
  assert.match(await page.locator(".guide-message.guide").textContent(),/ALI HUB/i);
  assert.equal(await page.locator("#guideCopy").isEnabled(),true);
+ await page.locator('.feature-mode[data-feature-mode="clustering"]').click();
+ assert.equal((await page.locator("#featureTitle").textContent()).trim(),"Clustering","Feature-space explorer should switch concepts");
+ assert.equal(await page.locator(".feature-space-stage").getAttribute("data-feature-scene"),"clustering");
  await page.locator("#guideHistorySearch").fill("ALI HUB");
  assert.equal(await page.locator(".guide-history-item").count(),1,"Guide history search should filter conversations");
  await page.locator('.guide-mode[data-guide-mode="learning"]').click();
