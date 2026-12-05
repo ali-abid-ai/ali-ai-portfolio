@@ -40,6 +40,7 @@ try {
  await page.emulateMedia({media:"screen"});
  const skip=page.locator(".cv-skip"); await skip.focus();
  assert.equal(await skip.evaluate(el=>getComputedStyle(el).top),"12px","CV skip-link should become visible when focused");
+ await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
  await page.setViewportSize({width:390,height:844});
  assert.equal(await page.locator("body").evaluate(el=>el.scrollWidth<=window.innerWidth),true,"Mobile width overflow");
  const menu=page.locator("#menuToggle");
