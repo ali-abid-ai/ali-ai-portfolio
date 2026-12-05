@@ -28,7 +28,7 @@ Academic work without a public source repository is labelled clearly rather than
 ## Portfolio features
 
 - Responsive desktop, tablet, and mobile layout with dark/light theme.
-- Project categories, live search, and project case-study dialogs.\n- Interactive AI Lab with a step-by-step BFS/DFS graph explorer and a local AI fundamentals quiz.\n- Decision Studio with a break-even calculator, confidence-threshold simulation, and gradient-descent visualizer.\n- Learning Hub with local flashcards, a five-day study-plan generator, and a career-pathway navigator.
+- Project categories, live search, and project case-study dialogs.\n- Interactive AI Lab with a step-by-step BFS/DFS graph explorer and a local AI fundamentals quiz.\n- Decision Studio with a break-even calculator, confidence-threshold simulation, and gradient-descent visualizer.\n- Learning Hub with local flashcards, a five-day study-plan generator, and a career-pathway navigator.\n- Searchable portfolio-guide workspace with topic modes, session history, copy and text export; it uses curated local answers rather than a live AI service.
 - Ctrl/Cmd + K keyboard command palette.
 - Accessible navigation, visible focus states, and reduced-motion support.
 - CV page with print/save-PDF action and keyboard skip link.
