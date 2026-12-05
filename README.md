@@ -1,48 +1,57 @@
 # Muhammad Ali Abid — Portfolio
 
-Responsive portfolio for my BS Artificial Intelligence learning and building journey at BZU Multan.
+Responsive portfolio for my BS Artificial Intelligence learning and building journey at Bahauddin Zakariya University, Multan.
 
 ## Live site
-https://ali-abid-ai.github.io/ali-ai-portfolio/
 
-## CV
-View the CV page: https://ali-abid-ai.github.io/ali-ai-portfolio/cv.html  
-Print-friendly layout includes a save-as-PDF option.
+- Portfolio: https://ali-abid-ai.github.io/ali-ai-portfolio/
+- CV: https://ali-abid-ai.github.io/ali-ai-portfolio/cv.html
 
-## Featured project: ALI HUB
-- Live: https://ali-hub-six.vercel.app/
-- Source: https://github.com/ali-abid-ai/ali-hub
+The CV page includes a print-friendly layout and a save-as-PDF action.
 
-## Projects
-- ALI HUB: React + Vite + Supabase workspace
-- C++ Programming: learning repository
-- Bus Reservation System: academic coursework (source not published)
-- Inventory Management System: academic coursework (source not published)
-- BZU AI Assistant: AI Studio prototype
+## Featured project
 
-## Highlights
-- Responsive desktop/tablet/mobile layout; dark/light theme
-- Project categories, live search, case-study modal
-- Ctrl/Cmd + K keyboard command palette
-- Accessible navigation, focus states, reduced-motion support
-- CV page with print/save-PDF action and keyboard skip link\n- Native device sharing with copy-link fallback; project search can clear using Escape
-- SEO metadata, structured profile data, sitemap, robots.txt, and llms.txt
-- Static HTML/CSS/JavaScript; no build tool, backend, or API key required
-- Scroll progress announced accessibly; floating back-to-top control appears after scrolling
-- Final visual polish for card depth, focus-within states, contrast-aware surfaces, and motion-respecting hover effects
+**ALI HUB — Personal Digital Workspace**
 
-## Quality & maintenance notes
-- Automated browser smoke tests cover filters, search, modal, theme, keyboard command palette, CV and mobile overflow on pushes and pull requests.
-- GitHub Pages deployment workflow is enabled; latest checked deployment completed successfully.
-- Latest static checks report zero duplicate IDs, zero unsafe external links, zero buttons missing explicit types, zero images missing alt text, and zero malformed monospace CSS declarations. CV social metadata and keyboard-focus styling were also improved.
-- Browser-based device testing and Lighthouse scores are not yet recorded; do not treat static checks as a substitute for them. The latest maintenance pass also corrected malformed monospace font-family declarations and reinforced modal/command-panel keyboard focus containment.
-- Social preview currently uses SVG; a PNG fallback for platforms with limited SVG support remains a future improvement.
+- Live product: https://ali-hub-six.vercel.app/
+- Source code: https://github.com/ali-abid-ai/ali-hub
+
+## Other projects
+
+- **C++ Programming:** topic-wise learning and coursework repository — https://github.com/ali-abid-ai/cpp-programming
+- **Bus Reservation System:** academic C++ coursework; source repository is not currently public.
+- **Inventory Management System:** academic C++ coursework; source repository is not currently public.
+- **BZU AI Assistant:** generative-AI prototype — https://ai.studio/apps/6c00df0c-7b63-4ffb-b761-a39b90d84d95
+
+Academic work without a public source repository is labelled clearly rather than presented as independently verifiable open-source work.
+
+## Portfolio features
+
+- Responsive desktop, tablet, and mobile layout with dark/light theme.
+- Project categories, live search, and project case-study dialogs.
+- Ctrl/Cmd + K keyboard command palette.
+- Accessible navigation, visible focus states, and reduced-motion support.
+- CV page with print/save-PDF action and keyboard skip link.
+- Native device sharing with a copy-link fallback.
+- Search can be cleared with Escape.
+- SEO metadata, structured profile data, sitemap, robots.txt, and llms.txt.
+- Custom 404 page with clear recovery links.
+- Static HTML, CSS, and JavaScript; no build tool, backend, or API key required.
+
+## Quality and verification
+
+- Automated browser smoke tests cover project filters, search, empty state, Escape handling, project modal, theme switching, command palette, custom 404 page, CV navigation, mobile horizontal overflow, and browser runtime errors.
+- Automated static checks cover duplicate HTML IDs, unsafe external links, button types, image alt text, selector references, keyboard focus, reduced motion, SEO metadata, structured data, sitemap, robots.txt, and contact-card files.
+- The latest recorded GitHub Actions runs for the latest repository commit completed successfully: browser smoke tests and portfolio quality checks.
+- These automated checks do not replace manual testing on physical devices or a Lighthouse audit. Lighthouse scores and cross-device manual test results have not yet been recorded.
 
 ## Run locally
-Open `index.html` or use VS Code Live Server.
+
+Open `index.html` directly or use the VS Code Live Server extension.
 
 ## Contact
-Download the contact card: `contact.vcf` (vCard format)  
-GitHub: https://github.com/ali-abid-ai  
-LinkedIn: https://www.linkedin.com/in/muhammad-ali-abid-6b6bba379/  
-Email: raoa99075@gmail.com
+
+- Email: raoa99075@gmail.com
+- GitHub: https://github.com/ali-abid-ai
+- LinkedIn: https://www.linkedin.com/in/muhammad-ali-abid-6b6bba379/
+- Contact card: `contact.vcf`
