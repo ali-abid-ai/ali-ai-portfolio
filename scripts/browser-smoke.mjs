@@ -78,7 +78,7 @@ try {
  await search.fill("bus"); await search.press("Escape"); assert.equal(await search.inputValue(),"");
  const hubDetails=page.locator('[data-project="hub"]');
  await hubDetails.click(); assert.equal(await page.locator("#projectModal").isVisible(),true);
- assert.equal(await page.locator("#modalStory .modal-story-item").count(),4);
+ assert.equal(await page.locator("#modalStory .modal-story-item").count(),6,"ALI HUB case study should include architecture and engineering priorities");
  assert.equal(await page.locator("#modalClose").evaluate(el=>document.activeElement===el),true,"Modal should focus its close button");
  await page.keyboard.press("Escape"); assert.equal(await page.locator("#projectModal").isHidden(),true);
  assert.equal(await hubDetails.evaluate(el=>document.activeElement===el),true,"Modal should return focus to its trigger");
