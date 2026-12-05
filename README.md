@@ -42,8 +42,9 @@ Academic work without a public source repository is labelled clearly rather than
 
 - Automated browser smoke tests cover project filters, search, empty state, Escape handling, project modal, theme switching, command palette, custom 404 page, CV navigation, mobile horizontal overflow, and browser runtime errors.
 - Automated static checks cover duplicate HTML IDs, unsafe external links, button types, image alt text, selector references, keyboard focus, reduced motion, SEO metadata, structured data, sitemap, robots.txt, and contact-card files.
-- The latest recorded GitHub Actions runs for the latest repository commit completed successfully: browser smoke tests and portfolio quality checks.
-- These automated checks do not replace manual testing on physical devices or a Lighthouse audit. Lighthouse scores and cross-device manual test results have not yet been recorded.
+- The latest completed browser smoke-test and portfolio quality-check runs for the application source commit completed successfully on GitHub Actions.
+- This README update changes documentation only; it does not change application source or claim a new browser-test run.
+- Automated checks do not replace manual testing on physical devices or a Lighthouse audit. Lighthouse scores and cross-device manual test results have not yet been recorded.
 
 ## Run locally
 
