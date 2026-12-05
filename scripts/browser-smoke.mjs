@@ -8,6 +8,21 @@ try {
  assert.equal(await page.locator(".project-card").count(),5);
 
  assert.equal(await page.locator("#studio").count(),1,"Decision Studio should render");
+
+ assert.equal(await page.locator("#guide").count(),1,"Portfolio Guide should render");
+ await page.locator("#guideStarters [data-guide-prompt]").first().click();
+ assert.equal(await page.locator(".guide-message.user").count(),1,"Guide should record the question");
+ assert.equal(await page.locator(".guide-message.guide").count(),1,"Guide should provide a curated answer");
+ assert.match(await page.locator(".guide-message.guide").textContent(),/ALI HUB/i);
+ assert.equal(await page.locator("#guideCopy").isEnabled(),true);
+ await page.locator("#guideHistorySearch").fill("ALI HUB");
+ assert.equal(await page.locator(".guide-history-item").count(),1,"Guide history search should filter conversations");
+ await page.locator('.guide-mode[data-guide-mode="learning"]').click();
+ await page.locator("#guideInput").fill("What am I currently learning?");
+ await page.locator("#guideSend").click();
+ assert.equal(await page.locator(".guide-message.user").count(),2);
+ assert.equal(await page.locator(".guide-message.guide").count(),2);
+
  await page.locator("#fixedCost").evaluate(el=>{el.value="100000";el.dispatchEvent(new Event("input",{bubbles:true}))});
  assert.equal((await page.locator("#breakEvenUnits").textContent()).trim(),"286 units","Break-even model should recalculate from inputs");
  await page.locator("#reviewThreshold").evaluate(el=>{el.value="90";el.dispatchEvent(new Event("input",{bubbles:true}))});
