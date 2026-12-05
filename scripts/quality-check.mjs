@@ -86,3 +86,8 @@ console.log("Portfolio quality checks passed.");
 console.log("CV static checks passed: IDs, anchors, button types, alt text, local files, skip link and print action.");
 console.log("HTML IDs: " + ids.length + " (no duplicates)");
 console.log("Buttons, image alt text, external link safety, selector references, interactive collections, keyboard focus, visual refinement rules, reduced motion, active navigation, theme state, native sharing, search Escape-clear, local files, SEO/social tags, structured data, sitemap, robots, contact card and custom 404 verified.");
+
+if (!html.includes('id="lab"') || !html.includes('href="#lab"')) errors.push("Interactive AI Lab section must be reachable from the main navigation.");
+for (const id of ["searchStep","searchRun","searchReset","quizQuestion","quizOptions","quizNext","visitOrder","frontierOrder"]) if (!html.includes('id="'+id+'"')) errors.push("Interactive AI Lab control missing: #"+id);
+if (!js.includes("function searchOneStep()") || !js.includes("function renderQuiz()")) errors.push("Interactive AI Lab behaviours are missing.");
+if (!css.includes(".lab-grid{") || !css.includes(".graph-node.is-current")) errors.push("Interactive AI Lab responsive or graph-state styling is missing.");
