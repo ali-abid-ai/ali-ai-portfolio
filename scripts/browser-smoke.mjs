@@ -6,7 +6,7 @@ const errors=[]; page.on("pageerror",e=>errors.push(e.message));
 try {
  await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
  assert.equal(await page.locator(".project-card").count(),5);
- assert.equal(await page.getByRole("link",{name:"CV ↗"}).getAttribute("href"),"cv.html");
+ assert.equal(await page.locator('.nav-links a[href="cv.html"]').getAttribute("href"),"cv.html");
  assert.equal(await page.locator(".details-btn").first().getAttribute("aria-haspopup"),"dialog");
  await page.getByRole("button",{name:/Academic/}).click();
  assert.equal(await page.locator(".project-card:not(.hidden)").count(),2);
@@ -40,7 +40,12 @@ try {
  await page.emulateMedia({media:"screen"});
  const skip=page.locator(".cv-skip"); await skip.focus();
  assert.equal(await skip.evaluate(el=>getComputedStyle(el).top),"12px","CV skip-link should become visible when focused");
- await page.setViewportSize({width:390,height:844}); assert.equal(await page.locator("body").evaluate(el=>el.scrollWidth<=window.innerWidth),true,"Mobile width overflow");
+ await page.setViewportSize({width:390,height:844});
+ assert.equal(await page.locator("body").evaluate(el=>el.scrollWidth<=window.innerWidth),true,"Mobile width overflow");
+ const menu=page.locator("#menuToggle");
+ await menu.click(); assert.equal(await menu.getAttribute("aria-expanded"),"true","Mobile menu should open accessibly");
+ await page.keyboard.press("Escape"); assert.equal(await menu.getAttribute("aria-expanded"),"false","Escape should close mobile menu");
+ assert.equal(await menu.evaluate(el=>document.activeElement===el),true,"Focus should return to mobile menu trigger");
  assert.equal(errors.length,0,"Browser runtime errors: "+errors.join("; "));
  console.log("Smoke tests passed: filters, search, empty state, Escape, modal, theme, command palette, 404 page, CV and mobile width.");
 } finally { await browser.close(); }
