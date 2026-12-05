@@ -592,7 +592,7 @@ body.light .project-card.featured{box-shadow:0 22px 60px rgba(40,65,125,.1)}
 .guide-workspace{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:590px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
 .guide-sidebar{display:flex;flex-direction:column;min-width:0;padding:18px;border-right:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 62%,var(--surface))}
 .guide-side-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font:700 .62rem monospace;letter-spacing:.1em}
-.guide-side-head button,.guide-tools button{padding:7px 9px;border:1px solid var(--line);border-radius:8px;color:var(--cyan);font:700 .68rem inherit;cursor:pointer}
+.guide-side-head button,.guide-tools button{padding:7px 9px;border:1px solid var(--line);border-radius:8px;color:var(--cyan);font:inherit;font-weight:700;font-size:.68rem;cursor:pointer}
 .guide-search-label{margin:18px 0 6px;color:var(--muted);font-size:.66rem}
 .guide-history-search{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font:inherit;font-size:.75rem}
 .guide-history{display:grid;gap:6px;align-content:start;margin-top:13px;max-height:340px;overflow:auto}
