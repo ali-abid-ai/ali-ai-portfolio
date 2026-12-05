@@ -432,3 +432,14 @@ body.light .project-card.featured{box-shadow:0 22px 60px rgba(40,65,125,.1)}
  .contact-card{overflow:clip}
  .contact-orbit{width:min(430px,100%);height:auto;aspect-ratio:1}
 }
+
+/* Keep nested profile grids shrinkable on compact phones. */
+@media(max-width:400px){
+ #about .about-grid{grid-template-columns:minmax(0,1fr);min-width:0}
+ #about .about-grid>*,
+ #about .feature-card,
+ #about .facts-column,
+ #about .fact-card{min-width:0;max-width:100%}
+ #about .facts-column{grid-template-columns:minmax(0,1fr)}
+ #about .fact-card div{min-width:0;overflow-wrap:anywhere}
+}
