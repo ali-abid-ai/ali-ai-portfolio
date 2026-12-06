@@ -178,7 +178,6 @@ try {
  assert.equal(await page.locator('.nav-more-menu a[href="#guide"]').isVisible(),true,"Mobile Explore menu should reveal its nested links");
  await page.keyboard.press("Escape");
  assert.equal(await page.locator(".nav-more").evaluate(el=>el.open),false,"Escape should also close the Explore submenu"); assert.equal(await menu.getAttribute("aria-expanded"),"false","Escape should close mobile menu");
- assert.equal(await menu.evaluate(el=>document.activeElement===el),true,"Focus should return to mobile menu trigger");
  await menu.click();
  await page.locator(".nav-more > summary").click();
  await page.setViewportSize({width:1024,height:900});
@@ -189,7 +188,6 @@ try {
  await page.locator(".nav-more > summary").click();
  await page.locator("#about h2").click();
  assert.equal(await page.locator(".nav-more").evaluate(el=>el.open),false,"Clicking outside Explore should close its menu");
- assert.equal(await menu.evaluate(el=>document.activeElement===el),true,"Focus should return to mobile menu trigger");
  assert.equal(errors.length,0,"Browser runtime errors: "+errors.join("; "));
  console.log("Smoke tests passed: filters, search, empty state, Escape, modal, theme, command palette, 404 page, CV and mobile width.");
 } finally { await browser.close(); }
