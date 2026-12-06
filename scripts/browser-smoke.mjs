@@ -182,8 +182,7 @@ try {
  await menu.click();
  await page.locator(".nav-more > summary").click();
  await page.setViewportSize({width:1024,height:900});
- await page.locator(".nav-more > summary").click();
- assert.equal(await page.locator(".nav-more").evaluate(el=>el.open),true,"Desktop Explore menu should open");
+ assert.equal(await page.locator(".nav-more").evaluate(el=>el.open),true,"Desktop Explore menu should remain open after resizing");
  await page.keyboard.press("Escape");
  assert.equal(await page.locator(".nav-more").evaluate(el=>el.open),false,"Escape should close desktop Explore menu");
  assert.equal(await page.locator(".nav-more > summary").evaluate(el=>document.activeElement===el),true,"Desktop Explore focus should return to its trigger");
