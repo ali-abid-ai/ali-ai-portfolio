@@ -9,6 +9,10 @@ try {
  await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
  const homeA11y=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
  assert.equal(homeA11y.violations.length,0,"Home accessibility violations: "+JSON.stringify(homeA11y.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))));
+ await page.locator("#themeToggle").click();
+ const lightA11y=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+ assert.equal(lightA11y.violations.length,0,"Light-theme accessibility violations: "+JSON.stringify(lightA11y.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))));
+ await page.locator("#themeToggle").click();
  const focusContrast=await page.locator(".focus-primary").evaluate(el=>({
   heading:getComputedStyle(el.querySelector("h3")).color,
   body:getComputedStyle(el.querySelector("p")).color,
