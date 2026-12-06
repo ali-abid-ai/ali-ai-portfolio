@@ -45,6 +45,21 @@ Academic work without a public source repository is labelled clearly rather than
 - Custom 404 page with clear recovery links.
 - Static HTML, CSS, and JavaScript front end; the optional live AI endpoint runs as a Vercel serverless function and requires a server-side GEMINI_API_KEY. GitHub Pages continues to use the curated fallback when the endpoint is unavailable.
 
+
+## Optional live AI Guide deployment
+
+The public GitHub Pages site works without an AI key and uses its curated local answers by default. To enable Gemini-backed answers:
+
+1. Import this repository into Vercel (or connect the existing portfolio Vercel project) with the repository root as the project root.
+2. In Vercel, open **Project → Settings → Environment Variables**.
+3. Add `GEMINI_API_KEY` as a server-side environment variable for Production. Do not add it to `index.html`, `script.js`, GitHub Pages, or any public file.
+4. Optionally add `GEMINI_MODEL` if you intentionally want a different supported Gemini model.
+5. Redeploy the Vercel project after saving the environment variables.
+6. Confirm the Vercel deployment domain is the one configured in `api/guide.js` under `allowedOrigins`. If the domain differs, update that allowlist before deployment.
+
+The endpoint is protected with origin checks, input limits, a short conversation-history limit, a request-body cap, timeout handling, and a lightweight per-instance rate limit. The in-memory rate limit is best-effort on serverless infrastructure; use a managed shared rate-limit store before treating this endpoint as a high-traffic public service. The API key is never sent to the browser. If the endpoint or key is not configured, the Guide falls back to curated answers.
+
+
 ## Quality and verification
 
 - Automated browser smoke tests cover project filters, search, empty state, Escape handling, project modal, theme switching, command palette, custom 404 page, CV navigation, mobile horizontal overflow, browser runtime errors, and axe-core WCAG 2.1 A/AA scans of both portfolio themes and the CV.
