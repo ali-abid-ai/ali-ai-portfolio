@@ -80,6 +80,11 @@ for (const match of html.matchAll(/(?:href|src)=["']([^"']+)["']/gi)) {
 for (const file of localFiles) if (file && !fs.existsSync(file)) errors.push("Missing local file: " + file);
 
 
+if (!html.includes('id="project-builder"') || !html.includes('href="#project-builder"')) errors.push("Project Blueprint Builder must be reachable from navigation.");
+for (const id of ["blueprintForm","blueprintIdea","blueprintDomain","blueprintLevel","blueprintTime","blueprintGenerate","blueprintOutput","blueprintResult","blueprintCopy","blueprintExport"]) if (!html.includes('id="'+id+'"')) errors.push("Project Blueprint Builder control missing: #"+id);
+if (!js.includes("function createBlueprint(") || !js.includes("const blueprintTemplates=") || !js.includes("project-blueprint.txt")) errors.push("Project Blueprint Builder generation and export are incomplete.");
+if (!css.includes(".blueprint-grid{") || !css.includes("@media(max-width:850px){.blueprint-grid")) errors.push("Project Blueprint Builder responsive layout is missing.");
+
 if (!html.includes('id="lab"') || !html.includes('href="#lab"')) errors.push("Interactive AI Lab section must be reachable from the main navigation.");
 if (!html.includes('class="hub-greeting"') || !css.includes(".hub-dash .hub-greeting{")) errors.push("Decorative ALI HUB preview text should not create an out-of-order heading.");
 for (const id of ["searchStep","searchRun","searchReset","quizQuestion","quizOptions","quizNext","visitOrder","frontierOrder"]) if (!html.includes('id="'+id+'"')) errors.push("Interactive AI Lab control missing: #"+id);
