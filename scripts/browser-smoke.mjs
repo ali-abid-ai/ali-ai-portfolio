@@ -56,6 +56,8 @@ try {
  await page.keyboard.press("Home");
  assert.equal(await featureStage.evaluate(el=>el.style.getPropertyValue("--tilt-y")),"0.0deg","Home should reset the feature-space view");
  assert.equal(await page.locator("#featureSpaceHelp").count(),1,"Feature-space interaction instructions should be available");
+ assert.equal(await page.locator("#featureWebGL").count(),1,"Feature-space renderer canvas should be available");
+ assert.equal(await page.locator(".feature-space-stage").evaluate(el=>el.classList.contains("webgl-ready")),true,"Chromium should render the feature space through WebGL");
  await page.locator("#guideHistorySearch").fill("ALI HUB");
  assert.equal(await page.locator(".guide-history-item").count(),1,"Guide history search should filter conversations");
  await page.locator('.guide-mode[data-guide-mode="learning"]').click();
