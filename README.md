@@ -35,7 +35,7 @@ Academic work without a public source repository is labelled clearly rather than
 - AI Project Blueprint Builder with local project scoping, suggested tools, milestones, evaluation checks, copy and text export; it uses transparent planning templates, not a live AI model.
 - Decision Studio with a break-even calculator, confidence-threshold simulation, and gradient-descent visualizer.
 - Learning Hub with local flashcards, a five-day study-plan generator, and a career-pathway navigator.
-- Searchable portfolio-guide workspace with topic modes, session history, copy and text export; it uses curated local answers rather than a live AI service.
+- Portfolio Guide with curated fallback answers, optional secure Gemini-backed responses through a Vercel serverless endpoint, searchable browser-local conversation history, copy and text export. The API key remains server-side.
 - Ctrl/Cmd + K keyboard command palette.
 - Accessible navigation, visible focus states, and reduced-motion support.
 - CV page with print/save-PDF action and keyboard skip link.
@@ -43,7 +43,7 @@ Academic work without a public source repository is labelled clearly rather than
 - Search can be cleared with Escape.
 - SEO metadata, structured profile data, sitemap, robots.txt, and llms.txt.
 - Custom 404 page with clear recovery links.
-- Static HTML, CSS, and JavaScript; no build tool, backend, or API key required.
+- Static HTML, CSS, and JavaScript front end; the optional live AI endpoint runs as a Vercel serverless function and requires a server-side GEMINI_API_KEY. GitHub Pages continues to use the curated fallback when the endpoint is unavailable.
 
 ## Quality and verification
 
