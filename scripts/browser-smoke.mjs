@@ -69,7 +69,7 @@ try {
  await page.locator("#blueprintTime").selectOption("4");
  await page.locator("#blueprintGenerate").click();
  assert.equal(await page.locator("#blueprintResult").isVisible(),true,"Builder should reveal generated blueprint");
- assert.match(await page.locator("#blueprintName").textContent(),/Study notes search assistant/i);
+ assert.match(await page.locator("#blueprintName").textContent(),/A study notes search assistant/i);
  assert.equal(await page.locator("#blueprintMvp li").count(),4,"Builder should create a bounded MVP");
  assert.equal(await page.locator("#blueprintStack span").count(),4,"Builder should suggest a toolkit");
  assert.equal(await page.locator("#blueprintMilestones li").count(),4,"Builder should create a milestone plan");
