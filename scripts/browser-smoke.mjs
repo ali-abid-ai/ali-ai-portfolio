@@ -62,6 +62,9 @@ try {
  assert.equal((await page.locator("#humanCount").textContent()).trim(),"7","Human review count should update with threshold");
  await page.locator("#gdSteps").evaluate(el=>{el.value="4";el.dispatchEvent(new Event("input",{bubbles:true}))});
  assert.equal((await page.locator("#gdStepsValue").textContent()).trim(),"4 steps");
+ await page.locator("#work").scrollIntoViewIfNeeded();
+ await page.waitForTimeout(80);
+ assert.equal(await page.locator('#navLinks a[href="#work"]').getAttribute("aria-current"),"location","Scroll navigation should update the current section");
  assert.equal(await page.locator("#project-builder").count(),1,"Project Blueprint Builder should render");
  await page.locator("#blueprintIdea").fill("A study notes search assistant for university students");
  await page.locator("#blueprintDomain").selectOption("ai");
