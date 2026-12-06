@@ -29,7 +29,7 @@ Academic work without a public source repository is labelled clearly rather than
 
 - Responsive desktop, tablet, and mobile layout with dark/light theme.
 - Project categories, live search, and project case-study dialogs.
-- Interactive AI Lab with a step-by-step BFS/DFS graph explorer, a local AI fundamentals quiz, and a perspective feature-space concept explorer for classification, clustering, and optimization.
+- Interactive AI Lab with a step-by-step BFS/DFS graph explorer, a local AI fundamentals quiz, and a keyboard- and pointer-explorable 3D-style feature-space model for classification, clustering, and optimization.
 - Decision Studio with a break-even calculator, confidence-threshold simulation, and gradient-descent visualizer.
 - Learning Hub with local flashcards, a five-day study-plan generator, and a career-pathway navigator.
 - Searchable portfolio-guide workspace with topic modes, session history, copy and text export; it uses curated local answers rather than a live AI service.
@@ -46,10 +46,10 @@ Academic work without a public source repository is labelled clearly rather than
 
 - Automated browser smoke tests cover project filters, search, empty state, Escape handling, project modal, theme switching, command palette, custom 404 page, CV navigation, mobile horizontal overflow, and browser runtime errors.
 - Automated static checks cover duplicate HTML IDs, unsafe external links, button types, image alt text, selector references, keyboard focus, reduced motion, SEO metadata, structured data, sitemap, robots.txt, and contact-card files.
-- The latest static quality checks and browser smoke tests both passed on commit `ebdf1aecbeb4e660d117347eaa76765eb2c6366b`.
-- The Vercel deployment status for that commit is successful. GitHub Pages deployment should be verified in the Pages workflow before treating both hosts as current.
-- Browser smoke coverage includes Guide interactions, feature-space mode switching, BFS/DFS traversal, project case-study content, modal focus handling, quiz scoring, study planner, career navigator, CV print behavior, and mobile overflow.
-- Automated checks do not replace manual testing on physical devices or a Lighthouse audit. Lighthouse scores and cross-device manual test results have not yet been recorded.
+- Latest automated checks and deployment results are recorded against the release commit in the workflow links below.
+- Browser smoke coverage includes Guide interactions, feature-space mode switching and keyboard tilt, BFS/DFS traversal, project case-study content, modal focus handling, quiz scoring, study planner, career navigator, CV print behavior, and mobile overflow.
+- Static checks cover markup integrity, accessibility safeguards, local assets, metadata, structured data, and key interactive features.
+- Automated checks do not replace manual testing on physical devices or an independently recorded Lighthouse audit; no certified Lighthouse scores are claimed.
 
 ## Run locally
 
