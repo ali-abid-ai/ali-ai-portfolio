@@ -81,6 +81,7 @@ for (const file of localFiles) if (file && !fs.existsSync(file)) errors.push("Mi
 
 
 if (!html.includes('id="lab"') || !html.includes('href="#lab"')) errors.push("Interactive AI Lab section must be reachable from the main navigation.");
+if (!html.includes('class="hub-greeting"') || !css.includes(".hub-dash .hub-greeting{")) errors.push("Decorative ALI HUB preview text should not create an out-of-order heading.");
 for (const id of ["searchStep","searchRun","searchReset","quizQuestion","quizOptions","quizNext","visitOrder","frontierOrder"]) if (!html.includes('id="'+id+'"')) errors.push("Interactive AI Lab control missing: #"+id);
 if (!js.includes("function searchOneStep()") || !js.includes("function renderQuiz()")) errors.push("Interactive AI Lab behaviours are missing.");
 if (!fs.readFileSync(".github/workflows/browser-smoke.yml","utf8").includes("@axe-core/playwright") || !js.includes('featureStage.addEventListener("keydown"')) errors.push("Automated accessibility auditing and keyboard interaction checks must remain enabled.");
