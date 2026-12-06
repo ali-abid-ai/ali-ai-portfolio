@@ -14,7 +14,7 @@ const roles=["Artificial Intelligence Student","Software & AI Learner","Curious 
 const role=$("#rotatingRole");if(role&&!reduced){let i=0,roleTimer=null;const startRoleRotation=()=>{if(roleTimer!==null||document.hidden)return;roleTimer=setInterval(()=>{i=(i+1)%roles.length;role.textContent=roles[i]},3100)};const stopRoleRotation=()=>{if(roleTimer!==null){clearInterval(roleTimer);roleTimer=null}};document.addEventListener("visibilitychange",()=>document.hidden?stopRoleRotation():startRoleRotation());startRoleRotation()}
 document.documentElement.classList.add("js-enabled");
 const reveals=$$(".reveal");if("IntersectionObserver"in window&&!reduced){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target)}}),{threshold:.12});reveals.forEach(el=>io.observe(el))}else reveals.forEach(el=>el.classList.add("visible"));
-const sections=$("main section[id]");
+const sections=$$("main section[id]");
 let scrollFrame=0;
 function scrollUpdate(){
  if(scrollFrame)return;
