@@ -12,10 +12,8 @@ try {
  assert.equal(await page.locator("#themeToggle").getAttribute("aria-label"),"Switch to dark theme","Light theme should announce the correct next action");
  await page.locator("#themeToggle").click();
  assert.equal(await page.locator("body").evaluate(el=>el.classList.contains("dark")),true,"Theme toggle should activate the dark theme");
- const darkThemeState=await page.evaluate(()=>({bodyClass:document.body.className,bodyMuted:getComputedStyle(document.body).getPropertyValue("--muted").trim(),navColor:getComputedStyle(document.querySelector("#navLinks")).color,linkColor:getComputedStyle(document.querySelector("#navLinks a")).color,selectorMatches:document.querySelector("#navLinks a").matches("body.dark .nav-links a:not(.nav-contact)"),stylesheets:[...document.styleSheets].map(s=>s.href)}));
- console.log("DARK THEME DIAGNOSTIC",JSON.stringify(darkThemeState));
- const matchedNavRules=await page.locator("#navLinks a").first().evaluate(el=>{const out=[];for(const sheet of document.styleSheets){try{for(const rule of sheet.cssRules||[]){if(rule.selectorText&&el.matches(rule.selectorText)&&rule.style?.color)out.push({selector:rule.selectorText,color:rule.style.color,important:rule.style.getPropertyPriority("color")})}}catch{}}return out});
- console.log("MATCHED NAV COLOR RULES",JSON.stringify(matchedNavRules));
+ await page.waitForTimeout(250); // Let the 200ms theme color transition finish before contrast auditing.
+ 
  
  assert.equal(await page.locator("#navLinks a").first().evaluate(el=>getComputedStyle(el).color),"rgb(163, 173, 162)","Dark navigation links must use the high-contrast dark-theme text color");
  assert.equal(await page.locator("#themeToggle").getAttribute("aria-label"),"Switch to light theme","Dark theme should announce the correct next action");
