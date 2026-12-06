@@ -42,8 +42,10 @@ Academic work without a public source repository is labelled clearly rather than
 
 - Automated browser smoke tests cover project filters, search, empty state, Escape handling, project modal, theme switching, command palette, custom 404 page, CV navigation, mobile horizontal overflow, and browser runtime errors.
 - Automated static checks cover duplicate HTML IDs, unsafe external links, button types, image alt text, selector references, keyboard focus, reduced motion, SEO metadata, structured data, sitemap, robots.txt, and contact-card files.
-- The latest quality-check workflow completed successfully for the current source changes. Browser smoke tests are being rerun after a JavaScript selector defect was fixed; deployment status should be checked in GitHub Actions before sharing a new release.
-- This README update changes documentation only; it does not change application source or claim a new browser-test run.
+- The latest static quality checks and browser smoke tests both passed on commit `ebdf1aecbeb4e660d117347eaa76765eb2c6366b`.
+- The Vercel deployment status for that commit is successful. GitHub Pages deployment should be verified in the Pages workflow before treating both hosts as current.
+- Browser smoke coverage includes Guide interactions, feature-space mode switching, BFS/DFS traversal, project case-study content, modal focus handling, quiz scoring, study planner, career navigator, CV print behavior, and mobile overflow.
+- Automated checks do not replace manual testing on physical devices or a Lighthouse audit. Lighthouse scores and cross-device manual test results have not yet been recorded.
 - Automated checks do not replace manual testing on physical devices or a Lighthouse audit. Lighthouse scores and cross-device manual test results have not yet been recorded.
 
 ## Run locally
