@@ -12,6 +12,7 @@ try {
  assert.equal(await page.locator("#themeToggle").getAttribute("aria-label"),"Switch to dark theme","Light theme should announce the correct next action");
  await page.locator("#themeToggle").click();
  assert.equal(await page.locator("body").evaluate(el=>el.classList.contains("dark")),true,"Theme toggle should activate the dark theme");
+ assert.equal(await page.locator("#navLinks a").first().evaluate(el=>getComputedStyle(el).color),"rgb(163, 173, 162)","Dark navigation links must use the high-contrast dark-theme text color");
  assert.equal(await page.locator("#themeToggle").getAttribute("aria-label"),"Switch to light theme","Dark theme should announce the correct next action");
  const darkA11y=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
  assert.equal(darkA11y.violations.length,0,"Dark-theme accessibility violations: "+JSON.stringify(darkA11y.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))));
