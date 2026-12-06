@@ -45,6 +45,7 @@ if (!html.includes('id="nativeShare"')) errors.push("Missing native share button
 if (!js.includes('navigator.share')) errors.push("Native share enhancement is missing.");
 if (!js.includes('e.key==="Escape"&&search.value')) errors.push("Project search should clear on Escape.");
 if (!html.includes('href="#main"')) errors.push("Missing skip-to-content link.");
+if (!js.includes("requestAnimationFrame(") || !js.includes("let scrollFrame=0;")) errors.push("Scroll progress and active navigation should be animation-frame scheduled.");
 if (!js.includes('setAttribute("aria-current","location")')) errors.push("Navigation active state must expose aria-current.");
 if (!js.includes('setAttribute("aria-pressed",String(dark))')) errors.push("Theme toggle must expose its pressed state.");
 if (!css.includes(":focus-visible")) errors.push("Missing visible keyboard focus styling.");
