@@ -82,6 +82,7 @@ for (const file of localFiles) if (file && !fs.existsSync(file)) errors.push("Mi
 if (!html.includes('id="lab"') || !html.includes('href="#lab"')) errors.push("Interactive AI Lab section must be reachable from the main navigation.");
 for (const id of ["searchStep","searchRun","searchReset","quizQuestion","quizOptions","quizNext","visitOrder","frontierOrder"]) if (!html.includes('id="'+id+'"')) errors.push("Interactive AI Lab control missing: #"+id);
 if (!js.includes("function searchOneStep()") || !js.includes("function renderQuiz()")) errors.push("Interactive AI Lab behaviours are missing.");
+if (!fs.readFileSync(".github/workflows/browser-smoke.yml","utf8").includes("@axe-core/playwright") || !js.includes('featureStage.addEventListener("keydown"')) errors.push("Automated accessibility auditing and keyboard interaction checks must remain enabled.");
 if (!html.includes('id="featureSpaceHelp"') || !html.includes('aria-describedby="featureSpaceHelp"') || !html.includes('tabindex="0"')) errors.push("Feature-space explorer needs visible instructions and keyboard access.");
 if (!js.includes('featureStage.addEventListener("pointermove"') || !js.includes('featureStage.addEventListener("keydown"') || !js.includes('event.key==="Home"')) errors.push("Feature-space explorer pointer and keyboard controls are incomplete.");
 if (!css.includes(".lab-grid{") || !css.includes(".graph-node.is-current")) errors.push("Interactive AI Lab responsive or graph-state styling is missing.");
