@@ -135,6 +135,12 @@ try {
  assert.equal(await page.locator("#modalClose").evaluate(el=>document.activeElement===el),true,"Modal should focus its close button");
  await page.keyboard.press("Escape"); assert.equal(await page.locator("#projectModal").isHidden(),true);
  assert.equal(await hubDetails.evaluate(el=>document.activeElement===el),true,"Modal should return focus to its trigger");
+ for (const projectId of ["cpp","bus","inventory"]) {
+  await page.locator(`[data-project="${projectId}"]`).click();
+  assert.match(await page.locator("#modalStory").textContent(),/My contribution/i,projectId+" case study should state my contribution");
+  assert.match(await page.locator("#modalStory").textContent(),/Scope & limitations/i,projectId+" case study should state scope and limitations");
+  await page.locator("#modalClose").click();
+ }
  await page.locator('[data-project="bzu"]').click();
  assert.equal(await page.locator("#modalStory .modal-story-item").count(),8,"BZU AI Assistant case study should include trust, contribution, and limitations");
  assert.match(await page.locator("#modalStory").textContent(),/verified official material/i);
