@@ -83,3 +83,7 @@ module.exports = async function handler(req, res) {
     return send(res, 504, { error: "The AI guide timed out. Please try again." });
   }
 };
+
+
+// Keep request bodies small: the Guide only needs a short question and up to eight history items.
+module.exports.config = { api: { bodyParser: { sizeLimit: "8kb" } } };
