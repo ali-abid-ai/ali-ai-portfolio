@@ -80,13 +80,14 @@
 <button type="button" class="feature-mode" data-feature-mode="clustering" aria-pressed="false">Clustering</button>
 <button type="button" class="feature-mode" data-feature-mode="optimization" aria-pressed="false">Optimization</button>
 </div>
-<div class="feature-space-stage" data-feature-scene="classification" role="img" aria-label="Perspective feature-space visualization with two separated groups of data points">
+<div class="feature-space-stage" data-feature-scene="classification" role="group" aria-label="Interactive 3D-style feature-space model" aria-describedby="featureSpaceHelp" tabindex="0">
 <div class="feature-space-grid"></div>
 <div class="feature-axis axis-x">FEATURE 1</div><div class="feature-axis axis-y">FEATURE 2</div><div class="feature-axis axis-z">FEATURE 3</div>
 <div class="feature-cloud cloud-a"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="feature-cloud cloud-b"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="feature-boundary"></div>
 </div>
+<p class="feature-space-help" id="featureSpaceHelp">Move your pointer over the model, or focus it and use the arrow keys to explore the perspective. Press Home to reset the view.</p>
 <div class="feature-readout"><span class="feature-status">MODEL CONCEPT</span><strong id="featureTitle">Classification</strong><p id="featureDescription" aria-live="polite">A decision boundary separates examples into predicted classes using their feature values.</p></div>
 <p class="feature-note">Conceptual illustration only · not a trained model or measured dataset.</p>
 </article>
