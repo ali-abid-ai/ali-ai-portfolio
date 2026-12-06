@@ -31,7 +31,7 @@ Academic work without a public source repository is labelled clearly rather than
 - Reviewer-first page flow: profile and selected projects appear before optional interactive learning tools; secondary destinations are grouped in an accessible Explore menu.
 - Project case studies explicitly state personal contribution, project scope, and limitations so coursework and prototypes are not overstated.
 - Project categories, live search, and project case-study dialogs.
-- Interactive AI Lab with a step-by-step BFS/DFS graph explorer, a local AI fundamentals quiz, and a keyboard- and pointer-explorable 3D-style feature-space model for classification, clustering, and optimization.
+- Interactive AI Lab with a step-by-step BFS/DFS graph explorer, a local AI fundamentals quiz, and a native WebGL-rendered 3D feature-space scatter plot for classification, clustering, and optimization, with a CSS fallback when WebGL is unavailable.
 - AI Project Blueprint Builder with local project scoping, suggested tools, milestones, evaluation checks, copy and text export; it uses transparent planning templates, not a live AI model.
 - Decision Studio with a break-even calculator, confidence-threshold simulation, and gradient-descent visualizer.
 - Learning Hub with local flashcards, a five-day study-plan generator, and a career-pathway navigator.
