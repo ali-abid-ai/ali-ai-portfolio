@@ -5,6 +5,7 @@ const js = fs.readFileSync("script.js", "utf8");
 const css = fs.readFileSync("style.css", "utf8");
 const errors = [];
 const cv = fs.readFileSync("cv.html", "utf8");
+const guideApi = fs.existsSync("api/guide.js") ? fs.readFileSync("api/guide.js", "utf8") : "";
 const cvIds = [...cv.matchAll(/id="([^"]+)"/g)].map(m => m[1]);
 const cvDuplicateIds = cvIds.filter((id, i) => cvIds.indexOf(id) !== i);
 if (cvDuplicateIds.length) errors.push("CV duplicate IDs: " + [...new Set(cvDuplicateIds)].join(", "));
@@ -108,6 +109,7 @@ if (!css.includes(".studio-grid{") || !css.includes(".learning-hub-grid{") || !c
 
 for (const id of ["guideNew","guideHistorySearch","guideHistory","guideTitle","guideMessages","guideForm","guideInput","guideCopy","guideExport","guideRoadmap"]) if (id!=="guideRoadmap"&&!html.includes('id="'+id+'"')) errors.push("Portfolio Guide control missing: #"+id);
 if (!js.includes("function guideAsk(") || !js.includes("function guideRenderHistory()") || !js.includes("function guideAnswer(")) errors.push("Portfolio Guide conversation features are incomplete.");
+if (!guideApi.includes("module.exports = async function handler") || !guideApi.includes("process.env.GEMINI_API_KEY") || !guideApi.includes("Access-Control-Allow-Origin") || js.includes("AIza")) errors.push("Portfolio AI endpoint must keep its Gemini key server-side and enforce origin controls.");
 if (!css.includes(".guide-workspace{") || !css.includes(".guide-message.user") || !css.includes("@media(max-width:760px){.guide-workspace")) errors.push("Portfolio Guide responsive workspace styling is missing.");
 
 if (errors.length) {
