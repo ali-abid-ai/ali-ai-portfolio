@@ -764,3 +764,13 @@ body.dark .focus-primary a:hover{color:#c4d0ff}
 .guide-status{margin:9px 0 0;color:var(--muted);font-size:.68rem;line-height:1.6}
 .guide-composer button:disabled{opacity:.65;cursor:wait}
 .guide-composer input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:5px}
+
+
+/* Native WebGL feature-space renderer; CSS scene remains the compatibility fallback. */
+.feature-webgl-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;display:none}
+.feature-space-stage.webgl-ready .feature-webgl-canvas{display:block}
+.feature-space-stage.webgl-ready .feature-space-grid,
+.feature-space-stage.webgl-ready .feature-cloud,
+.feature-space-stage.webgl-ready .feature-boundary,
+.feature-space-stage.webgl-ready .feature-axis{display:none}
+.feature-space-stage.webgl-ready{background:radial-gradient(ellipse at 50% 45%,rgba(67,110,215,.18),transparent 65%),linear-gradient(145deg,var(--bg2),var(--surface))}
