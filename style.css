@@ -758,3 +758,9 @@ body.dark .focus-primary a:hover{color:#c4d0ff}
  .nav-more-menu a{min-height:42px;padding:10px 12px;font-size:.78rem}
 }
 @media(prefers-reduced-motion:reduce){.nav-more>summary span{transition:none}}
+
+
+/* Portfolio Guide: connection state and responsive loading feedback */
+.guide-status{margin:9px 0 0;color:var(--muted);font-size:.68rem;line-height:1.6}
+.guide-composer button:disabled{opacity:.65;cursor:wait}
+.guide-composer input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:5px}
