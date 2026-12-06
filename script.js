@@ -127,11 +127,54 @@ clustering:{title:"Clustering",description:"An unsupervised method groups nearby
 optimization:{title:"Optimization",description:"A learning process adjusts model parameters to reduce an objective such as prediction error."}
 };
 const featureStage=$(".feature-space-stage");
+const featureCanvas=$("#featureWebGL");
+let featureGL=null,featureProgram=null,featureBuffers=null,featureWebglReady=false;
+function initFeatureWebGL(){
+ if(!featureCanvas||!featureStage)return;
+ try{
+  const gl=featureCanvas.getContext("webgl",{alpha:true,antialias:true,powerPreference:"low-power"});
+  if(!gl)return;
+  const compile=(type,source)=>{const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(shader));return shader};
+  const vertex=compile(gl.VERTEX_SHADER,"attribute vec3 aPosition;attribute vec3 aColor;uniform float uRx;uniform float uRy;uniform float uAspect;varying vec3 vColor;void main(){float cx=cos(uRx),sx=sin(uRx),cy=cos(uRy),sy=sin(uRy);vec3 p=vec3(aPosition.x,aPosition.y*cx-aPosition.z*sx,aPosition.y*sx+aPosition.z*cx);p=vec3(p.x*cy+p.z*sy,p.y,-p.x*sy+p.z*cy);float depth=3.2-p.z;gl_Position=vec4(p.x/(depth*uAspect),p.y/depth,0.0,1.0);gl_PointSize=9.0;vColor=aColor;}");
+  const fragment=compile(gl.FRAGMENT_SHADER,"precision mediump float;varying vec3 vColor;void main(){vec2 p=gl_PointCoord-vec2(0.5);if(dot(p,p)>0.25)discard;gl_FragColor=vec4(vColor,0.96);}");
+  const program=gl.createProgram();gl.attachShader(program,vertex);gl.attachShader(program,fragment);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));
+  featureGL=gl;featureProgram=program;featureBuffers=gl.createBuffer();featureWebglReady=true;featureStage.classList.add("webgl-ready");drawFeatureWebGL();
+  if(window.ResizeObserver){new ResizeObserver(drawFeatureWebGL).observe(featureStage)}
+ }catch(error){featureWebglReady=false;featureGL=null;featureStage.classList.remove("webgl-ready")}
+}
+function featureDataset(mode){
+ const points=[],colors=[];
+ const add=(x,y,z,color)=>{points.push(x,y,z);colors.push(...color)};
+ const cyan=[0.35,0.86,0.91],violet=[0.68,0.56,1],gold=[1,0.72,0.34];
+ if(mode==="classification"){
+  for(let i=0;i<12;i++){const a=i*2.399;add(-.48+Math.cos(a)*(.12+(i%3)*.035),-.15+Math.sin(a)*(.16+(i%4)*.025),-.22+(i%5)*.09,cyan);add(.48+Math.cos(a+.4)*(.12+(i%3)*.035),.15+Math.sin(a+.4)*(.16+(i%4)*.025),.18-(i%5)*.08,violet)}
+ }else if(mode==="clustering"){
+  for(let i=0;i<24;i++){const group=i%3,angle=i*2.17,r=.12+(i%4)*.035,cx=[-.52,.48,.05][group],cy=[.32,.28,-.42][group],color=[cyan,violet,gold][group];add(cx+Math.cos(angle)*r,cy+Math.sin(angle)*r,(i%5-2)*.10,color)}
+ }else{
+  for(let i=0;i<22;i++){const x=-.82+i*.078,y=.62*(x*x)-.36;add(x,y,Math.sin(i*.48)*.12,gold)}
+  for(let i=0;i<5;i++)add(-.68+i*.34,.5-i*.22,.22-i*.1,cyan);
+ }
+ return {points:new Float32Array(points),colors:new Float32Array(colors)};
+}
+function drawFeatureWebGL(){
+ if(!featureWebglReady||!featureGL)return;
+ const gl=featureGL,rect=featureStage.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
+ if(featureCanvas.width!==w||featureCanvas.height!==h){featureCanvas.width=w;featureCanvas.height=h}
+ gl.viewport(0,0,w,h);gl.clearColor(.035,.055,.095,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ const data=featureDataset(featureStage.dataset.featureScene||"classification"),packed=new Float32Array(data.points.length/3*6);
+ for(let i=0,j=0;i<data.points.length;i+=3,j+=6){packed[j]=data.points[i];packed[j+1]=data.points[i+1];packed[j+2]=data.points[i+2];packed[j+3]=data.colors[i];packed[j+4]=data.colors[i+1];packed[j+5]=data.colors[i+2]}
+ gl.useProgram(featureProgram);gl.bindBuffer(gl.ARRAY_BUFFER,featureBuffers);gl.bufferData(gl.ARRAY_BUFFER,packed,gl.DYNAMIC_DRAW);
+ const stride=6*4,pos=gl.getAttribLocation(featureProgram,"aPosition"),col=gl.getAttribLocation(featureProgram,"aColor");gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,3,gl.FLOAT,false,stride,0);gl.enableVertexAttribArray(col);gl.vertexAttribPointer(col,3,gl.FLOAT,false,stride,12);
+ const rx=(parseFloat(featureStage.style.getPropertyValue("--tilt-x"))||-4)*Math.PI/180,ry=(parseFloat(featureStage.style.getPropertyValue("--tilt-y"))||-8)*Math.PI/180;
+ gl.uniform1f(gl.getUniformLocation(featureProgram,"uRx"),rx);gl.uniform1f(gl.getUniformLocation(featureProgram,"uRy"),ry);gl.uniform1f(gl.getUniformLocation(featureProgram,"uAspect"),w/h);gl.drawArrays(gl.POINTS,0,packed.length/6);
+}
+initFeatureWebGL();
 function setFeatureTilt(x=0,y=0){
  if(!featureStage)return;
  const tiltX=Math.max(-12,Math.min(12,x)),tiltY=Math.max(-14,Math.min(14,y));
  featureStage.style.setProperty("--tilt-x",tiltX.toFixed(1)+"deg");
  featureStage.style.setProperty("--tilt-y",tiltY.toFixed(1)+"deg");
+ drawFeatureWebGL();
 }
 if(featureStage&&!reduced){
  featureStage.addEventListener("pointermove",event=>{
@@ -158,6 +201,7 @@ $$(".feature-mode").forEach(button=>button.addEventListener("click",()=>{
  if(featureStage)featureStage.dataset.featureScene=mode;
  const title=$("#featureTitle"),description=$("#featureDescription");
  if(title)title.textContent=concept.title;
+ drawFeatureWebGL();
  if(description)description.textContent=concept.description;
 }));
 
