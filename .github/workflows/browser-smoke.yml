@@ -18,6 +18,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Cache npm and Playwright browser downloads
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: ${{ runner.os }}-portfolio-browser-v1
+          restore-keys: |
+            ${{ runner.os }}-portfolio-browser-
       - run: npm install --no-save playwright @axe-core/playwright lighthouse
       - run: npx playwright install --with-deps chromium
       - name: Start local server
