@@ -25,6 +25,13 @@ try {
  await page.locator('.feature-mode[data-feature-mode="clustering"]').click();
  assert.equal((await page.locator("#featureTitle").textContent()).trim(),"Clustering","Feature-space explorer should switch concepts");
  assert.equal(await page.locator(".feature-space-stage").getAttribute("data-feature-scene"),"clustering");
+ assert.equal(await page.locator('.feature-mode[data-feature-mode="clustering"]').getAttribute("aria-pressed"),"true","Feature mode should expose its selected state");
+ const featureStage=page.locator(".feature-space-stage");
+ await featureStage.focus(); await page.keyboard.press("ArrowRight");
+ assert.notEqual(await featureStage.evaluate(el=>el.style.getPropertyValue("--tilt-y")),"","Feature-space model should respond to keyboard tilt");
+ await page.keyboard.press("Home");
+ assert.equal(await featureStage.evaluate(el=>el.style.getPropertyValue("--tilt-y")),"0.0deg","Home should reset the feature-space view");
+ assert.equal(await page.locator("#featureSpaceHelp").count(),1,"Feature-space interaction instructions should be available");
  await page.locator("#guideHistorySearch").fill("ALI HUB");
  assert.equal(await page.locator(".guide-history-item").count(),1,"Guide history search should filter conversations");
  await page.locator('.guide-mode[data-guide-mode="learning"]').click();
