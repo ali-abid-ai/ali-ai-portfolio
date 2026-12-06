@@ -109,12 +109,36 @@ classification:{title:"Classification",description:"A decision boundary separate
 clustering:{title:"Clustering",description:"An unsupervised method groups nearby examples by similarity without relying on predefined class labels."},
 optimization:{title:"Optimization",description:"A learning process adjusts model parameters to reduce an objective such as prediction error."}
 };
+const featureStage=$(".feature-space-stage");
+function setFeatureTilt(x=0,y=0){
+ if(!featureStage)return;
+ const tiltX=Math.max(-12,Math.min(12,x)),tiltY=Math.max(-14,Math.min(14,y));
+ featureStage.style.setProperty("--tilt-x",tiltX.toFixed(1)+"deg");
+ featureStage.style.setProperty("--tilt-y",tiltY.toFixed(1)+"deg");
+}
+if(featureStage&&!reduced){
+ featureStage.addEventListener("pointermove",event=>{
+  if(event.pointerType!=="mouse")return;
+  const rect=featureStage.getBoundingClientRect();
+  setFeatureTilt(((event.clientY-rect.top)/rect.height-.5)*-20,((event.clientX-rect.left)/rect.width-.5)*24);
+ });
+ featureStage.addEventListener("pointerleave",()=>setFeatureTilt());
+ featureStage.addEventListener("keydown",event=>{
+  const x=parseFloat(featureStage.style.getPropertyValue("--tilt-x"))||0;
+  const y=parseFloat(featureStage.style.getPropertyValue("--tilt-y"))||0;
+  const step=2;
+  if(event.key==="ArrowUp"){event.preventDefault();setFeatureTilt(x-step,y)}
+  else if(event.key==="ArrowDown"){event.preventDefault();setFeatureTilt(x+step,y)}
+  else if(event.key==="ArrowLeft"){event.preventDefault();setFeatureTilt(x,y-step)}
+  else if(event.key==="ArrowRight"){event.preventDefault();setFeatureTilt(x,y+step)}
+  else if(event.key==="Home"){event.preventDefault();setFeatureTilt()}
+ });
+}
 $$(".feature-mode").forEach(button=>button.addEventListener("click",()=>{
  const mode=button.dataset.featureMode,concept=featureConcepts[mode];
  if(!concept)return;
  $$(".feature-mode").forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active))});
- const stage=$(".feature-space-stage");
- if(stage)stage.dataset.featureScene=mode;
+ if(featureStage)featureStage.dataset.featureScene=mode;
  const title=$("#featureTitle"),description=$("#featureDescription");
  if(title)title.textContent=concept.title;
  if(description)description.textContent=concept.description;
