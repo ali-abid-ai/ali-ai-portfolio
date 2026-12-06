@@ -168,7 +168,15 @@ function drawFeatureWebGL(){
  const rx=(parseFloat(featureStage.style.getPropertyValue("--tilt-x"))||-4)*Math.PI/180,ry=(parseFloat(featureStage.style.getPropertyValue("--tilt-y"))||-8)*Math.PI/180;
  gl.uniform1f(gl.getUniformLocation(featureProgram,"uRx"),rx);gl.uniform1f(gl.getUniformLocation(featureProgram,"uRy"),ry);gl.uniform1f(gl.getUniformLocation(featureProgram,"uAspect"),w/h);gl.drawArrays(gl.POINTS,0,packed.length/6);
 }
-initFeatureWebGL();
+function scheduleFeatureWebGL(){
+ if(!featureStage)return;
+ if(!("IntersectionObserver"in window)){initFeatureWebGL();return}
+ const observer=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();initFeatureWebGL()}
+ },{rootMargin:"160px 0px"});
+ observer.observe(featureStage);
+}
+scheduleFeatureWebGL();
 function setFeatureTilt(x=0,y=0){
  if(!featureStage)return;
  const tiltX=Math.max(-12,Math.min(12,x)),tiltY=Math.max(-14,Math.min(14,y));
