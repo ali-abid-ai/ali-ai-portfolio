@@ -46,10 +46,10 @@ if (!js.includes('navigator.share')) errors.push("Native share enhancement is mi
 if (!js.includes('e.key==="Escape"&&search.value')) errors.push("Project search should clear on Escape.");
 if (!html.includes('href="#main"')) errors.push("Missing skip-to-content link.");
 if (!js.includes('setAttribute("aria-current","location")')) errors.push("Navigation active state must expose aria-current.");
-if (!js.includes('setAttribute("aria-pressed",String(light))')) errors.push("Theme toggle must expose its pressed state.");
+if (!js.includes('setAttribute("aria-pressed",String(dark))')) errors.push("Theme toggle must expose its pressed state.");
 if (!css.includes(":focus-visible")) errors.push("Missing visible keyboard focus styling.");
 if (!css.includes(".focus-primary h3{color:#17233a}") || !css.includes(".focus-primary p{color:#52617a}")) errors.push("Highlighted focus card needs readable text contrast on its light surface.");
-if (!css.includes("body.dark .nav-links a:not(.nav-contact){color:#a3ada2}") || !css.includes("body.dark .focus-primary p{color:#a3ada2}")) errors.push("Dark theme needs explicit readable navigation and focus-card text colors.");
+if (!css.includes("body.dark .nav-links a{color:#a3ada2!important}") || !css.includes("body.dark .focus-primary p{color:#a3ada2}")) errors.push("Dark theme needs explicit readable navigation and focus-card text colors.");
 for (const rule of [".hero h1{",".portrait-wrap{",".project-card.featured{",".toolkit-card{",".timeline-item{"]) if (!css.includes(rule)) errors.push("Missing visual refinement rule: "+rule);
 if (!css.includes(".project-card:focus-within")) errors.push("Project cards need a visible focus-within state.");
 if (!css.includes("prefers-reduced-motion:reduce")) errors.push("Missing reduced-motion CSS handling.");
