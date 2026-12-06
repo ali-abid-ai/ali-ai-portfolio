@@ -11,7 +11,7 @@ function send(res, status, payload) {
   res.end(JSON.stringify(payload));
 }
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   const origin = req.headers.origin || "";
   if (req.method === "OPTIONS") {
     if (allowedOrigins.has(origin)) {
@@ -24,14 +24,12 @@ export default async function handler(req, res) {
     return res.status(403).end();
   }
   if (origin && !allowedOrigins.has(origin)) return send(res, 403, { error: "This origin is not allowed." });
-  if (origin) {
-    res.setHeader("Access-Control-Allow-Origin", origin);
-    res.setHeader("Vary", "Origin");
-  }
+  if (origin) { res.setHeader("Access-Control-Allow-Origin", origin); res.setHeader("Vary", "Origin"); }
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST, OPTIONS");
     return send(res, 405, { error: "Use POST for guide questions." });
   }
+
   const ip = String(req.headers["x-forwarded-for"] || "unknown").split(",")[0].trim();
   const now = Date.now();
   const bucket = buckets.get(ip) || { start: now, count: 0 };
@@ -47,7 +45,7 @@ export default async function handler(req, res) {
     parts: [{ text: String(item?.text || "").slice(0, 700) }]
   })).filter(item => item.parts[0].text) : [];
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return send(res, 503, { error: "AI guide is not configured yet. The curated local guide is still available." });
+  if (!apiKey) return send(res, 503, { error: "AI guide is not configured yet. Curated local answers are still available." });
 
   const systemInstruction = [
     "You are the portfolio guide for Muhammad Ali Abid, a BS Artificial Intelligence student at Bahauddin Zakariya University in Multan, Pakistan.",
@@ -83,4 +81,4 @@ export default async function handler(req, res) {
   } catch {
     return send(res, 504, { error: "The AI guide timed out. Please try again." });
   }
-}
+};
