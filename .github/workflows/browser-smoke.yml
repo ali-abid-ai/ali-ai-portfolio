@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save playwright @axe-core/playwright
+      - run: npm install --no-save playwright @axe-core/playwright lighthouse
       - run: npx playwright install --with-deps chromium
       - name: Start local server
         run: nohup python3 -m http.server 4173 --bind 127.0.0.1 --directory . >/tmp/portfolio-server.log 2>&1 &
@@ -30,3 +30,14 @@ jobs:
           done
           exit 1
       - run: node scripts/browser-smoke.mjs
+      - name: Run mobile Lighthouse audit
+        run: |
+          CHROME_PATH="$(find "$HOME/.cache/ms-playwright" -type f -path '*/chrome-linux64/chrome' | head -n 1)"
+          if [ -z "$CHROME_PATH" ]; then echo "Playwright Chromium executable not found"; exit 1; fi
+          CHROME_PATH="$CHROME_PATH" npx lighthouse http://127.0.0.1:4173/ --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/portfolio-lighthouse.json --quiet
+          node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync("/tmp/portfolio-lighthouse.json","utf8")); const scores=Object.fromEntries(Object.entries(r.categories).map(([key,value])=>[key,Math.round(value.score*100)])); const a=r.audits; console.log("LIGHTHOUSE MOBILE SCORES",JSON.stringify(scores)); console.log("LIGHTHOUSE METRICS",JSON.stringify({fcp:a["first-contentful-paint"]?.displayValue,lcp:a["largest-contentful-paint"]?.displayValue,cls:a["cumulative-layout-shift"]?.displayValue,tbt:a["total-blocking-time"]?.displayValue,speedIndex:a["speed-index"]?.displayValue}));'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-lighthouse-report
+          path: /tmp/portfolio-lighthouse.json
+          retention-days: 7
