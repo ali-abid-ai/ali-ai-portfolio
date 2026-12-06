@@ -44,12 +44,12 @@ Academic work without a public source repository is labelled clearly rather than
 
 ## Quality and verification
 
-- Automated browser smoke tests cover project filters, search, empty state, Escape handling, project modal, theme switching, command palette, custom 404 page, CV navigation, mobile horizontal overflow, browser runtime errors, and axe-core WCAG 2.1 A/AA scans of the portfolio and CV.
+- Automated browser smoke tests cover project filters, search, empty state, Escape handling, project modal, theme switching, command palette, custom 404 page, CV navigation, mobile horizontal overflow, browser runtime errors, and axe-core WCAG 2.1 A/AA scans of both portfolio themes and the CV.
 - Automated static checks cover duplicate HTML IDs, unsafe external links, button types, image alt text, selector references, keyboard focus, reduced motion, SEO metadata, structured data, sitemap, robots.txt, and contact-card files.
-- Latest automated checks and deployment results are available in the GitHub Actions workflow history for the repository.
+- Mobile Lighthouse audits record Performance, Accessibility, Best Practices, and SEO scores plus Core Web Vitals; the JSON report is uploaded as a GitHub Actions artifact.
 - Browser smoke coverage includes Guide interactions, feature-space mode switching and keyboard tilt, BFS/DFS traversal, project case-study content, modal focus handling, quiz scoring, study planner, career navigator, CV print behavior, and mobile overflow.
 - Static checks cover markup integrity, accessibility safeguards, local assets, metadata, structured data, and key interactive features. Browser accessibility scans are automated checks, not a substitute for human review.
-- Automated checks do not replace manual testing on physical devices or an independently recorded Lighthouse audit; no certified Lighthouse scores are claimed.
+- Automated accessibility and Lighthouse audits are useful regression checks, not a substitute for manual testing on physical devices. Lighthouse scores can vary with the CI environment.
 
 ## Run locally
 
