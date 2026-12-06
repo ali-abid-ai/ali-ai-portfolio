@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save playwright
+      - run: npm install --no-save playwright @axe-core/playwright
       - run: npx playwright install --with-deps chromium
       - name: Start local server
         run: nohup python3 -m http.server 4173 --bind 127.0.0.1 --directory . >/tmp/portfolio-server.log 2>&1 &
