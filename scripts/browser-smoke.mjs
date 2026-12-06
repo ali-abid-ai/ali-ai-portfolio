@@ -41,7 +41,9 @@ try {
  await page.locator("#guideStarters [data-guide-prompt]").first().click();
  if(errors.length) console.error("Runtime errors before Guide assertion:",errors);
  assert.equal(await page.locator(".guide-message.user").count(),1,"Guide should record the question");
- assert.equal(await page.locator(".guide-message.guide").count(),1,"Guide should provide a curated answer");
+ await page.locator(".guide-message.guide").first().waitFor({state:"visible"});
+ assert.equal(await page.locator(".guide-message.guide").count(),1,"Guide should provide an answer");
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("portfolio-guide-v1")||"[]").length),1,"Guide should persist a local conversation");
  assert.match(await page.locator(".guide-message.guide").textContent(),/ALI HUB/i);
  assert.equal(await page.locator("#guideCopy").isEnabled(),true);
  await page.locator('.feature-mode[data-feature-mode="clustering"]').click();
@@ -60,6 +62,7 @@ try {
  await page.locator("#guideInput").fill("What am I currently learning?");
  await page.locator("#guideSend").click();
  assert.equal(await page.locator(".guide-message.user").count(),2);
+ await page.waitForFunction(()=>document.querySelectorAll(".guide-message.guide").length===2);
  assert.equal(await page.locator(".guide-message.guide").count(),2);
 
  await page.locator("#fixedCost").evaluate(el=>{el.value="100000";el.dispatchEvent(new Event("input",{bubbles:true}))});
