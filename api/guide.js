@@ -36,6 +36,7 @@ module.exports = async function handler(req, res) {
   if (now - bucket.start > 60_000) { bucket.start = now; bucket.count = 0; }
   bucket.count += 1;
   buckets.set(ip, bucket);
+  if (buckets.size > 500) buckets.delete(buckets.keys().next().value);
   if (bucket.count > 12) return send(res, 429, { error: "Please wait a minute before asking more questions." });
 
   const question = typeof req.body?.question === "string" ? req.body.question.trim().slice(0, 500) : "";
