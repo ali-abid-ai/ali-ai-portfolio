@@ -30,7 +30,8 @@ Academic work without a public source repository is labelled clearly rather than
 - Responsive desktop, tablet, and mobile layout with dark/light theme.
 - Project categories, live search, and project case-study dialogs.
 - Interactive AI Lab with a step-by-step BFS/DFS graph explorer, a local AI fundamentals quiz, and a keyboard- and pointer-explorable 3D-style feature-space model for classification, clustering, and optimization.
-- AI Project Blueprint Builder with local project scoping, suggested tools, milestones, evaluation checks, copy and text export; it uses transparent planning templates, not a live AI model.\n- Decision Studio with a break-even calculator, confidence-threshold simulation, and gradient-descent visualizer.
+- AI Project Blueprint Builder with local project scoping, suggested tools, milestones, evaluation checks, copy and text export; it uses transparent planning templates, not a live AI model.
+- Decision Studio with a break-even calculator, confidence-threshold simulation, and gradient-descent visualizer.
 - Learning Hub with local flashcards, a five-day study-plan generator, and a career-pathway navigator.
 - Searchable portfolio-guide workspace with topic modes, session history, copy and text export; it uses curated local answers rather than a live AI service.
 - Ctrl/Cmd + K keyboard command palette.
