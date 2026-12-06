@@ -45,6 +45,9 @@ if (!html.includes('id="nativeShare"')) errors.push("Missing native share button
 if (!js.includes('navigator.share')) errors.push("Native share enhancement is missing.");
 if (!js.includes('e.key==="Escape"&&search.value')) errors.push("Project search should clear on Escape.");
 if (!html.includes('href="#main"')) errors.push("Missing skip-to-content link.");
+if (!html.includes('<details class="nav-more">') || !html.includes('<summary aria-label="Explore additional sections">')) errors.push("Secondary sections must be grouped in an accessible Explore menu.");
+if (!(html.indexOf('id="about"') < html.indexOf('id="work"') && html.indexOf('id="work"') < html.indexOf('id="lab"'))) errors.push("Profile and selected work must appear before interactive learning tools.");
+if (!js.includes("My contribution") || !js.includes("Scope & limitations")) errors.push("Project case studies must state contribution and honest scope/limitations.");
 if (!js.includes("requestAnimationFrame(") || !js.includes("let scrollFrame=0;")) errors.push("Scroll progress and active navigation should be animation-frame scheduled.");
 if (!js.includes('setAttribute("aria-current","location")')) errors.push("Navigation active state must expose aria-current.");
 if (!js.includes('setAttribute("aria-pressed",String(dark))')) errors.push("Theme toggle must expose its pressed state.");
