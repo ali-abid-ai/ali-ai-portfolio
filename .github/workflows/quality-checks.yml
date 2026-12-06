@@ -23,5 +23,7 @@ jobs:
         run: node --check script.js
       - name: Check serverless API syntax
         run: node --check api/guide.js
+      - name: Run AI Guide API smoke tests
+        run: node scripts/api-smoke.mjs
       - name: Run portfolio source checks
         run: node scripts/quality-check.mjs
