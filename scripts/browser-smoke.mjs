@@ -1,10 +1,13 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+import AxeBuilder from "@axe-core/playwright";
 const browser=await chromium.launch({headless:true});
 const page=await browser.newPage({viewport:{width:1365,height:900}});
 const errors=[]; page.on("pageerror",e=>errors.push(e.message));
 try {
  await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
+ const homeA11y=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+ assert.equal(homeA11y.violations.length,0,"Home accessibility violations: "+JSON.stringify(homeA11y.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))));
  const focusContrast=await page.locator(".focus-primary").evaluate(el=>({
   heading:getComputedStyle(el.querySelector("h3")).color,
   body:getComputedStyle(el.querySelector("p")).color,
@@ -111,6 +114,8 @@ try {
  assert.equal(await page.getByRole("link",{name:"Back to portfolio"}).getAttribute("href"),"./");
  assert.equal(await page.getByRole("link",{name:"View CV"}).getAttribute("href"),"cv.html");
  await page.goto("http://127.0.0.1:4173/cv.html",{waitUntil:"networkidle"});
+ const cvA11y=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+ assert.equal(cvA11y.violations.length,0,"CV accessibility violations: "+JSON.stringify(cvA11y.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))));
  assert.equal(await page.locator("#cv-main h1").textContent(),"Muhammad Ali Abid");
  await page.emulateMedia({media:"print"});
  assert.equal(await page.locator(".actions").evaluate(el=>getComputedStyle(el).display),"none","CV controls should be hidden in print output");
