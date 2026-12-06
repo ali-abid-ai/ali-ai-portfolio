@@ -5,6 +5,12 @@ const page=await browser.newPage({viewport:{width:1365,height:900}});
 const errors=[]; page.on("pageerror",e=>errors.push(e.message));
 try {
  await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
+ const focusContrast=await page.locator(".focus-primary").evaluate(el=>({
+  heading:getComputedStyle(el.querySelector("h3")).color,
+  body:getComputedStyle(el.querySelector("p")).color,
+  link:getComputedStyle(el.querySelector("a")).color
+ }));
+ assert.deepEqual(focusContrast,{heading:"rgb(23, 35, 58)",body:"rgb(82, 97, 122)",link:"rgb(53, 83, 165)"},"Highlighted focus card must retain readable contrast in dark theme");
  assert.equal(await page.locator(".project-card").count(),5);
 
  assert.equal(await page.locator("#studio").count(),1,"Decision Studio should render");
