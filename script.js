@@ -144,6 +144,38 @@ $$(".feature-mode").forEach(button=>button.addEventListener("click",()=>{
  if(description)description.textContent=concept.description;
 }));
 
+
+/* Project Blueprint Builder: transparent local planning templates. */
+const blueprintForm=$("#blueprintForm");
+let latestBlueprint="";
+const blueprintTemplates={
+ ai:{stack:["Python","scikit-learn","Jupyter","Pandas"],features:["Define one focused prediction or classification task.","Use a documented dataset with permission to use it.","Build a baseline and compare one improved model.","Explain predictions, limits, and human-review needs."],checks:["Use a held-out test set and suitable metrics.","Compare against a simple baseline.","Document data source, limitations, and possible bias."]},
+ web:{stack:["HTML / CSS / JavaScript","React (if needed)","Supabase or local storage","Git + GitHub"],features:["Map one clear user journey and essential screens.","Add validation and helpful empty/error states.","Store only data required for the core workflow.","Test the main journey on mobile and desktop."],checks:["Complete the main task without guidance.","Test keyboard access and narrow screens.","Check validation, loading, empty, and error states."]},
+ data:{stack:["Python","Pandas","Jupyter Notebook","Matplotlib"],features:["Choose a specific question the data can answer.","Inspect, clean, and document the dataset.","Build useful summaries or visualizations.","Explain findings without claiming unsupported causation."],checks:["Check missing values and data quality.","Validate calculations and chart labels.","State sample limitations and avoid overgeneralization."]},
+ automation:{stack:["Python","CSV / JSON","Simple interface or scheduler","Git + GitHub"],features:["Map the repetitive task and manual steps.","Automate one safe, repeatable workflow first.","Add input checks, logs, and failure messages.","Keep a manual review step for important actions."],checks:["Compare output with checked examples.","Test invalid inputs and interrupted runs.","Measure time saved without hiding failures."]}
+};
+function createBlueprint(event){
+ event.preventDefault();
+ const idea=String($("#blueprintIdea")?.value||"").trim().replace(/\s+/g," ");
+ const domain=$("#blueprintDomain").value,level=$("#blueprintLevel").value,weeks=Number($("#blueprintTime").value);
+ if(!idea){$("#blueprintIdea").focus();return}
+ const config=blueprintTemplates[domain]||blueprintTemplates.web;
+ const title=idea.split(/[.!?]/)[0].split(" ").slice(0,7).join(" ").replace(/^./,c=>c.toUpperCase());
+ const scope=level==="beginner"?"Keep the first release small: one user type, one core task, and one working end-to-end flow.":level==="intermediate"?"Build a reliable core flow, then add one measurable improvement and automated checks.":"Define a baseline architecture, test assumptions early, and reserve time for reliability and evaluation.";
+ const milestones=["Week 1: clarify the user, problem, success criteria, and permitted inputs.","Week "+Math.max(1,Math.ceil(weeks*.25))+": build and test the smallest end-to-end prototype.","Week "+Math.max(2,Math.ceil(weeks*.65))+": improve the workflow, validate edge cases, and collect feedback.","Week "+weeks+": document decisions, limitations, setup steps, and a short demo."];
+ const addList=(selector,items)=>{const list=$(selector);list.replaceChildren();items.forEach(value=>{const li=document.createElement("li");li.textContent=value;list.append(li)})};
+ $("#blueprintName").textContent=title+" — Project Blueprint";
+ $("#blueprintSummary").textContent=weeks+"-week "+({ai:"AI",web:"web application",data:"data analytics",automation:"automation"}[domain])+" project · "+level+" scope. "+scope;
+ $("#blueprintProblem").textContent="The idea is to help a clearly defined user with: "+idea+". Confirm who experiences this problem, how they solve it today, and what a useful improvement would look like.";
+ addList("#blueprintMvp",config.features);addList("#blueprintMilestones",milestones);addList("#blueprintEvaluation",config.checks);
+ const stack=$("#blueprintStack");stack.replaceChildren();config.stack.forEach(tool=>{const span=document.createElement("span");span.textContent=tool;stack.append(span)});
+ latestBlueprint=[title+" — Project Blueprint",weeks+"-week plan | "+domain+" | "+level,"Idea: "+idea,"Scope: "+scope,"Problem:",$("#blueprintProblem").textContent,"MVP:",...config.features.map(x=>"- "+x),"Toolkit:",config.stack.join(", "),"Milestones:",...milestones.map(x=>"- "+x),"Evaluation:",...config.checks.map(x=>"- "+x),"Reminder: verify data rights, privacy, and technical feasibility."].join("\n\n");
+ $(".blueprint-empty").hidden=true;$("#blueprintResult").hidden=false;$("#blueprintOutputTitle").textContent="Your project blueprint is ready.";
+}
+blueprintForm?.addEventListener("submit",createBlueprint);
+$("#blueprintCopy")?.addEventListener("click",async()=>{if(!latestBlueprint)return;try{await navigator.clipboard.writeText(latestBlueprint);showToast("Project blueprint copied")}catch{showToast("Clipboard is unavailable in this browser")}});
+$("#blueprintExport")?.addEventListener("click",()=>{if(!latestBlueprint)return;const blob=new Blob([latestBlueprint],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="project-blueprint.txt";a.click();URL.revokeObjectURL(url);showToast("Blueprint exported")});
+
 /* Portfolio Guide: curated local Q&A, with session-only searchable conversation history. */
 const guideAnswers=[
 {mode:"profile",keys:["who","about","background","study","university","bzu","semester","education"],title:"About Ali",answer:"I'm Muhammad Ali Abid, a BS Artificial Intelligence student at Bahauddin Zakariya University in Multan (2025–2029). I'm building foundations in programming, data structures, algorithms, databases, mathematics and AI. My approach is to learn concepts, practise them, and turn them into useful projects."},
