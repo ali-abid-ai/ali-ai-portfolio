@@ -48,6 +48,7 @@ if (!html.includes('href="#main"')) errors.push("Missing skip-to-content link.")
 if (!js.includes('setAttribute("aria-current","location")')) errors.push("Navigation active state must expose aria-current.");
 if (!js.includes('setAttribute("aria-pressed",String(light))')) errors.push("Theme toggle must expose its pressed state.");
 if (!css.includes(":focus-visible")) errors.push("Missing visible keyboard focus styling.");
+if (!css.includes(".focus-primary h3{color:#17233a}") || !css.includes(".focus-primary p{color:#52617a}")) errors.push("Highlighted focus card needs readable text contrast on its light surface.");
 for (const rule of [".hero h1{",".portrait-wrap{",".project-card.featured{",".toolkit-card{",".timeline-item{"]) if (!css.includes(rule)) errors.push("Missing visual refinement rule: "+rule);
 if (!css.includes(".project-card:focus-within")) errors.push("Project cards need a visible focus-within state.");
 if (!css.includes("prefers-reduced-motion:reduce")) errors.push("Missing reduced-motion CSS handling.");
