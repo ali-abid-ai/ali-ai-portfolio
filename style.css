@@ -699,3 +699,15 @@ body.dark .project-card.featured{box-shadow:0 22px 60px rgba(40,65,125,.1)}
 
 /* Dark-theme contrast for footer metadata */
 body.dark .footer-build{color:#a3ada2}
+
+
+/* Explicit navigation contrast in dark mode */
+body.dark .nav-links a:not(.nav-contact){color:#a3ada2}
+body.dark .nav-links a:not(.nav-contact):hover,
+body.dark .nav-links a:not(.nav-contact).active{color:#c4d0ff}
+body.dark .focus-primary,
+body.dark .focus-primary h3{color:#f0f1e9}
+body.dark .focus-primary .focus-index,
+body.dark .focus-primary p{color:#a3ada2}
+body.dark .focus-primary a{color:#91a8ff}
+body.dark .focus-primary a:hover{color:#c4d0ff}
