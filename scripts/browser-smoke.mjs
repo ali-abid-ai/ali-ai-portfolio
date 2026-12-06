@@ -28,6 +28,12 @@ try {
  }));
  assert.deepEqual(focusContrast,{heading:"rgb(23, 35, 58)",body:"rgb(82, 97, 122)",link:"rgb(53, 83, 165)"},"Highlighted focus card must retain readable contrast in dark theme");
  assert.equal(await page.locator(".project-card").count(),5);
+ assert.ok(await page.locator("#about").evaluate(el=>el.compareDocumentPosition(document.querySelector("#work")) & Node.DOCUMENT_POSITION_FOLLOWING),"About should appear before selected work");
+ assert.ok(await page.locator("#work").evaluate(el=>el.compareDocumentPosition(document.querySelector("#lab")) & Node.DOCUMENT_POSITION_FOLLOWING),"Selected work should appear before interactive tools");
+ await page.locator(".nav-more > summary").click();
+ assert.equal(await page.locator('.nav-more-menu a[href="#lab"]').isVisible(),true,"Explore menu should reveal secondary sections");
+ assert.equal(await page.locator('.nav-more-menu a[href="#guide"]').isVisible(),true,"Explore menu should expose the Portfolio Guide");
+ await page.locator(".nav-more > summary").click();
 
  assert.equal(await page.locator("#studio").count(),1,"Decision Studio should render");
 
@@ -123,12 +129,14 @@ try {
  await search.fill("bus"); await search.press("Escape"); assert.equal(await search.inputValue(),"");
  const hubDetails=page.locator('[data-project="hub"]');
  await hubDetails.click(); assert.equal(await page.locator("#projectModal").isVisible(),true);
- assert.equal(await page.locator("#modalStory .modal-story-item").count(),6,"ALI HUB case study should include architecture and engineering priorities");
+ assert.equal(await page.locator("#modalStory .modal-story-item").count(),8,"ALI HUB case study should include architecture, contribution, and honest scope");
+ assert.match(await page.locator("#modalStory").textContent(),/My contribution/i);
+ assert.match(await page.locator("#modalStory").textContent(),/Scope & limitations/i);
  assert.equal(await page.locator("#modalClose").evaluate(el=>document.activeElement===el),true,"Modal should focus its close button");
  await page.keyboard.press("Escape"); assert.equal(await page.locator("#projectModal").isHidden(),true);
  assert.equal(await hubDetails.evaluate(el=>document.activeElement===el),true,"Modal should return focus to its trigger");
  await page.locator('[data-project="bzu"]').click();
- assert.equal(await page.locator("#modalStory .modal-story-item").count(),6,"BZU AI Assistant case study should include trust and next-step notes");
+ assert.equal(await page.locator("#modalStory .modal-story-item").count(),8,"BZU AI Assistant case study should include trust, contribution, and limitations");
  assert.match(await page.locator("#modalStory").textContent(),/verified official material/i);
  await page.locator("#modalClose").click();
  await page.locator("#themeToggle").click(); assert.equal(await page.locator("body").evaluate(el=>el.classList.contains("dark")),true);
@@ -160,7 +168,10 @@ try {
  await page.setViewportSize({width:390,height:844});
  const menu=page.locator("#menuToggle");
  await menu.click(); assert.equal(await menu.getAttribute("aria-expanded"),"true","Mobile menu should open accessibly");
- await page.keyboard.press("Escape"); assert.equal(await menu.getAttribute("aria-expanded"),"false","Escape should close mobile menu");
+ await page.locator(".nav-more > summary").click();
+ assert.equal(await page.locator('.nav-more-menu a[href="#guide"]').isVisible(),true,"Mobile Explore menu should reveal its nested links");
+ await page.keyboard.press("Escape");
+ assert.equal(await page.locator(".nav-more").evaluate(el=>el.open),false,"Escape should also close the Explore submenu"); assert.equal(await menu.getAttribute("aria-expanded"),"false","Escape should close mobile menu");
  assert.equal(await menu.evaluate(el=>document.activeElement===el),true,"Focus should return to mobile menu trigger");
  assert.equal(errors.length,0,"Browser runtime errors: "+errors.join("; "));
  console.log("Smoke tests passed: filters, search, empty state, Escape, modal, theme, command palette, 404 page, CV and mobile width.");
