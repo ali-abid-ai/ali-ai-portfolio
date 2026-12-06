@@ -14,7 +14,24 @@ const roles=["Artificial Intelligence Student","Software & AI Learner","Curious 
 const role=$("#rotatingRole");if(role&&!reduced){let i=0,roleTimer=null;const startRoleRotation=()=>{if(roleTimer!==null||document.hidden)return;roleTimer=setInterval(()=>{i=(i+1)%roles.length;role.textContent=roles[i]},3100)};const stopRoleRotation=()=>{if(roleTimer!==null){clearInterval(roleTimer);roleTimer=null}};document.addEventListener("visibilitychange",()=>document.hidden?stopRoleRotation():startRoleRotation());startRoleRotation()}
 document.documentElement.classList.add("js-enabled");
 const reveals=$$(".reveal");if("IntersectionObserver"in window&&!reduced){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target)}}),{threshold:.12});reveals.forEach(el=>io.observe(el))}else reveals.forEach(el=>el.classList.add("visible"));
-const sections=$$("main section[id]");function scrollUpdate(){const max=document.documentElement.scrollHeight-innerHeight;const value=Math.round(max>0?scrollY/max*100:0);progress.style.width=value+"%";progressTrack?.setAttribute("aria-valuenow",String(value));topButton.hidden=scrollY<420;let active="";sections.forEach(s=>{if(s.getBoundingClientRect().top<=155)active=s.id});nav.forEach(a=>{const current=a.getAttribute("href")==="#"+active;a.classList.toggle("active",current);if(current)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")})}addEventListener("scroll",scrollUpdate,{passive:true});scrollUpdate();
+const sections=$("main section[id]");
+let scrollFrame=0;
+function scrollUpdate(){
+ if(scrollFrame)return;
+ scrollFrame=requestAnimationFrame(()=>{
+  scrollFrame=0;
+  const y=window.scrollY,max=document.documentElement.scrollHeight-innerHeight;
+  const value=Math.round(max>0?y/max*100:0);
+  const activeSection=sections.reduce((active,section)=>section.getBoundingClientRect().top<=155?section.id:active,"");
+  progress.style.width=value+"%";
+  progressTrack?.setAttribute("aria-valuenow",String(value));
+  topButton.hidden=y<420;
+  nav.forEach(a=>{const current=a.getAttribute("href")==="#"+activeSection;a.classList.toggle("active",current);if(current)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")});
+ });
+}
+addEventListener("scroll",scrollUpdate,{passive:true});
+addEventListener("resize",scrollUpdate,{passive:true});
+scrollUpdate();
 $("#year").textContent=new Date().getFullYear();
 const filters=$$(".filter"),cards=$$(".project-card"),search=$("#projectSearch"),clearSearch=$("#clearProjectSearch"),count=$("#resultCount"),empty=$("#emptyState");let currentFilter="all";
 function filterProjects(){const query=(search.value||"").trim().toLowerCase();let visible=0;cards.forEach(card=>{const category=currentFilter==="all"||card.dataset.type===currentFilter;const match=!query||(card.dataset.search+" "+card.innerText).toLowerCase().includes(query);const show=category&&match;card.classList.toggle("hidden",!show);if(show)visible++});count.textContent=visible+" project"+(visible===1?"":"s")+" shown";empty.hidden=visible>0;if(clearSearch)clearSearch.hidden=!query;filters.forEach(btn=>{const type=btn.dataset.filter;const total=type==="all"?cards.length:cards.filter(card=>card.dataset.type===type).length;const badge=btn.querySelector(".filter-count");if(badge)badge.textContent=total})}
