@@ -679,3 +679,12 @@ body.light .project-card.featured{box-shadow:0 22px 60px rgba(40,65,125,.1)}
 .feature-mode:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 @media(max-width:760px){.feature-lab{grid-column:auto}.feature-space-stage{height:245px}.feature-readout{grid-template-columns:1fr}.feature-status{grid-row:auto}.feature-cloud{transform:scale(.78)}}
 @media(prefers-reduced-motion:reduce){.feature-cloud,.feature-mode{transition:none}}
+
+
+/* Contrast safeguard: the highlighted focus card uses a light surface in both themes. */
+.focus-primary,
+.focus-primary h3{color:#17233a}
+.focus-primary .focus-index{color:#52617a}
+.focus-primary p{color:#52617a}
+.focus-primary a{color:#3553a5}
+.focus-primary a:hover{color:#243d82}
