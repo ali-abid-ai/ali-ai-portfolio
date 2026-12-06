@@ -688,3 +688,10 @@ body.light .project-card.featured{box-shadow:0 22px 60px rgba(40,65,125,.1)}
 .focus-primary p{color:#52617a}
 .focus-primary a{color:#3553a5}
 .focus-primary a:hover{color:#243d82}
+
+
+/* Interactive perspective scene: pointer and keyboard tilt stay subtle and bounded. */
+.feature-space-stage{transform:perspective(850px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transform-style:preserve-3d;transition:transform .18s ease;will-change:transform}
+.feature-space-stage:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+.feature-space-help{margin:9px 0 0;color:var(--muted);font-size:.72rem;line-height:1.5}
+@media(prefers-reduced-motion:reduce){.feature-space-stage{transition:none;transform:none;will-change:auto}}
