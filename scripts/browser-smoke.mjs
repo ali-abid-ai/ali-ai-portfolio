@@ -5,6 +5,9 @@ const browser=await chromium.launch({headless:true,args:["--enable-webgl","--ign
 const context=await browser.newContext({viewport:{width:1365,height:900}});
 const page=await context.newPage();
 const errors=[]; page.on("pageerror",e=>errors.push(e.message));
+let githubRequestCount=0;
+page.on("request",request=>{if(request.url().includes("api.github.com/users/ali-abid-ai/repos"))githubRequestCount++});
+await page.route(/https:\/\/api\.github\.com\/users\/ali-abid-ai\/repos/,route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify([{name:"portfolio-smoke",description:"Smoke-test repository",html_url:"https://github.com/ali-abid-ai/portfolio-smoke",language:"JavaScript",updated_at:"2026-12-10T12:00:00Z",fork:false,archived:false}])}));
 try {
  await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
  const homeA11y=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
@@ -29,6 +32,29 @@ try {
  assert.deepEqual(focusContrast,{heading:"rgb(23, 35, 58)",body:"rgb(82, 97, 122)",link:"rgb(53, 83, 165)"},"Highlighted focus card must retain readable contrast in dark theme");
  assert.equal(await page.locator(".project-card").count(),5);
  assert.equal(await page.locator("#approach").count(),1,"Build process section should render");
+ assert.equal(await page.locator("#evidence").count(),1,"Engineering evidence section should render");
+ assert.equal(githubRequestCount,0,"GitHub API should not be requested during the initial page load");
+ await page.locator(".architecture-choice[data-architecture='bzu']").click();
+ assert.equal(await page.locator("#architectureDiagram .architecture-node").count(),5,"BZU prototype map should render five steps");
+ assert.match(await page.locator("#architectureStatus").textContent(),/NOT YET INTEGRATED/i);
+ await page.locator(".architecture-choice[data-architecture='cpp']").click();
+ assert.equal(await page.locator("#architectureDiagram .architecture-node").count(),5,"C++ workflow should render five steps");
+ await page.locator(".architecture-choice[data-architecture='hub']").click();
+ assert.equal(await page.locator("#architectureDiagram .architecture-node").count(),6,"ALI HUB architecture should render six layers");
+ await page.locator("#studio").scrollIntoViewIfNeeded();
+ for(const [id,value] of [["evalTp","40"],["evalFp","10"],["evalFn","10"],["evalTn","40"]]) await page.locator("#"+id).fill(value);
+ for(const id of ["evalAccuracy","evalPrecision","evalRecall","evalF1","evalSpecificity"]) assert.equal((await page.locator("#"+id).textContent()).trim(),"80.0%","Model evaluation metric "+id+" should calculate correctly");
+ assert.equal((await page.locator("#matrixFn").textContent()).trim(),"10","Confusion matrix should update its counts");
+ await page.locator("#evidence").scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>document.querySelectorAll("#githubRepos .github-repo").length===1);
+ assert.equal(githubRequestCount,1,"GitHub data should load when the evidence panel approaches the viewport");
+ assert.equal((await page.locator("#githubRepos .github-repo h4").first().textContent()).trim(),"portfolio-smoke","GitHub workbench should render safe repository data");
+ await page.locator("#readiness").scrollIntoViewIfNeeded();
+ await page.locator("#readinessProgramming").evaluate(el=>{el.value="3";el.dispatchEvent(new Event("input",{bubbles:true}))});
+ assert.equal((await page.locator("#readinessScore").textContent()).trim(),"60%","Self-check should calculate its average");
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("portfolio-readiness-v1")||"{}").readinessProgramming),3,"Self-check should persist its rating locally");
+ await page.locator("#readinessReset").click();
+ assert.equal((await page.locator("#readinessScore").textContent()).trim(),"—","Self-check reset should clear the score");
  await page.locator("#accentToggle").click();
  await page.locator('.accent-choice[data-accent="violet"]').click();
  assert.equal(await page.locator("body").evaluate(el=>getComputedStyle(el).getPropertyValue("--cyan").trim()),"#6941a5","Light theme accent should use an accessible violet");
@@ -206,5 +232,5 @@ try {
  await page.locator("#about h2").click();
  assert.equal(await page.locator(".nav-more").evaluate(el=>el.open),false,"Clicking outside Explore should close its menu");
  assert.equal(errors.length,0,"Browser runtime errors: "+errors.join("; "));
- console.log("Smoke tests passed: filters, search, empty state, Escape, modal, theme, command palette, 404 page, CV and mobile width.");
+ console.log("Smoke tests passed: architecture maps, deferred GitHub loading, model-evaluation maths, student self-check, filters, search, modal, theme, command palette, CV, accessibility and mobile width.");
 } finally { await browser.close(); }

@@ -32,14 +32,20 @@ jobs:
       - name: Start compressed local server
         run: nohup node scripts/static-server.mjs >/tmp/portfolio-server.log 2>&1 &
       - name: Wait for server and verify Brotli compression
+        timeout-minutes: 2
         run: |
+          ready=0
           for i in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null 2>&1; then ready=1; break; fi
             sleep 1
           done
+          if [ "$ready" -ne 1 ]; then cat /tmp/portfolio-server.log; echo 'Local test server did not start'; exit 1; fi
           curl -fsSI -H 'Accept-Encoding: br' http://127.0.0.1:4173/ | grep -qi '^content-encoding: br' || { cat /tmp/portfolio-server.log; echo 'Brotli compression check failed'; exit 1; }
-      - run: node scripts/browser-smoke.mjs
+      - name: Run browser interaction and accessibility tests
+        timeout-minutes: 4
+        run: node scripts/browser-smoke.mjs
       - name: Run mobile Lighthouse audit
+        timeout-minutes: 3
         run: |
           CHROME_PATH="$(find "$HOME/.cache/ms-playwright" -type f -path '*/chrome-linux64/chrome' | head -n 1)"
           if [ -z "$CHROME_PATH" ]; then echo "Playwright Chromium executable not found"; exit 1; fi

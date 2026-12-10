@@ -40,7 +40,10 @@ for (const tag of html.matchAll(/<a\b[^>]*target=["']_blank["'][^>]*>/gi)) {
 const staticIds = [...js.matchAll(/\$\("#([^"]+)"\)/g)].map(m => m[1]).filter(id => !id.includes(" "));
 for (const id of [...new Set(staticIds)]) if (!ids.includes(id)) errors.push("Script selector references missing HTML ID: #" + id);
 if (!js.includes('nav=$$("#navLinks a")')) errors.push("Navigation links must be selected as a collection.");
-if (!js.includes('filters=$$(".filter"),cards=$$(".project-card")')) errors.push("Project filter/card selectors must be collections.");
+if (!js.includes('filters=$(".filter"),cards=$(".project-card")')) errors.push("Project filter/card selectors must be collections.");
+if (/(^|[^$])\$\([^)]*\)\.forEach/.test(js)) errors.push("A single-element selector is incorrectly used as a collection.");
+if (!js.includes('rootMargin:"320px 0px"') || js.includes('loadGithubRepos();')) errors.push("GitHub repository loading must be deferred until the evidence panel is near view.");
+if (!js.includes('AbortSignal.timeout(12000)')) errors.push("Portfolio Guide must fall back from slow AI responses promptly.");
 if (!html.includes('id="main"')) errors.push("Missing main content target for skip link.");
 if (!html.includes('id="nativeShare"')) errors.push("Missing native share button.");
 if (!html.includes('id="approach"') || !html.includes('UNDERSTAND')) errors.push("Missing practical build-process section.");
@@ -103,6 +106,10 @@ if (!html.includes('id="featureWebGL"') || !js.includes("function initFeatureWeb
 if (!js.includes('featureStage.addEventListener("pointermove"') || !js.includes('featureStage.addEventListener("keydown"') || !js.includes('event.key==="Home"')) errors.push("Feature-space explorer pointer and keyboard controls are incomplete.");
 if (!css.includes(".lab-grid{") || !css.includes(".graph-node.is-current")) errors.push("Interactive AI Lab responsive or graph-state styling is missing.");
 
+
+for (const id of ["evalTp","evalFp","evalFn","evalTn","evalAccuracy","evalPrecision","evalRecall","evalF1","evalSpecificity","matrixTp","matrixFp","matrixFn","matrixTn","evaluationNote","copyEvaluation"]) if (!html.includes('id="'+id+'"')) errors.push("Model Evaluation Workbench control missing: #"+id);
+if (!js.includes("function updateModelEvaluation()") || !js.includes("function modelEvaluationSummary()") || !js.includes("function percentage(")) errors.push("Model Evaluation Workbench calculations are incomplete.");
+if (!css.includes(".evaluation-layout{") || !css.includes(".evaluation-metrics{") || !css.includes("@media(max-width:600px){.evaluation-inputs")) errors.push("Model Evaluation Workbench responsive styles are missing.");
 
 for (const id of ["fixedCost","sellingPrice","variableCost","reviewThreshold","gdSteps","flashDeck","flashReveal","generatePlan","copyPlan","careerRoadmap"]) if (!html.includes('id="'+id+'"')) errors.push("Decision Studio or Learning Hub control missing: #"+id);
 if (!js.includes("function updateBreakEven()") || !js.includes("function updateReview()") || !js.includes("function updateGradient()") || !js.includes("function buildPlan()")) errors.push("Decision Studio interactive models are incomplete.");

@@ -819,3 +819,32 @@ body.dark .evidence-panel,body.dark .readiness-summary,body.dark .readiness-item
 @media(max-width:720px){.evidence-panel{padding:19px}.evidence-panel-head{display:block}.evidence-index{display:inline-block;margin-top:9px}.architecture-diagram{grid-template-columns:repeat(2,minmax(0,1fr))}.architecture-foot{display:block}.architecture-foot a{display:inline-block;margin-top:10px}.github-repos{grid-template-columns:1fr}.readiness-grid{grid-template-columns:1fr}.readiness-summary{padding:20px}.readiness-scale{font-size:.54rem}}
 @media(max-width:400px){.architecture-diagram{grid-template-columns:1fr}.architecture-node{min-height:80px}.architecture-tabs{display:grid;grid-template-columns:1fr}.architecture-choice{text-align:left}.github-toolbar{align-items:flex-start}.github-toolbar span{max-width:65%}}
 @media(prefers-reduced-motion:reduce){.readiness-meter span{transition:none}}
+
+/* Model evaluation workbench */
+.model-evaluation-card{grid-column:1/-1}
+.evaluation-layout{display:grid;grid-template-columns:minmax(230px,.7fr) minmax(0,1.3fr);gap:18px;align-items:stretch;margin-top:20px}
+.evaluation-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.evaluation-inputs label{display:grid;gap:7px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.evaluation-inputs label span{font-size:.68rem;font-weight:800;color:var(--muted)}
+.evaluation-inputs input{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);padding:9px 10px;font:700 .9rem "Space Grotesk";font-variant-numeric:tabular-nums}
+.evaluation-inputs input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.evaluation-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.evaluation-metrics>div{display:flex;flex-direction:column;justify-content:center;gap:9px;min-width:0;padding:12px 10px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--cyan) 5%,var(--surface))}
+.evaluation-metrics small{font:700 .55rem monospace;letter-spacing:.08em;color:var(--muted)}
+.evaluation-metrics strong{font:800 clamp(1rem,1.8vw,1.45rem) "Space Grotesk";color:var(--cyan);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.evaluation-bottom{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);gap:18px;align-items:center;margin-top:16px}
+.evaluation-matrix-wrap{min-width:0;overflow-x:auto;border:1px solid var(--line);border-radius:13px}
+.evaluation-matrix{width:100%;min-width:390px;border-collapse:collapse;font-size:.68rem;text-align:center}
+.evaluation-matrix caption{padding:10px;color:var(--muted);font-weight:800;text-align:left}
+.evaluation-matrix th,.evaluation-matrix td{padding:10px;border-top:1px solid var(--line)}
+.evaluation-matrix thead th{color:var(--muted);font-size:.62rem}
+.evaluation-matrix tbody th{text-align:left;color:var(--muted)}
+.evaluation-matrix td{background:color-mix(in srgb,var(--cyan) 4%,var(--surface))}
+.evaluation-matrix td strong,.evaluation-matrix td span{display:block}
+.evaluation-matrix td strong{font:800 1rem "Space Grotesk";color:var(--cyan)}
+.evaluation-matrix td span{margin-top:3px;color:var(--muted);font-size:.56rem}
+.evaluation-explainer p{margin:0 0 12px;color:var(--muted);font-size:.72rem;line-height:1.6}
+.evaluation-explainer .btn{font-size:.68rem}
+body.dark .evaluation-inputs label,body.dark .evaluation-matrix td{background:var(--surface2)}
+@media(max-width:900px){.evaluation-layout{grid-template-columns:1fr}.evaluation-metrics{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){.evaluation-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.evaluation-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.evaluation-bottom{grid-template-columns:1fr}.evaluation-explainer .btn{width:100%}}

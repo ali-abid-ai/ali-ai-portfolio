@@ -104,6 +104,35 @@ const gdSteps=$("#gdSteps");
 function updateGradient(){const steps=Number(gdSteps.value),x=4*Math.pow(.64,steps),fx=x*x,cx=300+x*55,cy=260-fx*12;$("#gdStepsValue").textContent=steps+" step"+(steps===1?"":"s");$("#gdPoint").setAttribute("cx",cx.toFixed(1));$("#gdPoint").setAttribute("cy",cy.toFixed(1));$("#gdGuide").setAttribute("d","M"+cx.toFixed(1)+" "+cy.toFixed(1)+" V260 H"+cx.toFixed(1));$("#gdX").textContent=x.toFixed(3);$("#gdFx").textContent=fx.toFixed(3)}
 gdSteps?.addEventListener("input",updateGradient);updateGradient();
 
+/* Model Evaluation Workbench: transparent confusion-matrix metrics. */
+const evaluationFields=["evalTp","evalFp","evalFn","evalTn"];
+function evaluationCounts(){return Object.fromEntries(evaluationFields.map(id=>{const input=$("#"+id);return [id,Math.max(0,Math.min(9999,Math.floor(Number(input?.value)||0)))]}))}
+function percentage(numerator,denominator){return denominator>0?numerator/denominator*100:null}
+function metricText(value){return value===null?"—":value.toFixed(1)+"%"}
+function updateModelEvaluation(){
+ const c=evaluationCounts(),tp=c.evalTp,fp=c.evalFp,fn=c.evalFn,tn=c.evalTn,total=tp+fp+fn+tn;
+ const precision=percentage(tp,tp+fp),recall=percentage(tp,tp+fn),specificity=percentage(tn,tn+fp),accuracy=percentage(tp+tn,total);
+ const f1=precision===null||recall===null?null:(precision+recall)>0?2*precision*recall/(precision+recall):0;
+ const values={evalAccuracy:accuracy,evalPrecision:precision,evalRecall:recall,evalF1:f1,evalSpecificity:specificity};
+ Object.entries(values).forEach(([id,value])=>{const node=$("#"+id);if(node)node.textContent=metricText(value)});
+ [["matrixTp",tp],["matrixFp",fp],["matrixFn",fn],["matrixTn",tn]].forEach(([id,value])=>{const node=$("#"+id);if(node)node.textContent=value.toLocaleString("en-PK")});
+ const note=$("#evaluationNote");
+ if(note){if(!total)note.textContent="Enter at least one test example to calculate metrics.";
+ else if(tp+fn===0)note.textContent="No actual positive examples are present. Recall and F1 cannot be interpreted until the test set includes positive cases.";
+ else if(tp+fp===0)note.textContent="The model predicted no positive cases. Precision is undefined; inspect the decision threshold and class distribution.";
+ else if((tp+fn)/total<.1)note.textContent="Positive cases are rare in this example. Accuracy alone can be misleading; review precision, recall, and the class balance.";
+ else note.textContent="Metrics updated from the counts above. Evaluate on a separate, representative test set—not the data used to train or tune the model."}
+ return {tp,fp,fn,tn,total,accuracy,precision,recall,f1,specificity};
+}
+function modelEvaluationSummary(){
+ const m=updateModelEvaluation(),format=value=>value===null?"Not defined":metricText(value);
+ return ["Model evaluation snapshot","True positives: "+m.tp,"False positives: "+m.fp,"False negatives: "+m.fn,"True negatives: "+m.tn,"Accuracy: "+format(m.accuracy),"Precision: "+format(m.precision),"Recall: "+format(m.recall),"F1 score: "+format(m.f1),"Specificity: "+format(m.specificity),"Illustrative counts only. Use a separate, representative test set."].join("\n");
+}
+evaluationFields.forEach(id=>$("#"+id)?.addEventListener("input",updateModelEvaluation));
+$("#copyEvaluation")?.addEventListener("click",async()=>{const value=modelEvaluationSummary();try{await navigator.clipboard.writeText(value);showToast("Evaluation summary copied")}catch{const area=document.createElement("textarea");area.value=value;area.style.position="fixed";area.style.opacity="0";document.body.append(area);area.select();try{document.execCommand("copy");showToast("Evaluation summary copied")}catch{showToast("Copy is unavailable in this browser")}area.remove()}});
+updateModelEvaluation();
+
+
 /* Learning Hub: flashcards, study plan generation and pathway navigation. */
 const flashDecks={
 ai:[["What is a heuristic in informed search?","A heuristic estimates the remaining cost or distance from a state to a goal."],["What is an intelligent agent?","An agent perceives its environment and takes actions to achieve a goal."],["What is the purpose of a training set?","It provides examples from which a machine-learning model learns patterns."],["What is overfitting?","When a model fits training data too closely and performs poorly on new data."]],
@@ -288,7 +317,7 @@ function guideLoad(){try{const saved=JSON.parse(localStorage.getItem(GUIDE_STORA
 function guideRenderHistory(){const query=$("#guideHistorySearch").value.trim().toLowerCase();guideHistory.replaceChildren();const matches=guideConversations.filter(c=>c.title.toLowerCase().includes(query)||c.messages.some(m=>m.text.toLowerCase().includes(query)));if(!matches.length){const p=document.createElement("p");p.className="guide-history-empty";p.textContent=guideConversations.length?"No matching conversations.":"Your conversations will appear here.";guideHistory.append(p);return}matches.slice().reverse().forEach(c=>{const b=document.createElement("button");b.type="button";b.className="guide-history-item"+(c.id===activeGuideId?" active":"");b.textContent=c.title;b.addEventListener("click",()=>{activeGuideId=c.id;guideRenderConversation();guideRenderHistory()});guideHistory.append(b)})}
 function guideRenderConversation(){const convo=guideCurrent();guideMessages.replaceChildren();if(!convo){const welcome=document.createElement("div");welcome.className="guide-welcome";welcome.innerHTML='<span class="guide-avatar">A</span><div><strong>Welcome to the portfolio guide</strong><p>Ask about my background, projects, current learning, or technical interests.</p></div>';guideMessages.append(welcome);$("#guideTitle").textContent="A quick introduction";$("#guideCopy").disabled=true;$("#guideExport").disabled=true;return}$("#guideTitle").textContent=convo.title;convo.messages.forEach(message=>{const item=document.createElement("div");item.className="guide-message "+message.role;const label=document.createElement("small");label.textContent=message.role==="user"?"YOU":"PORTFOLIO GUIDE";const p=document.createElement("p");p.textContent=message.text;item.append(label,p);guideMessages.append(item)});guideMessages.scrollTop=guideMessages.scrollHeight;$("#guideCopy").disabled=false;$("#guideExport").disabled=false}
 function guideAnswer(question){const q=question.toLowerCase(),match=guideAnswers.find(item=>(item.mode===guideMode||guideMode==="profile")&&item.keys.some(key=>q.includes(key)))||guideAnswers.find(item=>item.keys.some(key=>q.includes(key)));if(match)return match.answer;return "I don't have a verified answer for that in this portfolio yet. Try asking about my background, ALI HUB, C++ practice, academic projects, current learning, or the interactive demos. You can also explore the matching section directly."}
-async function guideAsk(question){const text=String(question||"").trim().slice(0,240);if(!text)return;let convo=guideCurrent();if(!convo){convo={id:String(Date.now())+Math.random().toString(36).slice(2),title:text.length>28?text.slice(0,28)+"…":text,messages:[]};guideConversations.push(convo);activeGuideId=convo.id}const prior=convo.messages.slice(-8).map(m=>({role:m.role,text:m.text}));convo.messages.push({role:"user",text});const send=$("#guideSend"),status=$("#guideStatus");if(send){send.disabled=true;send.textContent="Thinking…"}if(status)status.textContent="Preparing a portfolio-grounded answer…";$("#guideStarters").hidden=true;if(guideInput)guideInput.value="";guideRenderConversation();guideRenderHistory();let answer="",usedAI=false;try{const response=await fetch(GUIDE_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:text,history:prior}),signal:AbortSignal.timeout(22000)});const payload=await response.json();if(!response.ok)throw new Error(payload.error||"AI service unavailable");answer=String(payload.answer||"").trim();usedAI=Boolean(answer)}catch(error){answer=guideAnswer(text);if(status)status.textContent="Curated fallback used · "+(error?.message||"AI service unavailable");}if(!answer)answer=guideAnswer(text);convo.messages.push({role:"guide",text:answer});guideSave();guideRenderConversation();guideRenderHistory();if(status&&usedAI)status.textContent="AI-powered answer · grounded in published portfolio information.";if(send){send.disabled=false;send.textContent="Send ↗"}}
+async function guideAsk(question){const text=String(question||"").trim().slice(0,240);if(!text)return;let convo=guideCurrent();if(!convo){convo={id:String(Date.now())+Math.random().toString(36).slice(2),title:text.length>28?text.slice(0,28)+"…":text,messages:[]};guideConversations.push(convo);activeGuideId=convo.id}const prior=convo.messages.slice(-8).map(m=>({role:m.role,text:m.text}));convo.messages.push({role:"user",text});const send=$("#guideSend"),status=$("#guideStatus");if(send){send.disabled=true;send.textContent="Thinking…"}if(status)status.textContent="Preparing a portfolio-grounded answer…";$("#guideStarters").hidden=true;if(guideInput)guideInput.value="";guideRenderConversation();guideRenderHistory();let answer="",usedAI=false;try{const response=await fetch(GUIDE_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:text,history:prior}),signal:AbortSignal.timeout(12000)});const payload=await response.json();if(!response.ok)throw new Error(payload.error||"AI service unavailable");answer=String(payload.answer||"").trim();usedAI=Boolean(answer)}catch(error){answer=guideAnswer(text);if(status)status.textContent="Curated fallback used · "+(error?.message||"AI service unavailable");}if(!answer)answer=guideAnswer(text);convo.messages.push({role:"guide",text:answer});guideSave();guideRenderConversation();guideRenderHistory();if(status&&usedAI)status.textContent="AI-powered answer · grounded in published portfolio information.";if(send){send.disabled=false;send.textContent="Send ↗"}}
 $$("#guideStarters [data-guide-prompt]").forEach(button=>button.addEventListener("click",()=>guideAsk(button.getAttribute("data-guide-prompt")||"")));$("#guideForm")?.addEventListener("submit",e=>{e.preventDefault();guideAsk(guideInput?.value||"")});
 $("#guideNew")?.addEventListener("click",()=>{activeGuideId=null;guideRenderConversation();guideInput.focus();$("#guideStarters").hidden=false});
 $("#guideHistorySearch")?.addEventListener("input",guideRenderHistory);
@@ -307,11 +336,11 @@ bzu:{description:"A small view of the current AI Studio prototype. The verified-
 cpp:{description:"A learning workflow for the public C++ practice repository—not a claim that every exercise has automated tests.",status:"LEARNING REPOSITORY · PRACTICE WORKFLOW",note:"The repository records topic-wise practice and coursework. A stronger next step is to add documented examples, edge-case tests, and clear explanations as each topic is completed.",url:"https://github.com/ali-abid-ai/cpp-programming",link:"Inspect C++ repository ↗",nodes:[["01","Problem","Understand the task"],["02","C++ source","Write a focused solution"],["03","Compile","Check build errors"],["04","Run examples","Inspect input and output"],["05","Review","Explain and refine"]]}
 };
 function renderArchitecture(key){const data=architectureCases[key];if(!data)return;const diagram=$("#architectureDiagram");if(!diagram)return;
- $(".architecture-choice").forEach(button=>{const active=button.dataset.architecture===key;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active))});
+ $$(".architecture-choice").forEach(button=>{const active=button.dataset.architecture===key;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active))});
  $("#architectureDescription").textContent=data.description;$("#architectureStatus").textContent=data.status;$("#architectureNote").textContent=data.note;const link=$("#architectureLink");link.href=data.url;link.textContent=data.link;diagram.setAttribute("aria-label",key==="hub"?"ALI HUB component map":key==="bzu"?"BZU AI prototype flow":"C++ practice workflow");diagram.replaceChildren();
  data.nodes.forEach(([number,title,detail])=>{const node=document.createElement("article");node.className="architecture-node";const step=document.createElement("span");step.textContent=number;const heading=document.createElement("strong");heading.textContent=title;const caption=document.createElement("small");caption.textContent=detail;node.append(step,heading,caption);diagram.append(node)});
 }
-$(".architecture-choice").forEach(button=>button.addEventListener("click",()=>renderArchitecture(button.dataset.architecture)));renderArchitecture("hub");
+$$(".architecture-choice").forEach(button=>button.addEventListener("click",()=>renderArchitecture(button.dataset.architecture)));renderArchitecture("hub");
 const githubFallback=[
 {name:"ali-hub",description:"Personal learning and productivity workspace built with React, Vite, and Supabase.",html_url:"https://github.com/ali-abid-ai/ali-hub",language:"JavaScript",updated_at:""},
 {name:"cpp-programming",description:"C++ programming practice, data structures, algorithms, and university projects.",html_url:"https://github.com/ali-abid-ai/cpp-programming",language:"C++",updated_at:""},
@@ -335,7 +364,14 @@ async function loadGithubRepos(force=false){const button=$("#githubRefresh");if(
   renderGithubRepos(safe);setGithubStatus("Live GitHub data · "+safe.length+" recent public repositories");try{localStorage.setItem("portfolio-github-repos-v1",JSON.stringify({savedAt:Date.now(),repositories:safe}))}catch{}
  }catch(error){if(!cached||!Array.isArray(cached.repositories)||!cached.repositories.length)renderGithubRepos(githubFallback);setGithubStatus("Live GitHub details unavailable · showing verified project links")}finally{if(button)button.disabled=false}
 }
-$("#githubRefresh")?.addEventListener("click",()=>loadGithubRepos(true));loadGithubRepos();
+let githubLoadStarted=false;
+function startGithubLoad(force=false){if(githubLoadStarted&&!force)return;githubLoadStarted=true;loadGithubRepos(force)}
+$("#githubRefresh")?.addEventListener("click",()=>startGithubLoad(true));
+const githubPanel=$(".github-panel");
+if(githubPanel&&"IntersectionObserver"in window){
+ const githubObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){githubObserver.disconnect();startGithubLoad()}},{rootMargin:"320px 0px"});
+ githubObserver.observe(githubPanel);
+}else if(location.hash==="#evidence")startGithubLoad();
 const readinessAreas=[
 {id:"readinessProgramming",out:"readinessProgrammingValue",name:"Programming foundations",next:"Write a small C++ program, validate its inputs, and explain one edge case."},
 {id:"readinessDsa",out:"readinessDsaValue",name:"Data structures & algorithms",next:"Implement one structure or search algorithm and compare its time and space trade-offs."},

@@ -84,3 +84,10 @@ Open `index.html` directly or use the VS Code Live Server extension.
 - GitHub: https://github.com/ali-abid-ai
 - LinkedIn: https://www.linkedin.com/in/muhammad-ali-abid-6b6bba379/
 - Contact card: `contact.vcf`
+
+
+## Interactive model evaluation
+
+The Decision Studio includes a local confusion-matrix workbench for accuracy, precision, recall, F1 score, and specificity. Its counts are illustrative; evaluate real models on a separate, representative test set.
+
+GitHub repository details are loaded only when the evidence panel approaches the viewport, keeping external requests off the initial page load.

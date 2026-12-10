@@ -178,6 +178,18 @@
 <div class="gd-stats"><span>Current x <strong id="gdX">4.00</strong></span><span>Function value <strong id="gdFx">16.00</strong></span></div>
 <p class="model-footnote">Illustrative gradient descent with a fixed learning rate of 0.18. Move the slider to inspect each step.</p>
 </article>
+<article class="studio-card model-evaluation-card reveal"><div class="studio-card-top"><span class="studio-kicker">MACHINE LEARNING · 04</span><span class="studio-icon">▦</span></div><h3>Model evaluation workbench</h3><p>Change the confusion-matrix counts and see how accuracy, precision, recall, F1, and specificity respond.</p>
+<div class="evaluation-layout"><div class="evaluation-inputs">
+<label for="evalTp"><span>True positives (TP)</span><input id="evalTp" type="number" min="0" max="9999" step="1" value="80" inputmode="numeric"></label>
+<label for="evalFp"><span>False positives (FP)</span><input id="evalFp" type="number" min="0" max="9999" step="1" value="20" inputmode="numeric"></label>
+<label for="evalFn"><span>False negatives (FN)</span><input id="evalFn" type="number" min="0" max="9999" step="1" value="10" inputmode="numeric"></label>
+<label for="evalTn"><span>True negatives (TN)</span><input id="evalTn" type="number" min="0" max="9999" step="1" value="90" inputmode="numeric"></label>
+</div><div class="evaluation-metrics" aria-live="polite">
+<div><small>ACCURACY</small><strong id="evalAccuracy">85.0%</strong></div><div><small>PRECISION</small><strong id="evalPrecision">80.0%</strong></div><div><small>RECALL</small><strong id="evalRecall">88.9%</strong></div><div><small>F1 SCORE</small><strong id="evalF1">84.2%</strong></div><div><small>SPECIFICITY</small><strong id="evalSpecificity">81.8%</strong></div>
+</div></div>
+<div class="evaluation-bottom"><div class="evaluation-matrix-wrap"><table class="evaluation-matrix"><caption>Confusion matrix · example counts</caption><thead><tr><th scope="col">Predicted / Actual</th><th scope="col">Positive</th><th scope="col">Negative</th></tr></thead><tbody><tr><th scope="row">Positive</th><td><strong id="matrixTp">80</strong><span>True positive</span></td><td><strong id="matrixFp">20</strong><span>False positive</span></td></tr><tr><th scope="row">Negative</th><td><strong id="matrixFn">10</strong><span>False negative</span></td><td><strong id="matrixTn">90</strong><span>True negative</span></td></tr></tbody></table></div>
+<div class="evaluation-explainer"><p id="evaluationNote" role="status">Metrics are calculated from the example counts. Use a separate, representative test set.</p><button type="button" class="btn btn-ghost" id="copyEvaluation">Copy evaluation summary</button></div></div>
+<p class="model-footnote">Educational sandbox only. Metrics depend on the test set, class balance, and decision threshold; they do not prove that a model is reliable.</p></article>
 </div>
 <p class="studio-disclaimer reveal"><span>↳</span> All numbers are examples for education. They are not financial, business, or automated decision advice.</p>
 </div></section>
