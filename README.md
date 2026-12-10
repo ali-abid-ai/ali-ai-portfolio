@@ -31,12 +31,16 @@ Academic work without a public source repository is labelled clearly rather than
 - User-selectable Ocean, Violet, Emerald, and Amber accent palettes, saved locally and compatible with both themes.
 - Reviewer-first page flow: profile and selected projects appear before optional interactive learning tools; secondary destinations are grouped in an accessible Explore menu.
 - Project case studies explicitly state personal contribution, project scope, and limitations so coursework and prototypes are not overstated.
-- Project categories, live search, and project case-study dialogs with contribution, scope, and limitations.\n- A four-step build approach: understand the problem, plan the model, build a focused solution, and test/explain the result.
+- Project categories, live search, and project case-study dialogs with contribution, scope, and limitations.
+- An interactive architecture explorer for ALI HUB, the BZU AI Assistant prototype, and the C++ practice workflow; prototype gaps are explicitly labelled.
+- A live public GitHub workbench with cached metadata and verified repository-link fallbacks when the GitHub API is unavailable.
+- A private student self-check across eight learning areas, with locally saved ratings and next-step suggestions; it is explicitly self-reported, not a hiring score.
+- A four-step build approach: understand the problem, plan the model, build a focused solution, and test/explain the result.
 - Interactive AI Lab with a step-by-step BFS/DFS graph explorer, a local AI fundamentals quiz, and a native WebGL-rendered 3D feature-space scatter plot for classification, clustering, and optimization, with a CSS fallback when WebGL is unavailable.
 - AI Project Blueprint Builder with local project scoping, suggested tools, milestones, evaluation checks, copy and text export; it uses transparent planning templates, not a live AI model.
 - Decision Studio with a break-even calculator, confidence-threshold simulation, and gradient-descent visualizer.
 - Learning Hub with local flashcards, a five-day study-plan generator, and a career-pathway navigator.
-- Portfolio Guide with curated fallback answers, optional secure Gemini-backed responses through a Vercel serverless endpoint, searchable browser-local conversation history, copy and text export. The API key remains server-side.
+- Portfolio Guide with curated fallback answers, optional secure Gemini-backed responses through a Vercel serverless endpoint, searchable browser-local conversation history, copy and text export. Conversation history is saved locally in this browser; the API key remains server-side.
 - Ctrl/Cmd + K keyboard command palette.
 - Accessible navigation, visible focus states, and reduced-motion support.
 - CV page with print/save-PDF action and keyboard skip link.
