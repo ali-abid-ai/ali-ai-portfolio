@@ -28,6 +28,17 @@ try {
  }));
  assert.deepEqual(focusContrast,{heading:"rgb(23, 35, 58)",body:"rgb(82, 97, 122)",link:"rgb(53, 83, 165)"},"Highlighted focus card must retain readable contrast in dark theme");
  assert.equal(await page.locator(".project-card").count(),5);
+ assert.equal(await page.locator("#approach").count(),1,"Build process section should render");
+ await page.locator("#accentToggle").click();
+ await page.locator('.accent-choice[data-accent="violet"]').click();
+ assert.equal(await page.locator("body").evaluate(el=>getComputedStyle(el).getPropertyValue("--cyan").trim()),"#6941a5","Light theme accent should use an accessible violet");
+ await page.locator("#themeToggle").click();
+ assert.equal(await page.locator("body").evaluate(el=>getComputedStyle(el).getPropertyValue("--cyan").trim()),"#c5a5ff","Dark theme should switch to a luminous violet accent");
+ const violetA11y=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+ assert.equal(violetA11y.violations.length,0,"Violet dark-theme accessibility violations: "+JSON.stringify(violetA11y.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))));
+ await page.locator("#themeToggle").click();
+ await page.locator("#accentToggle").click();
+ await page.locator('.accent-choice[data-accent="cyan"]').click();
  assert.ok(await page.locator("#about").evaluate(el=>el.compareDocumentPosition(document.querySelector("#work")) & Node.DOCUMENT_POSITION_FOLLOWING),"About should appear before selected work");
  assert.ok(await page.locator("#work").evaluate(el=>el.compareDocumentPosition(document.querySelector("#lab")) & Node.DOCUMENT_POSITION_FOLLOWING),"Selected work should appear before interactive tools");
  await page.locator(".nav-more > summary").click();

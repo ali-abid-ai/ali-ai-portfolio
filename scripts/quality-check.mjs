@@ -43,6 +43,9 @@ if (!js.includes('nav=$$("#navLinks a")')) errors.push("Navigation links must be
 if (!js.includes('filters=$$(".filter"),cards=$$(".project-card")')) errors.push("Project filter/card selectors must be collections.");
 if (!html.includes('id="main"')) errors.push("Missing main content target for skip link.");
 if (!html.includes('id="nativeShare"')) errors.push("Missing native share button.");
+if (!html.includes('id="approach"') || !html.includes('UNDERSTAND')) errors.push("Missing practical build-process section.");
+if (!html.includes('aria-label="Details + — View ALI HUB case study"')) errors.push("Project detail button accessible names must include their visible label.");
+if (!js.includes('accentPresets') || !js.includes('body.style.setProperty("--"+key,palette[key])')) errors.push("Theme-aware accent palette is incomplete.");
 if (!js.includes('navigator.share')) errors.push("Native share enhancement is missing.");
 if (!js.includes('e.key==="Escape"&&search.value')) errors.push("Project search should clear on Escape.");
 if (!html.includes('href="#main"')) errors.push("Missing skip-to-content link.");
