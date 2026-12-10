@@ -28,6 +28,7 @@ Academic work without a public source repository is labelled clearly rather than
 ## Portfolio features
 
 - Responsive desktop, tablet, and mobile layout with dark/light theme.
+- User-selectable Ocean, Violet, Emerald, and Amber accent palettes, saved locally and compatible with both themes.
 - Reviewer-first page flow: profile and selected projects appear before optional interactive learning tools; secondary destinations are grouped in an accessible Explore menu.
 - Project case studies explicitly state personal contribution, project scope, and limitations so coursework and prototypes are not overstated.
 - Project categories, live search, and project case-study dialogs.
