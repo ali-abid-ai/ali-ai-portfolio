@@ -40,7 +40,7 @@ for (const tag of html.matchAll(/<a\b[^>]*target=["']_blank["'][^>]*>/gi)) {
 const staticIds = [...js.matchAll(/\$\("#([^"]+)"\)/g)].map(m => m[1]).filter(id => !id.includes(" "));
 for (const id of [...new Set(staticIds)]) if (!ids.includes(id)) errors.push("Script selector references missing HTML ID: #" + id);
 if (!js.includes('nav=$$("#navLinks a")')) errors.push("Navigation links must be selected as a collection.");
-if (!js.includes('filters=$(".filter"),cards=$(".project-card")')) errors.push("Project filter/card selectors must be collections.");
+if (!/const filters=\$\$\("\.filter"\),cards=\$\$\("\.project-card"\)/.test(js)) errors.push("Project filter/card selectors must be collections.");
 if (/(^|[^$])\$\([^)]*\)\.forEach/.test(js)) errors.push("A single-element selector is incorrectly used as a collection.");
 if (!js.includes('rootMargin:"320px 0px"') || js.includes('loadGithubRepos();')) errors.push("GitHub repository loading must be deferred until the evidence panel is near view.");
 if (!js.includes('AbortSignal.timeout(12000)')) errors.push("Portfolio Guide must fall back from slow AI responses promptly.");
