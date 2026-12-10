@@ -16,6 +16,8 @@ try {
  assert.equal(socialPreviewBytes.subarray(0,8).toString("hex"),"89504e470d0a1a0a","Social preview must be a valid PNG");
  assert.equal(socialPreviewBytes.readUInt32BE(16),1200,"Social preview width should be 1200px");
  assert.equal(socialPreviewBytes.readUInt32BE(20),630,"Social preview height should be 630px");
+ const decodedSocialPreview=await page.evaluate(async src=>{const image=new Image();image.src=src;await image.decode();return {width:image.naturalWidth,height:image.naturalHeight};},"http://127.0.0.1:4173/assets/social-preview.png");
+ assert.deepEqual(decodedSocialPreview,{width:1200,height:630},"Social preview must decode as a real browser image");
  assert.equal(await page.locator('meta[property="og:image"]').getAttribute("content"),"https://ali-abid-ai.github.io/ali-ai-portfolio/assets/social-preview.png","Open Graph image should reference the public PNG preview");
  const homeA11y=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
  assert.equal(homeA11y.violations.length,0,"Home accessibility violations: "+JSON.stringify(homeA11y.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))));
@@ -208,6 +210,7 @@ try {
  assert.equal(await page.getByRole("link",{name:"Back to portfolio"}).getAttribute("href"),"./");
  assert.equal(await page.getByRole("link",{name:"View CV"}).getAttribute("href"),"cv.html");
  await page.goto("http://127.0.0.1:4173/cv.html",{waitUntil:"networkidle"});
+ assert.equal(await page.locator('meta[property="og:image"]').getAttribute("content"),"https://ali-abid-ai.github.io/ali-ai-portfolio/assets/social-preview.png","CV Open Graph image should use the PNG preview");
  const cvA11y=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
  assert.equal(cvA11y.violations.length,0,"CV accessibility violations: "+JSON.stringify(cvA11y.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))));
  assert.equal(await page.locator("#cv-main h1").textContent(),"Muhammad Ali Abid");
