@@ -116,6 +116,14 @@ if (!guideApi.includes('bodyParser: { sizeLimit: "8kb" }')) errors.push("Portfol
 if (!guideApi.includes("module.exports = async function handler") || !guideApi.includes("process.env.GEMINI_API_KEY") || !guideApi.includes("Access-Control-Allow-Origin") || js.includes("AIza")) errors.push("Portfolio AI endpoint must keep its Gemini key server-side and enforce origin controls.");
 if (!css.includes(".guide-workspace{") || !css.includes(".guide-message.user") || !css.includes("@media(max-width:760px){.guide-workspace")) errors.push("Portfolio Guide responsive workspace styling is missing.");
 
+
+for (const id of ["evidence","architectureDescription","architectureStatus","architectureDiagram","architectureLink","githubStatus","githubRefresh","githubRepos","readiness","readinessScore","readinessMeter","readinessBar","readinessCount","readinessActions","readinessReset","readinessProgramming","readinessDsa","readinessMath","readinessAi","readinessData","readinessEngineering","readinessProjects","readinessCommunication"]) if (!html.includes('id="'+id+'"')) errors.push("Engineering evidence or self-check control missing: #"+id);
+if (!html.includes('href="#evidence"') || !html.includes('href="#readiness"')) errors.push("Engineering evidence and self-check must be reachable from navigation.");
+if (!js.includes("function renderArchitecture(") || !js.includes("function loadGithubRepos(") || !js.includes("portfolio-github-repos-v1")) errors.push("Architecture explorer or public GitHub workbench behaviour is incomplete.");
+if (!js.includes("function updateReadiness(") || !js.includes("portfolio-readiness-v1") || !js.includes("readinessAreas")) errors.push("Private student self-check and local persistence are incomplete.");
+if (!html.includes("not a validated assessment") || !js.includes("SOURCE GROUNDING NOT YET INTEGRATED")) errors.push("Student self-check and prototype limitations must be stated honestly.");
+if (!html.includes("Saved locally in this browser; conversations are not synced across devices.")) errors.push("Portfolio Guide history description must match local persistence.");
+if (!css.includes(".evidence-layout{") || !css.includes(".readiness-layout{") || !css.includes("@media(max-width:720px){.evidence-panel")) errors.push("Engineering evidence or readiness responsive styles are missing.");
 if (errors.length) {
   console.error("Portfolio quality checks FAILED:");
   errors.forEach(e => console.error(" - " + e));
