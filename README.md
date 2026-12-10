@@ -68,8 +68,8 @@ The endpoint is protected with origin checks, input limits, a short conversation
 ## Quality and verification
 
 - Automated browser smoke tests cover project filters, search, empty state, Escape handling, project modal, theme switching, command palette, custom 404 page, CV navigation, mobile horizontal overflow, browser runtime errors, and axe-core WCAG 2.1 A/AA scans of both portfolio themes and the CV.
-- Automated static checks cover duplicate HTML IDs, unsafe external links, button types, image alt text, selector references, keyboard focus, reduced motion, SEO metadata, structured data, sitemap, robots.txt, and contact-card files.
-- Mobile Lighthouse audits record Performance, Accessibility, Best Practices, and SEO scores plus Core Web Vitals; the JSON report is uploaded as a GitHub Actions artifact.
+- Automated static checks cover duplicate HTML IDs, unsafe external links, button types, image alt text, selector references, keyboard focus, reduced motion, SEO metadata, a validated 1200×630 PNG social preview for both portfolio and CV pages, structured data, sitemap, robots.txt, and contact-card files.
+- Mobile Lighthouse audits gate Performance (90+), Accessibility, Best Practices, and SEO (100 each), plus Core Web Vitals budgets for FCP, LCP, CLS, and Total Blocking Time; the JSON report is uploaded as a GitHub Actions artifact.
 - Browser smoke coverage includes Guide interactions, feature-space mode switching and keyboard tilt, BFS/DFS traversal, project case-study content, modal focus handling, quiz scoring, study planner, career navigator, CV print behavior, and mobile overflow.
 - Static checks cover markup integrity, accessibility safeguards, local assets, metadata, structured data, and key interactive features. Browser accessibility scans are automated checks, not a substitute for human review.
 - Automated accessibility and Lighthouse audits are useful regression checks, not a substitute for manual testing on physical devices. Lighthouse scores can vary with the CI environment.

@@ -51,6 +51,7 @@ jobs:
           if [ -z "$CHROME_PATH" ]; then echo "Playwright Chromium executable not found"; exit 1; fi
           CHROME_PATH="$CHROME_PATH" npx lighthouse http://127.0.0.1:4173/ --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/portfolio-lighthouse.json --quiet
           node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync("/tmp/portfolio-lighthouse.json","utf8")); const scores=Object.fromEntries(Object.entries(r.categories).map(([key,value])=>[key,Math.round(value.score*100)])); const a=r.audits; console.log("LIGHTHOUSE MOBILE SCORES",JSON.stringify(scores)); console.log("LIGHTHOUSE METRICS",JSON.stringify({fcp:a["first-contentful-paint"]?.displayValue,lcp:a["largest-contentful-paint"]?.displayValue,cls:a["cumulative-layout-shift"]?.displayValue,tbt:a["total-blocking-time"]?.displayValue,speedIndex:a["speed-index"]?.displayValue}));'
+          node scripts/check-lighthouse.mjs /tmp/portfolio-lighthouse.json
       - uses: actions/upload-artifact@v4
         with:
           name: portfolio-lighthouse-report

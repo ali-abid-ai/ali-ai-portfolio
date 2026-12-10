@@ -16,6 +16,22 @@ for (const link of cv.matchAll(/(?:href|src)=["']([^"']+)["']/gi)) { const value
 if (!cv.includes('id="cv-main"')) errors.push("CV skip-link target missing.");
 if (!cv.includes("window.print()")) errors.push("CV print/save-PDF action missing.");
 if (!cv.includes('name="description"') || !cv.includes('name="author"') || !cv.includes('rel="canonical"')) errors.push("CV SEO metadata is incomplete.");
+const socialPreviewPath = "assets/social-preview.png";
+if (!fs.existsSync(socialPreviewPath)) {
+  errors.push("PNG social preview is missing.");
+} else {
+  const socialPreview = fs.readFileSync(socialPreviewPath);
+  if (socialPreview.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a") errors.push("Social preview must be a valid PNG.");
+  else if (socialPreview.readUInt32BE(16) !== 1200 || socialPreview.readUInt32BE(20) !== 630) errors.push("Social preview must be 1200x630.");
+}
+for (const [pageName, pageHtml] of [["portfolio", html], ["CV", cv]]) {
+  if (!pageHtml.includes('property="og:image" content="' + "https://ali-abid-ai.github.io/ali-ai-portfolio/assets/social-preview.png" + '"') ||
+      !pageHtml.includes('property="og:image:type" content="image/png"') ||
+      !pageHtml.includes('property="og:image:secure_url"') ||
+      !pageHtml.includes('name="twitter:image" content="' + "https://ali-abid-ai.github.io/ali-ai-portfolio/assets/social-preview.png" + '"')) {
+    errors.push(pageName + " social sharing metadata must use the PNG preview.");
+  }
+}
 if (!html.includes('href="cv.html">CV ↗</a>')) errors.push("Main navigation must expose the CV directly.");
 if (!html.includes('aria-haspopup="dialog"')) errors.push("Project detail triggers should announce their dialog behavior.");
 if (!js.includes('body.classList.add("command-open")') || !js.includes('body.classList.remove("command-open")')) errors.push("Quick navigation must lock and restore background scrolling.");

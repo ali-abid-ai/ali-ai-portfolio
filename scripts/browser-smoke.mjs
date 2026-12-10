@@ -10,6 +10,13 @@ page.on("request",request=>{if(request.url().includes("api.github.com/users/ali-
 await page.route(/https:\/\/api\.github\.com\/users\/ali-abid-ai\/repos/,route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify([{name:"portfolio-smoke",description:"Smoke-test repository",html_url:"https://github.com/ali-abid-ai/portfolio-smoke",language:"JavaScript",updated_at:"2026-12-10T12:00:00Z",fork:false,archived:false}])}));
 try {
  await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
+ const socialPreviewResponse=await page.request.get("http://127.0.0.1:4173/assets/social-preview.png");
+ assert.equal(socialPreviewResponse.status(),200,"PNG social preview should be served");
+ const socialPreviewBytes=await socialPreviewResponse.body();
+ assert.equal(socialPreviewBytes.subarray(0,8).toString("hex"),"89504e470d0a1a0a","Social preview must be a valid PNG");
+ assert.equal(socialPreviewBytes.readUInt32BE(16),1200,"Social preview width should be 1200px");
+ assert.equal(socialPreviewBytes.readUInt32BE(20),630,"Social preview height should be 630px");
+ assert.equal(await page.locator('meta[property="og:image"]').getAttribute("content"),"https://ali-abid-ai.github.io/ali-ai-portfolio/assets/social-preview.png","Open Graph image should reference the public PNG preview");
  const homeA11y=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
  assert.equal(homeA11y.violations.length,0,"Home accessibility violations: "+JSON.stringify(homeA11y.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))));
  assert.equal(await page.locator("#themeToggle").getAttribute("aria-label"),"Switch to dark theme","Light theme should announce the correct next action");
