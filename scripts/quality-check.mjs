@@ -108,6 +108,7 @@ if (!css.includes(".lab-grid{") || !css.includes(".graph-node.is-current")) erro
 
 
 for (const id of ["evalTp","evalFp","evalFn","evalTn","evalAccuracy","evalPrecision","evalRecall","evalF1","evalSpecificity","matrixTp","matrixFp","matrixFn","matrixTn","evaluationNote","copyEvaluation"]) if (!html.includes('id="'+id+'"')) errors.push("Model Evaluation Workbench control missing: #"+id);
+if (js.includes('setAttribute("aria-label","Open "+repo.name+" on GitHub")')) errors.push("Repository link accessible names must match visible link text.");
 if (!js.includes("function updateModelEvaluation()") || !js.includes("function modelEvaluationSummary()") || !js.includes("function percentage(")) errors.push("Model Evaluation Workbench calculations are incomplete.");
 if (!css.includes(".evaluation-layout{") || !css.includes(".evaluation-metrics{") || !css.includes("@media(max-width:600px){.evaluation-inputs")) errors.push("Model Evaluation Workbench responsive styles are missing.");
 

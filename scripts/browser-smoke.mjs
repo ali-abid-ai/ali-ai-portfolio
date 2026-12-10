@@ -49,6 +49,7 @@ try {
  await page.waitForFunction(()=>document.querySelectorAll("#githubRepos .github-repo").length===1);
  assert.equal(githubRequestCount,1,"GitHub data should load when the evidence panel approaches the viewport");
  assert.equal((await page.locator("#githubRepos .github-repo h4").first().textContent()).trim(),"portfolio-smoke","GitHub workbench should render safe repository data");
+ assert.equal((await page.locator("#githubRepos .github-repo a").first().textContent()).trim(),"Open portfolio-smoke on GitHub ↗","Repository link text should describe its destination visibly.");
  await page.locator("#readiness").scrollIntoViewIfNeeded();
  await page.locator("#readinessProgramming").evaluate(el=>{el.value="3";el.dispatchEvent(new Event("input",{bubbles:true}))});
  assert.equal((await page.locator("#readinessScore").textContent()).trim(),"60%","Self-check should calculate its average");
