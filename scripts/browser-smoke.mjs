@@ -43,10 +43,10 @@ try{
  await page.locator(".nav-more > summary").click();
  await page.goto("http://127.0.0.1:4173/demos.html",{waitUntil:"networkidle"});
  await page.locator("#passenger").fill("Smoke Passenger");await page.locator("#seatMap button:not(:disabled)").first().click();
- await page.locator("#confirmBooking").click();assert.match(await page.locator("#busMessage").textContent(),/Demo booking confirmed/);
+ await page.locator("#confirmBooking").click();assert.match(await page.locator("#busMessage").textContent(),/Demo booking confirmed/);\n assert.equal(await page.locator("#bookingList .booking-row").count(),1);\n await page.getByRole("button",{name:"Cancel booking"}).click();\n assert.match(await page.locator("#busMessage").textContent(),/cancelled/);\n assert.equal(await page.locator("#bookingList .booking-row").count(),0);
  await page.locator("#tabInventory").click();await page.locator("#productName").fill("Smoke Product");
  await page.locator("#productSku").fill("SMOKE-101");await page.locator("#productQty").fill("5");
- await page.locator("#productForm button[type=submit]").click();assert.equal(await page.locator("#inventoryRows tr").count(),5);
+ await page.locator("#productForm button[type=submit]").click();assert.equal(await page.locator("#inventoryRows tr").count(),5);\n await page.locator("#productSku").fill("SMOKE-101");await page.locator("#productForm button[type=submit]").click();\n assert.match(await page.locator("#inventoryMessage").textContent(),/already exists/);\n await page.getByRole("button",{name:"Remove Smoke Product"}).click();assert.equal(await page.locator("#inventoryRows tr").count(),4);
  await page.setViewportSize({width:1440,height:1000});
  await page.goto("http://127.0.0.1:4173/demos.html",{waitUntil:"networkidle"});
  await page.screenshot({path:"artifacts/bus-reservation-demo.png",fullPage:true,animations:"disabled"});
