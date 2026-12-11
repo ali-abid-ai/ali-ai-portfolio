@@ -14,6 +14,10 @@ try{
  assert.ok(imageChecks.every(x=>x.ok),"Broken or undecodable portfolio images: "+JSON.stringify(imageChecks.filter(x=>!x.ok)));
  const portfolioLightA11y=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
  assert.equal(portfolioLightA11y.violations.length,0,"Light-theme portfolio accessibility violations: "+JSON.stringify(portfolioLightA11y.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))));
+ const hubGallery=page.locator(".hub-screenshot-gallery img");
+ assert.equal(await hubGallery.count(),6,"All six supplied ALI HUB screens must render in the gallery.");
+ const galleryImageDetails=await hubGallery.evaluateAll(imgs=>imgs.map(img=>({src:img.getAttribute("src"),width:img.naturalWidth,fit:getComputedStyle(img).objectFit,ratio:getComputedStyle(img).aspectRatio,alt:!!img.alt})));
+ assert.ok(galleryImageDetails.every(x=>x.width>=400&&x.fit==="contain"&&x.ratio==="9 / 20"&&x.alt),"ALI HUB screenshot clarity/crop check failed: "+JSON.stringify(galleryImageDetails));
  assert.equal(await page.locator(".project-card").count(),5);
  assert.equal(await page.locator(".project-card[data-type=prototype]").count(),0);
  assert.equal(await page.locator("#githubRepos .github-repo").count(),3);
