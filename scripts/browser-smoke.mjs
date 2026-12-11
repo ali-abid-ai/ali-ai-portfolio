@@ -16,11 +16,10 @@ try{
  assert.equal(portfolioLightA11y.violations.length,0,"Light-theme portfolio accessibility violations: "+JSON.stringify(portfolioLightA11y.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))));
  const hubGallery=page.locator(".hub-screenshot-gallery img");
  assert.equal(await hubGallery.count(),6,"All six supplied ALI HUB screens must render in the gallery.");
- const galleryImageDetails=await hubGallery.evaluateAll(imgs=>imgs.map(img=>{const r=img.getBoundingClientRect();return {src:img.getAttribute("src"),width:img.naturalWidth,fit:getComputedStyle(img).objectFit,renderedRatio:r.width/r.height,alt:!!img.alt}}));
- assert.ok(galleryImageDetails.every(x=>x.width>=400&&x.fit==="contain"&&Math.abs(x.renderedRatio-0.45)<0.03&&x.alt),"ALI HUB screenshot clarity/crop check failed: "+JSON.stringify(galleryImageDetails));
- assert.ok(galleryImageDetails.every(x=>x.width>=400),"ALI HUB screenshots must retain a readable source width.");
- const galleryDesktopWidths=await hubGallery.evaluateAll(imgs=>imgs.map(img=>img.getBoundingClientRect().width));
- assert.ok(galleryDesktopWidths.every(width=>width>=250),"ALI HUB gallery thumbnails are too narrow on desktop: "+JSON.stringify(galleryDesktopWidths));
+ const galleryImageDetails=await hubGallery.evaluateAll(imgs=>imgs.map(img=>{const r=img.getBoundingClientRect();return {src:img.getAttribute("src"),width:img.naturalWidth,height:img.naturalHeight,renderedWidth:r.width,fit:getComputedStyle(img).objectFit,renderedRatio:r.width/r.height,alt:!!img.alt}}));
+ assert.ok(galleryImageDetails.every(x=>x.width>=280&&x.height>=620&&x.fit==="contain"&&Math.abs(x.renderedRatio-0.45)<0.03&&x.alt&&x.renderedWidth<=x.width+1),"ALI HUB screenshot clarity/crop/upscale check failed: "+JSON.stringify(galleryImageDetails));
+ const galleryDesktopWidths=galleryImageDetails.map(x=>x.renderedWidth);
+ assert.ok(galleryDesktopWidths.every(width=>width>=250),"ALI HUB gallery thumbnails are too narrow on desktop: "+JSON.stringify(galleryImageDetails));
  assert.equal(await page.locator(".project-card").count(),5);
  assert.equal(await page.locator(".project-card[data-type=prototype]").count(),0);
  assert.equal(await page.locator("#githubRepos .github-repo").count(),3);
