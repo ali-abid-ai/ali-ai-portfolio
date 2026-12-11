@@ -9,6 +9,10 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: portfolio-browser-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -64,6 +68,7 @@ jobs:
           git add assets/project-evidence/*.png cv.pdf
           if ! git diff --cached --quiet; then
             git commit -m "Add browser-captured project prototype screenshots"
+            git pull --rebase origin main
             git push
           fi
       - name: Run mobile Lighthouse audit
