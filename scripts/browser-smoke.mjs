@@ -205,6 +205,30 @@ try {
  assert.equal(await page.locator("body").evaluate(el=>el.classList.contains("command-open")),false);
  await page.keyboard.press("Control+k"); assert.equal(await page.locator("#commandBackdrop").isVisible(),true);
  await page.getByRole("combobox",{name:"Search quick navigation commands"}).fill("toolkit"); await page.keyboard.press("Enter");
+ await page.goto("http://127.0.0.1:4173/demos.html",{waitUntil:"networkidle"});
+ assert.equal(await page.locator("#busPanel").isVisible(),true,"Bus prototype should be the default demo");
+ await page.locator("#passenger").fill("Demo Passenger");
+ await page.locator("#seatMap button:not(:disabled)").first().click();
+ assert.match(await page.locator("#selectedSeat").textContent(),/Seat 1/,"Seat selection should update the booking summary");
+ await page.locator("#confirmBooking").click();
+ assert.match(await page.locator("#busMessage").textContent(),/Demo booking confirmed/,"Bus prototype should confirm a sample booking");
+ assert.equal(await page.locator("#busAvailable").textContent(),"15","Confirmed sample booking should reduce availability");
+ await page.locator("#tabInventory").click();
+ assert.equal(await page.locator("#inventoryPanel").isVisible(),true,"Inventory prototype tab should open");
+ await page.locator("#productName").fill("Demo USB Hub");
+ await page.locator("#productSku").fill("DEMO-105");
+ await page.locator("#productQty").fill("12");
+ await page.locator("#productForm button[type=submit]").click();
+ assert.equal(await page.locator("#inventoryRows tr").count(),5,"Inventory prototype should add a product row");
+ await page.locator("#inventorySearch").fill("DEMO-105");
+ assert.equal(await page.locator("#inventoryRows tr").count(),1,"Inventory search should filter product rows");
+ await page.locator("#inventoryRows button[aria-label^='Increase']").click();
+ assert.match(await page.locator("#inventoryRows").textContent(),/13/,"Inventory stock adjustment should update quantity");
+ for (const width of [320,390,768,1024]) {
+  await page.setViewportSize({width,height:900});
+  const overflow=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth}));
+  assert.ok(overflow.document<=overflow.viewport,"Project demo should not overflow at "+width+"px: "+JSON.stringify(overflow));
+ }
  await page.goto("http://127.0.0.1:4173/404.html",{waitUntil:"networkidle"});
  assert.equal(await page.locator("h1").textContent(),"That page isn’t here.");
  assert.equal(await page.getByRole("link",{name:"Back to portfolio"}).getAttribute("href"),"./");
