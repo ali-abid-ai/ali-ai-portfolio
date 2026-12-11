@@ -40,6 +40,9 @@ try {
  }));
  assert.deepEqual(focusContrast,{heading:"rgb(23, 35, 58)",body:"rgb(82, 97, 122)",link:"rgb(53, 83, 165)"},"Highlighted focus card must retain readable contrast in dark theme");
  assert.equal(await page.locator(".project-card").count(),5);
+ assert.equal(await page.locator('.project-card[data-search*="bus"] a[href*="projects/bus-reservation"]').count(),1,"Bus card should expose its public C++ learning source");
+ assert.equal(await page.locator('.project-card[data-search*="inventory"] a[href*="projects/inventory-management"]').count(),1,"Inventory card should expose its public C++ learning source");
+
  assert.equal(await page.locator("#approach").count(),1,"Build process section should render");
  assert.equal(await page.locator("#evidence").count(),1,"Engineering evidence section should render");
  assert.equal(githubRequestCount,0,"GitHub API should not be requested during the initial page load");
