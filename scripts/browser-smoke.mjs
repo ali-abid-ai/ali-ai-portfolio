@@ -9,7 +9,7 @@ let githubRequests=0;page.on("request",r=>{if(r.url().includes("api.github.com/u
 try{
  await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
  assert.match(await page.title(),/AI Student & Builder/);
- assert.equal(await page.locator(".project-card").count(),4);
+ assert.equal(await page.locator(".project-card").count(),5);
  assert.equal(await page.locator(".project-card[data-type=prototype]").count(),0);
  assert.equal(await page.locator("#githubRepos .github-repo").count(),3);
  assert.match(await page.locator("#githubStatus").textContent(),/Static list/);
@@ -25,6 +25,7 @@ try{
  await page.locator("#projectSearch").fill("inventory");assert.equal(await page.locator(".project-card:not(.hidden)").count(),1);
  await page.locator("#projectSearch").fill("not-found");assert.equal(await page.locator("#emptyState").isVisible(),true);
  await page.locator("#projectSearch").fill("bus");await page.locator("#projectSearch").press("Escape");
+ await page.locator('[data-project="iris"]').click();assert.equal(await page.locator("#projectModal").isVisible(),true);assert.match(await page.locator("#modalStory").textContent(),/92.1% accuracy/);await page.keyboard.press("Escape");
  await page.locator('[data-project="hub"]').click();assert.equal(await page.locator("#projectModal").isVisible(),true);
  assert.match(await page.locator("#modalStory").textContent(),/Scope & limitations/i);
  await page.keyboard.press("Escape");assert.equal(await page.locator("#projectModal").isHidden(),true);
@@ -58,6 +59,8 @@ try{
  await page.goto("http://127.0.0.1:4173/cv.html",{waitUntil:"networkidle"});
  assert.equal(await page.locator("#cv-main h1").textContent(),"Muhammad Ali Abid");
  assert.match(await page.locator("#cv-main").textContent(),/Relevant Coursework/);
+ assert.equal(await page.locator('a[href="cv.pdf"]').count(),1);
+ assert.equal(await page.request.get("http://127.0.0.1:4173/cv.pdf").then(r=>r.status()),200);
  const cvA11y=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
  assert.equal(cvA11y.violations.length,0,"CV accessibility violations: "+JSON.stringify(cvA11y.violations.map(v=>v.id)));
  await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
