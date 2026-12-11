@@ -20,7 +20,8 @@ The CV page includes a print-friendly layout and a save-as-PDF action.
 
 - **C++ Programming:** topic-wise learning and coursework repository — https://github.com/ali-abid-ai/cpp-programming
 - **Bus Reservation System:** academic project concept with a separate public C++17 learning implementation and interactive browser demo. The public code is a portfolio extension, not the original coursework submission.
-- **Inventory Management System:** academic C++ coursework; source repository is not currently public.\n- **Interactive coursework demos:** browser prototypes for the bus reservation and inventory workflows (`demos.html`). These are separate explanatory demos with sample data, not the original C++ submissions or connected backends.
+- **Inventory Management System:** academic project concept with a separate public C++17 learning implementation and interactive browser demo. The public code is a portfolio extension, not the original coursework submission.
+- **Interactive project demos:** browser prototypes for both workflows (`demos.html`), using sample data without a connected backend.
 - **BZU AI Assistant:** generative-AI prototype — https://ai.studio/apps/6c00df0c-7b63-4ffb-b761-a39b90d84d95
 
 Academic work without a public source repository is labelled clearly rather than presented as independently verifiable open-source work.
@@ -31,7 +32,9 @@ Academic work without a public source repository is labelled clearly rather than
 - User-selectable Ocean, Violet, Emerald, and Amber accent palettes, saved locally and compatible with both themes.
 - Reviewer-first page flow: profile and selected projects appear before optional interactive learning tools; secondary destinations are grouped in an accessible Explore menu.
 - Project case studies explicitly state personal contribution, project scope, and limitations so coursework and prototypes are not overstated.
-- Project categories, live search, and project case-study dialogs with contribution, scope, and limitations.\n- Hands-on bus reservation and inventory management prototypes with seat selection, sample booking confirmation, product creation, search, and stock adjustments. Each is labelled as a local demo, not as the original coursework implementation.
+- Project categories, live search, and project case-study dialogs with contribution, scope, and limitations.
+- Hands-on bus reservation and inventory management prototypes with seat selection, sample booking confirmation, product creation, search, and stock adjustments. Each is labelled as a local demo, separate from the original coursework.
+- Browser-captured screenshots of both working prototypes are stored in `assets/project-evidence/` and displayed on their project cards.
 - An interactive architecture explorer for ALI HUB, the BZU AI Assistant prototype, and the C++ practice workflow; prototype gaps are explicitly labelled.
 - A live public GitHub workbench with cached metadata and verified repository-link fallbacks when the GitHub API is unavailable.
 - A private student self-check across eight learning areas, with locally saved ratings and next-step suggestions; it is explicitly self-reported, not a hiring score.
