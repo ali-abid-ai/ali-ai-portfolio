@@ -881,10 +881,3 @@ body.dark .evaluation-inputs label,body.dark .evaluation-matrix td{background:va
 @media(max-width:520px){.hub-screenshot-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hub-screenshot-gallery a{font-size:.72rem}}
 @media(prefers-reduced-motion:reduce){.hub-screenshot-gallery img{transition:none}}
 
-
-/* Verified single ALI HUB screenshot layout: avoid empty/broken thumbnail slots. */
-.hub-screenshot-gallery{display:flex;align-items:flex-start;flex-wrap:wrap;gap:16px;margin:18px 0 6px}
-.hub-screenshot-gallery .hub-screenshot-single{display:grid;gap:7px;width:min(220px,42%);min-width:150px}
-.hub-screenshot-gallery .hub-screenshot-single img{width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top}
-.hub-screenshot-gallery .gallery-note{flex:1;min-width:190px;align-self:center;margin:0;color:var(--muted);font-size:.78rem;line-height:1.65}
-@media(max-width:420px){.hub-screenshot-gallery .hub-screenshot-single{width:46%;min-width:130px}.hub-screenshot-gallery .gallery-note{min-width:140px}}
