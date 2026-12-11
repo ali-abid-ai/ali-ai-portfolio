@@ -30,5 +30,15 @@ jobs:
         run: node --check api/guide.js
       - name: Run AI Guide API smoke tests
         run: node scripts/api-smoke.mjs
+      - name: Set up Python for the ML project
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install and test the supervised ML project
+        run: |
+          python -m pip install -r ml-projects/iris-classifier/requirements.txt
+          cd ml-projects/iris-classifier
+          python train.py
+          python -m pytest -q
       - name: Run portfolio source checks
         run: node scripts/quality-check.mjs
