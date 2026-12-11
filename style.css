@@ -868,3 +868,5 @@ body.dark .evaluation-inputs label,body.dark .evaluation-matrix td{background:va
 .ml-legend{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:8px;letter-spacing:.08em;color:#c3d1e5}
 .tool-evidence-link{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:var(--cyan)}
 @media(max-width:520px){.hub-module-map{gap:6px;padding:13px 9px}.hub-map-group{padding:7px 6px}.hub-map-group span{font-size:9px}.hub-map-core{gap:7px}.hub-map-core strong{font-size:16px}.hub-map-core small{font-size:8px}.ml-visual{min-height:150px}}
+
+.project-access-note{margin:12px 0 0;padding:9px 11px;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:11px;line-height:1.5}
