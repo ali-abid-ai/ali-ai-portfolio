@@ -232,6 +232,11 @@ try {
   const overflow=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth}));
   assert.ok(overflow.document<=overflow.viewport,"Project demo should not overflow at "+width+"px: "+JSON.stringify(overflow));
  }
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto("http://127.0.0.1:4173/demos.html",{waitUntil:"networkidle"});
+ await page.screenshot({path:"artifacts/bus-reservation-demo.png",fullPage:true,animations:"disabled"});
+ await page.locator("#tabInventory").click();
+ await page.screenshot({path:"artifacts/inventory-management-demo.png",fullPage:true,animations:"disabled"});
  await page.goto("http://127.0.0.1:4173/404.html",{waitUntil:"networkidle"});
  assert.equal(await page.locator("h1").textContent(),"That page isn’t here.");
  assert.equal(await page.getByRole("link",{name:"Back to portfolio"}).getAttribute("href"),"./");
