@@ -7,7 +7,7 @@ Responsive portfolio for my BS Artificial Intelligence learning and building jou
 - Portfolio: https://ali-abid-ai.github.io/ali-ai-portfolio/
 - CV: https://ali-abid-ai.github.io/ali-ai-portfolio/cv.html
 
-The CV page includes a print-friendly layout and a save-as-PDF action.
+The CV page includes a print-friendly layout. A standalone PDF file is not currently published.
 
 ## Featured project
 
@@ -19,8 +19,8 @@ The CV page includes a print-friendly layout and a save-as-PDF action.
 ## Other projects
 
 - **C++ Programming:** topic-wise learning and coursework repository — https://github.com/ali-abid-ai/cpp-programming
-- **Bus Reservation System:** academic project concept with a separate public C++17 learning implementation and interactive browser demo. The public code is a portfolio extension, not the original coursework submission.
-- **Inventory Management System:** academic project concept with a separate public C++17 learning implementation and interactive browser demo. The public code is a portfolio extension, not the original coursework submission.
+- **Bus Reservation System:** public C++17 portfolio implementation of an academic project concept, plus a separate browser demo. It is not the original coursework submission.
+- **Inventory Management System:** public C++17 portfolio implementation of an academic project concept, plus a separate browser demo. It is not the original coursework submission.
 - **Interactive project demos:** browser prototypes for both workflows (`demos.html`), using sample data without a connected backend.
 - **BZU AI Assistant:** generative-AI prototype — https://ai.studio/apps/6c00df0c-7b63-4ffb-b761-a39b90d84d95
 
@@ -37,14 +37,14 @@ Academic work without a public source repository is labelled clearly rather than
 - Browser-captured screenshots of both working prototypes are stored in `assets/project-evidence/` and displayed on their project cards.
 - An interactive architecture explorer for ALI HUB, the BZU AI Assistant prototype, and the C++ practice workflow; prototype gaps are explicitly labelled.
 - A live public GitHub workbench with cached metadata and verified repository-link fallbacks when the GitHub API is unavailable.
-- A private student self-check across eight learning areas, with locally saved ratings and next-step suggestions; it is explicitly self-reported, not a hiring score.
+- Reviewer-first presentation that prioritizes selected projects, source links, and engineering evidence.
 - A four-step build approach: understand the problem, plan the model, build a focused solution, and test/explain the result.
 - Interactive AI Lab with a step-by-step BFS/DFS graph explorer, a local AI fundamentals quiz, and a native WebGL-rendered 3D feature-space scatter plot for classification, clustering, and optimization, with a CSS fallback when WebGL is unavailable.
-- AI Project Blueprint Builder with local project scoping, suggested tools, milestones, evaluation checks, copy and text export; it uses transparent planning templates, not a live AI model.
-- Decision Studio with a break-even calculator, confidence-threshold simulation, and gradient-descent visualizer.
+- Educational AI Lab with graph search and fundamentals exercises.
+- Model-evaluation workbench with an illustrative confusion matrix and standard classification metrics.
 - Learning Hub with local flashcards, a five-day study-plan generator, and a career-pathway navigator.
 - Portfolio Guide with curated fallback answers, optional secure Gemini-backed responses through a Vercel serverless endpoint, searchable browser-local conversation history, copy and text export. Conversation history is saved locally in this browser; the API key remains server-side.
-- Ctrl/Cmd + K keyboard command palette.
+- Keyboard command palette for desktop navigation.
 - Accessible navigation, visible focus states, and reduced-motion support.
 - CV page with print/save-PDF action and keyboard skip link.
 - Native device sharing with a copy-link fallback.
