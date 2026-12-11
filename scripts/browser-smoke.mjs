@@ -51,7 +51,7 @@ try{
  await page.locator("#tabInventory").click();await page.locator("#productName").fill("Smoke Product");
  await page.locator("#productSku").fill("SMOKE-101");await page.locator("#productQty").fill("5");
  await page.locator("#productForm button[type=submit]").click();assert.equal(await page.locator("#inventoryRows tr").count(),5);
- await page.locator("#productSku").fill("SMOKE-101");await page.locator("#productForm button[type=submit]").click();
+ await page.locator("#productName").fill("Duplicate Product");await page.locator("#productSku").fill("SMOKE-101");await page.locator("#productForm button[type=submit]").click();
  assert.match(await page.locator("#inventoryMessage").textContent(),/already exists/);
  await page.getByRole("button",{name:"Remove Smoke Product"}).click();assert.equal(await page.locator("#inventoryRows tr").count(),4);
  await page.setViewportSize({width:1440,height:1000});
