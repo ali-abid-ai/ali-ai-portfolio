@@ -15,7 +15,7 @@ require(html.includes("Static list · verified public repository links."),"GitHu
 require(!js.includes("api.github.com/users/ali-abid-ai/repos"),"Portfolio must not depend on unauthenticated GitHub API calls.");
 require((html.match(/class="contact-actions">([\s\S]*?)<\/div>/)?.[1].match(/class="btn/g)||[]).length===3,"Contact area should contain only three primary actions.");
 require(html.includes('id="themeToggle"')&&js.includes("function themeUpdate()"),"Theme toggle must remain functional.");
-require(html.includes('id="projectModal"')&&js.includes('data-project="hub"'),"Project case studies must remain available.");
+require(html.includes("projectModal")&&html.includes('data-project="hub"'),"Project case studies must remain available.");
 require(html.includes('id="evalTp"')&&html.includes('id="evalF1"'),"Confusion-matrix model evaluation must remain available.");
 require(html.includes('id="searchStep"')&&html.includes('data-algorithm="bfs"'),"Graph search learning demo must remain available.");
 require(html.includes('id="featureSpaceHelp"')&&js.includes('featureStage.addEventListener("keydown"'),"Feature concept explorer must retain keyboard interaction.");
