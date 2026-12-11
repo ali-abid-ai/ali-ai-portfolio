@@ -29,8 +29,8 @@ require(!cv.includes("raoa99075@gmail.com")&&!html.includes("raoa99075@gmail.com
 require(html.includes("2025–2029")&&!html.includes("3RD SEMESTER")&&!cv.includes("3rd semester"),"Portfolio should avoid a semester-specific status.");
 require(html.includes("React · Vite · Supabase")||html.includes("React · Vite · Supabase · Git"),"Toolkit should reflect the published ALI HUB stack.");
 require(css.includes("@media")&&css.includes(":focus-visible"),"Responsive layout and visible keyboard focus styles are required.");
-require(html.includes("assets/alihub-login.jpg")&&html.includes("Mobile sign-in"),"Verified ALI HUB mobile login screenshot must be present in the project gallery.");
-require(fs.existsSync("assets/alihub-login.jpg"),"ALI HUB mobile login screenshot asset must exist.");
+require(html.includes("assets/alihub-login.webp")&&html.includes("Mobile sign-in"),"Verified ALI HUB mobile login screenshot must be present in the project gallery.");
+require(fs.existsSync("assets/alihub-login.webp"),"ALI HUB mobile login screenshot asset must exist.");
 for(const asset of ["assets/alihub-dashboard.webp","assets/alihub-quick-access.webp","assets/alihub-learning-space.webp","assets/alihub-sidebar-workspace.webp","assets/alihub-sidebar-tools.webp"]){require(fs.existsSync(asset),`ALI HUB screenshot asset must exist: ${asset}`);require(html.includes(asset),`ALI HUB screenshot must be referenced in the gallery: ${asset}`);}
 if(errors.length){console.error("Portfolio quality checks FAILED:");errors.forEach(e=>console.error(" - "+e));process.exit(1)}
 console.log("Portfolio quality checks passed: focused project flow, truthful provenance, static repository links, core interactions, responsive/accessibility hooks and CV.");
