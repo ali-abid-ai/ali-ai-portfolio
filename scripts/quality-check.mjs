@@ -8,8 +8,8 @@ const require=(ok,message)=>{if(!ok)errors.push(message)};
 require(html.includes("<title>Muhammad Ali Abid | AI Student & Builder</title>"),"Portfolio title and social identity must match.");
 require(html.includes('og:title" content="Muhammad Ali Abid | AI Student & Builder"'),"Open Graph title must match the page title.");
 require(html.includes('id="work"')&&html.includes('id="about"')&&html.includes('id="contact"'),"Core portfolio sections are required.");
-require((html.match(/class="project-card/g)||[]).length===4,"Selected work should contain four substantive projects.");
-require(!html.includes("ai.studio/apps/"),"Unpublished third-party BZU prototype must not be linked.");
+require((html.match(/class="project-card/g)||[]).length===5,"Selected work should contain four substantive projects.");
+require(!html.includes("ai.studio/apps/")&&!s.includes("ai.studio/apps/"),"Unpublished third-party BZU prototype must not be linked.");
 require(html.includes("not the original submitted coursework"),"Coursework implementation provenance must be explicit.");
 require(html.includes("Static list · verified public repository links."),"GitHub workbench must use static repository links.");
 require(!js.includes("api.github.com/users/ali-abid-ai/repos"),"Portfolio must not depend on unauthenticated GitHub API calls.");
@@ -22,7 +22,11 @@ require(html.includes('id="featureSpaceHelp"')&&js.includes('featureStage.addEve
 require(!js.includes("scheduleFeatureWebGL();"),"Heavy WebGL initialization should remain disabled.");
 require(html.includes('id="readiness" hidden')&&html.includes('id="project-builder" hidden')&&html.includes('id="learning" hidden')&&html.includes('id="guide" hidden'),"Generic visitor tools should remain out of the main portfolio flow.");
 require(html.includes('href="cv.html"')&&cv.includes("Relevant Coursework"),"CV link and relevant coursework should be present.");
-require(html.includes("2025–2029")&&!html.includes("3RD SEMESTER"),"Portfolio should avoid a semester-specific status.");
+require(html.includes("Iris Classifier")&&html.includes("92.1%")&&cv.includes("Iris Classifier"),"A real, evidenced machine-learning project must be featured.");
+require(cv.includes("Python")&&cv.includes("scikit-learn"),"CV must reflect the Python ML work.");
+require(cv.includes('href="cv.pdf"')&&html.includes('href="cv.pdf"'),"A direct CV PDF download must be linked.");
+require(!cv.includes("raoa99075@gmail.com")&&!html.includes("raoa99075@gmail.com"),"Old personal email must not be exposed publicly.");
+require(html.includes("2025–2029")&&!html.includes("3RD SEMESTER")&&!cv.includes("3rd semester"),"Portfolio should avoid a semester-specific status.");
 require(html.includes("React · Vite · Supabase")||html.includes("React · Vite · Supabase · Git"),"Toolkit should reflect the published ALI HUB stack.");
 require(css.includes("@media")&&css.includes(":focus-visible"),"Responsive layout and visible keyboard focus styles are required.");
 if(errors.length){console.error("Portfolio quality checks FAILED:");errors.forEach(e=>console.error(" - "+e));process.exit(1)}
