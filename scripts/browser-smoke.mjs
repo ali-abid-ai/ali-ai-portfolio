@@ -46,6 +46,15 @@ try{
  await page.locator("#tabInventory").click();await page.locator("#productName").fill("Smoke Product");
  await page.locator("#productSku").fill("SMOKE-101");await page.locator("#productQty").fill("5");
  await page.locator("#productForm button[type=submit]").click();assert.equal(await page.locator("#inventoryRows tr").count(),5);
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto("http://127.0.0.1:4173/demos.html",{waitUntil:"networkidle"});
+ await page.screenshot({path:"artifacts/bus-reservation-demo.png",fullPage:true,animations:"disabled"});
+ await page.locator("#tabInventory").click();
+ await page.screenshot({path:"artifacts/inventory-management-demo.png",fullPage:true,animations:"disabled"});
+ await page.goto("http://127.0.0.1:4173/404.html",{waitUntil:"networkidle"});
+ assert.equal(await page.locator("h1").textContent(),"That page isn’t here.");
+ assert.equal(await page.getByRole("link",{name:"Back to portfolio"}).getAttribute("href"),"./");
+ assert.equal(await page.getByRole("link",{name:"View CV"}).getAttribute("href"),"cv.html");
  await page.goto("http://127.0.0.1:4173/cv.html",{waitUntil:"networkidle"});
  assert.equal(await page.locator("#cv-main h1").textContent(),"Muhammad Ali Abid");
  assert.match(await page.locator("#cv-main").textContent(),/Relevant Coursework/);
