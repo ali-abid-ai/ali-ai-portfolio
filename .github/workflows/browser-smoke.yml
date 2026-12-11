@@ -3,6 +3,9 @@ name: Portfolio Browser Smoke Tests
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "cv.pdf"
+      - "assets/project-evidence/**"
   pull_request:
     branches: [main]
 
