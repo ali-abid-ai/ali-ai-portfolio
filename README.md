@@ -19,7 +19,7 @@ The CV page includes a print-friendly layout and a save-as-PDF action.
 ## Other projects
 
 - **C++ Programming:** topic-wise learning and coursework repository — https://github.com/ali-abid-ai/cpp-programming
-- **Bus Reservation System:** academic C++ coursework; source repository is not currently public.
+- **Bus Reservation System:** academic project concept with a separate public C++17 learning implementation and interactive browser demo. The public code is a portfolio extension, not the original coursework submission.
 - **Inventory Management System:** academic C++ coursework; source repository is not currently public.\n- **Interactive coursework demos:** browser prototypes for the bus reservation and inventory workflows (`demos.html`). These are separate explanatory demos with sample data, not the original C++ submissions or connected backends.
 - **BZU AI Assistant:** generative-AI prototype — https://ai.studio/apps/6c00df0c-7b63-4ffb-b761-a39b90d84d95
 
