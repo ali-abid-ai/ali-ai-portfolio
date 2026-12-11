@@ -352,7 +352,8 @@ function renderGithubRepos(repositories){const root=$("#githubRepos");if(!root)r
  const meta=document.createElement("div");meta.className="github-repo-meta";const language=document.createElement("span");language.textContent=repo.language||"Source code";const updated=document.createElement("span");updated.textContent=repo.updated_at?"Updated "+new Date(repo.updated_at).toLocaleDateString():"Verified project link";meta.append(language,updated);
  const link=document.createElement("a");link.href=repo.html_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open "+repo.name+" on GitHub ↗";card.append(top,title,description,meta,link);root.append(card);
 })}
-const githubStatus=$("#githubStatus");if(githubStatus)githubStatus.textContent="Static list · verified public repository links.";\nconst readinessAreas=[
+const githubStatus=$("#githubStatus");if(githubStatus)githubStatus.textContent="Static list · verified public repository links.";
+const readinessAreas=[
 {id:"readinessProgramming",out:"readinessProgrammingValue",name:"Programming foundations",next:"Write a small C++ program, validate its inputs, and explain one edge case."},
 {id:"readinessDsa",out:"readinessDsaValue",name:"Data structures & algorithms",next:"Implement one structure or search algorithm and compare its time and space trade-offs."},
 {id:"readinessMath",out:"readinessMathValue",name:"Mathematics for AI",next:"Work through one calculus, linear algebra, or probability example and connect it to an AI concept."},
