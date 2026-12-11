@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   browser-smoke:
@@ -46,9 +46,21 @@ jobs:
           done
           if [ "$ready" -ne 1 ]; then cat /tmp/portfolio-server.log; echo 'Local test server did not start'; exit 1; fi
           curl -fsSI -H 'Accept-Encoding: br' http://127.0.0.1:4173/ | grep -qi '^content-encoding: br' || { cat /tmp/portfolio-server.log; echo 'Brotli compression check failed'; exit 1; }
-      - name: Run browser interaction and accessibility tests
+      - name: Run browser interaction, accessibility tests, and project screenshots
         timeout-minutes: 4
-        run: node scripts/browser-smoke.mjs
+        run: mkdir -p artifacts && node scripts/browser-smoke.mjs
+      - name: Publish verified project prototype screenshots
+        run: |
+          mkdir -p assets/project-evidence
+          cp artifacts/bus-reservation-demo.png assets/project-evidence/
+          cp artifacts/inventory-management-demo.png assets/project-evidence/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/project-evidence/*.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Add browser-captured project prototype screenshots"
+            git push
+          fi
       - name: Run mobile Lighthouse audit
         timeout-minutes: 3
         run: |
