@@ -9,6 +9,8 @@ let githubRequests=0;page.on("request",r=>{if(r.url().includes("api.github.com/u
 try{
  await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
  assert.match(await page.title(),/AI Student & Builder/);
+ const portfolioLightA11y=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+ assert.equal(portfolioLightA11y.violations.length,0,"Light-theme portfolio accessibility violations: "+JSON.stringify(portfolioLightA11y.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))));
  assert.equal(await page.locator(".project-card").count(),5);
  assert.equal(await page.locator(".project-card[data-type=prototype]").count(),0);
  assert.equal(await page.locator("#githubRepos .github-repo").count(),3);
@@ -19,6 +21,8 @@ try{
  assert.equal(await page.locator("#guide").evaluate(e=>e.hidden),true);
  assert.equal(await page.locator("#project-builder").evaluate(e=>e.hidden),true);
  await page.locator("#themeToggle").click();assert.equal(await page.locator("body").evaluate(e=>e.classList.contains("dark")),true);
+ const portfolioDarkA11y=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+ assert.equal(portfolioDarkA11y.violations.length,0,"Dark-theme portfolio accessibility violations: "+JSON.stringify(portfolioDarkA11y.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))));
  await page.locator("#themeToggle").click();
  await page.locator("#accentToggle").click();await page.locator('.accent-choice[data-accent="violet"]').click();
  assert.equal(await page.locator("body").evaluate(e=>getComputedStyle(e).getPropertyValue("--cyan").trim()),"#6941a5");
