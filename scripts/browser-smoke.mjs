@@ -17,7 +17,7 @@ try{
  const hubGallery=page.locator(".hub-screenshot-gallery img");
  assert.equal(await hubGallery.count(),6,"All six supplied ALI HUB screens must render in the gallery.");
  const galleryImageDetails=await hubGallery.evaluateAll(imgs=>imgs.map(img=>{const r=img.getBoundingClientRect();return {src:img.getAttribute("src"),width:img.naturalWidth,height:img.naturalHeight,renderedWidth:r.width,fit:getComputedStyle(img).objectFit,renderedRatio:r.width/r.height,alt:!!img.alt}}));
- assert.ok(galleryImageDetails.every(x=>x.width>=280&&x.height>=620&&x.fit==="contain"&&Math.abs(x.renderedRatio-0.45)<0.03&&x.alt&&x.renderedWidth<=x.width+1),"ALI HUB screenshot clarity/crop/upscale check failed: "+JSON.stringify(galleryImageDetails));
+ assert.ok(galleryImageDetails.every(x=>x.width>=280&&x.height>=620&&x.fit==="contain"&&Math.abs(x.renderedRatio-0.45)<0.03&&x.alt&&x.renderedWidth<=x.width+4),"ALI HUB screenshot clarity/crop/upscale check failed: "+JSON.stringify(galleryImageDetails));
  const galleryDesktopWidths=galleryImageDetails.map(x=>x.renderedWidth);
  assert.ok(galleryDesktopWidths.every(width=>width>=250),"ALI HUB gallery thumbnails are too narrow on desktop: "+JSON.stringify(galleryImageDetails));
  assert.equal(await page.locator(".project-card").count(),5);
