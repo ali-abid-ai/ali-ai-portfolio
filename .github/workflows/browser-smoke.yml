@@ -25,7 +25,7 @@ jobs:
       - name: Generate and verify PNG social preview
         run: |
           sudo apt-get update
-          sudo apt-get install -y imagemagick librsvg2-bin
+          sudo apt-get install -y imagemagick librsvg2-bin poppler-utils
           node scripts/generate-social-preview.mjs
       - uses: actions/setup-node@v4
         with:
@@ -55,6 +55,13 @@ jobs:
           curl -fsSI -H 'Accept-Encoding: br' http://127.0.0.1:4173/ | grep -qi '^content-encoding: br' || { cat /tmp/portfolio-server.log; echo 'Brotli compression check failed'; exit 1; }
       - name: Generate direct-download CV PDF
         run: node scripts/generate-cv-pdf.mjs
+      - name: Verify CV PDF is one-page, readable, and under 1 MB
+        run: |
+          pdfinfo cv.pdf | grep -Eq '^Pages:[[:space:]]+1$' || { pdfinfo cv.pdf; echo 'CV PDF must be exactly one A4 page'; exit 1; }
+          test "$(stat -c%s cv.pdf)" -lt 1048576
+          pdftotext cv.pdf - | grep -q 'Muhammad Ali Abid'
+          pdftotext cv.pdf - | grep -q 'Bahauddin Zakariya University'
+          pdftotext cv.pdf - | grep -q 'Selected Projects'
       - name: Run browser interaction, accessibility tests, and project screenshots
         timeout-minutes: 4
         run: mkdir -p artifacts && node scripts/browser-smoke.mjs
