@@ -80,6 +80,7 @@ jobs:
           node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync("/tmp/portfolio-lighthouse.json","utf8")); const scores=Object.fromEntries(Object.entries(r.categories).map(([key,value])=>[key,Math.round(value.score*100)])); const a=r.audits; console.log("LIGHTHOUSE MOBILE SCORES",JSON.stringify(scores)); console.log("LIGHTHOUSE METRICS",JSON.stringify({fcp:a["first-contentful-paint"]?.displayValue,lcp:a["largest-contentful-paint"]?.displayValue,cls:a["cumulative-layout-shift"]?.displayValue,tbt:a["total-blocking-time"]?.displayValue,speedIndex:a["speed-index"]?.displayValue}));'
           node scripts/check-lighthouse.mjs /tmp/portfolio-lighthouse.json
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: portfolio-lighthouse-report
           path: /tmp/portfolio-lighthouse.json

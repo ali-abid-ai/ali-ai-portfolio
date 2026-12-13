@@ -24,6 +24,7 @@ The CV page includes a print-friendly layout and a direct PDF download generated
 - **Inventory Management System:** public C++17 portfolio implementation of an academic project concept, plus a separate browser demo. It is not the original coursework submission.
 - **Interactive project demos:** browser prototypes for both workflows (`demos.html`), using sample data without a connected backend.
 - **Iris Classifier:** reproducible Python/scikit-learn supervised-learning experiment with held-out evaluation, confusion matrix, and pytest check — `ml-projects/iris-classifier/`
+- **Wine Dataset Classifier:** compares three model families using stratified cross-validation and a separate held-out test set, with automated tests — `ml-projects/wine-classifier/`
 
 Academic work without a public source repository is labelled clearly rather than presented as independently verifiable open-source work.
 
@@ -31,7 +32,7 @@ Academic work without a public source repository is labelled clearly rather than
 
 - Responsive desktop, tablet, and mobile layout with dark/light theme.
 - User-selectable Ocean, Violet, Emerald, and Amber accent palettes, saved locally and compatible with both themes.
-- Reviewer-first page flow: profile and selected projects appear before optional interactive learning tools; secondary destinations are grouped in an accessible Explore menu.
+- Reviewer-first page flow: Projects, AI Lab, Skills, About, CV, and Contact are directly visible; supporting process and journey sections are grouped under More.
 - Project case studies explicitly state personal contribution, project scope, and limitations so coursework and prototypes are not overstated.
 - Project categories, live search, and project case-study dialogs with contribution, scope, and limitations.
 - Hands-on bus reservation and inventory management prototypes with seat selection, sample booking confirmation, product creation, search, and stock adjustments. Each is labelled as a local demo, separate from the original coursework.
@@ -42,8 +43,8 @@ Academic work without a public source repository is labelled clearly rather than
 - A four-step build approach: understand the problem, plan the model, build a focused solution, and test/explain the result.
 - Interactive AI Lab with a step-by-step BFS/DFS graph explorer, a local AI fundamentals quiz, and a lightweight CSS feature-space explorer for classification, clustering, and optimization.
 - Educational AI Lab with graph search and fundamentals exercises.
-- Model-evaluation workbench with an illustrative confusion matrix and standard classification metrics.
-- Learning Hub with local flashcards, a five-day study-plan generator, and a career-pathway navigator.
+- Model-evaluation workbench with an illustrative confusion matrix, standard classification metrics, and a feature-space explorer. Two reproducible Python ML experiments provide separate source-level evidence.
+- Optional generic learning widgets are kept out of the main visitor journey so the portfolio stays focused on real work and evidence.
 - Portfolio Guide with curated fallback answers, optional secure Gemini-backed responses through a Vercel serverless endpoint, searchable browser-local conversation history, copy and text export. Conversation history is saved locally in this browser; the API key remains server-side.
 - Keyboard command palette for desktop navigation.
 - Accessible navigation, visible focus states, and reduced-motion support.

@@ -14,6 +14,7 @@
 ## Selected projects
 - ALI HUB — Personal digital workspace built with React, Vite, and Supabase. Live app: https://ali-hub-six.vercel.app/ . Source: https://github.com/ali-abid-ai/ali-hub
 - Iris Classifier — Reproducible Python and scikit-learn supervised-learning experiment with a held-out test split, confusion matrix, and documented limitations. Source and instructions: https://github.com/ali-abid-ai/ali-ai-portfolio/tree/main/ml-projects/iris-classifier
+- Wine Dataset Classifier — Compares Logistic Regression, Random Forest, and SVC with stratified cross-validation and a separate held-out test set. Educational benchmark only. Source and instructions: https://github.com/ali-abid-ai/ali-ai-portfolio/tree/main/ml-projects/wine-classifier
 - C++ Programming — Topic-wise programming practice and coursework repository: https://github.com/ali-abid-ai/cpp-programming
 - Bus Reservation System — Academic C++ project concept with a separate browser demonstration. The public portfolio implementation is explicitly distinguished from the original coursework submission.
 - Inventory Management System — Academic C++ project concept with a separate browser demonstration. The public portfolio implementation is explicitly distinguished from the original coursework submission.

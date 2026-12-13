@@ -20,7 +20,7 @@ try{
  assert.ok(galleryImageDetails.every(x=>x.width>=280&&x.height>=620&&x.fit==="contain"&&Math.abs(x.renderedRatio-0.45)<0.03&&x.alt&&x.renderedWidth<=x.width+4),"ALI HUB screenshot clarity/crop/upscale check failed: "+JSON.stringify(galleryImageDetails));
  const galleryDesktopWidths=galleryImageDetails.map(x=>x.renderedWidth);
  assert.ok(galleryDesktopWidths.every(width=>width>=250),"ALI HUB gallery thumbnails are too narrow on desktop: "+JSON.stringify(galleryImageDetails));
- assert.equal(await page.locator(".project-card").count(),5);
+ assert.equal(await page.locator(".project-card").count(),6);
  assert.equal(await page.locator(".project-card[data-type=prototype]").count(),0);
  assert.equal(await page.locator("#githubRepos .github-repo").count(),3);
  assert.match(await page.locator("#githubStatus").textContent(),/Static list/);
@@ -39,6 +39,7 @@ try{
  await page.locator("#projectSearch").fill("not-found");assert.equal(await page.locator("#emptyState").isVisible(),true);
  await page.locator("#projectSearch").fill("bus");await page.locator("#projectSearch").press("Escape");
  await page.locator('[data-project="iris"]').click();assert.equal(await page.locator("#projectModal").isVisible(),true);assert.match(await page.locator("#modalStory").textContent(),/92.1% accuracy/);await page.keyboard.press("Escape");
+ await page.locator('[data-project="wine"]').click();assert.equal(await page.locator("#projectModal").isVisible(),true);assert.match(await page.locator("#modalStory").textContent(),/stratified five-fold cross-validation/i);await page.keyboard.press("Escape");
  await page.locator('[data-project="hub"]').click();assert.equal(await page.locator("#projectModal").isVisible(),true);
  assert.match(await page.locator("#modalStory").textContent(),/Scope & limitations/i);
  await page.keyboard.press("Escape");assert.equal(await page.locator("#projectModal").isHidden(),true);
@@ -52,7 +53,9 @@ try{
  await page.locator(".feature-space-stage").focus();await page.keyboard.press("ArrowRight");
  assert.notEqual(await page.locator(".feature-space-stage").evaluate(e=>e.style.getPropertyValue("--tilt-y")),"");
  await page.locator(".nav-more > summary").click();
- assert.equal(await page.locator('.nav-more-menu a[href="#toolkit"]').isVisible(),true);
+ assert.equal(await page.locator('.nav-more-menu a[href="#evidence"]').isVisible(),true);
+ assert.equal(await page.locator('#navLinks a[href="#lab"]').isVisible(),true);
+ assert.equal(await page.locator('#navLinks a[href="#toolkit"]').isVisible(),true);
  await page.locator(".nav-more > summary").click();
  await page.goto("http://127.0.0.1:4173/demos.html",{waitUntil:"networkidle"});
  await page.locator("#passenger").fill("Smoke Passenger");await page.locator("#seatMap button:not(:disabled)").first().click();
@@ -85,6 +88,9 @@ try{
  assert.equal(cvA11y.violations.length,0,"CV accessibility violations: "+JSON.stringify(cvA11y.violations.map(v=>v.id)));
  await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
  for(const width of [320,360,390,430]){await page.setViewportSize({width,height:844});const w=await page.evaluate(()=>({viewport:innerWidth,body:document.body.scrollWidth}));assert.ok(w.body<=w.viewport,"Mobile overflow: "+JSON.stringify(w))}
+ await page.setViewportSize({width:390,height:844});
+ await page.locator("#menuToggle").click();assert.equal(await page.locator("#navLinks").evaluate(e=>e.classList.contains("open")),true);
+ await page.locator('#navLinks a[href="#lab"]').click();assert.equal(await page.locator("#navLinks").evaluate(e=>e.classList.contains("open")),false);
  assert.equal(errors.length,0,"Browser runtime errors: "+errors.join("; "));
  console.log("Smoke tests passed: selected projects, static repositories, project modal, theme, model evaluation, AI concepts, bus/inventory demos, CV, accessibility and mobile widths.");
 }finally{await browser.close()}
