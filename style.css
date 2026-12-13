@@ -891,3 +891,20 @@ body.dark .evaluation-inputs label,body.dark .evaluation-matrix td{background:va
 #projectsGrid .hub-screenshot-gallery img{width:auto;max-width:100%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center top;justify-self:center;image-rendering:auto;border-radius:13px;background:var(--panel);filter:none;opacity:1}
 @media(max-width:700px){#projectsGrid .hub-screenshot-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media(prefers-reduced-motion:reduce){#projectsGrid .hub-screenshot-gallery img{transition:none}}
+
+/* Reviewer-first navigation and project evidence refinements */
+.nav-links{gap:clamp(10px,1.45vw,22px)}
+.nav-links>a{white-space:nowrap}
+.nav-more summary{white-space:nowrap}
+.project-card{scroll-margin-top:110px}
+.visual-wine{background:radial-gradient(circle at 80% 15%,#d6c9f7 0,transparent 36%),linear-gradient(135deg,#1a2240,#273d62 60%,#18283e);color:#f7f8ff}
+.wine-visual{min-height:210px;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:22px 8%}
+.wine-visual-title{font:700 clamp(17px,2vw,25px)/1.2 "Space Grotesk",sans-serif;letter-spacing:.04em}
+.wine-visual-title span{color:#b9a5ff;padding:0 8px}
+.wine-bars{height:105px;display:flex;align-items:end;justify-content:center;gap:18px;border-bottom:1px solid #91a0c4;padding:0 12px}
+.wine-bars i{display:block;width:min(18%,58px);height:var(--bar);border-radius:9px 9px 2px 2px;background:linear-gradient(180deg,#b9a5ff,#67d9e4);box-shadow:0 8px 24px #0b102e55}
+.wine-labels{display:flex;justify-content:space-around;color:#d9e2ff;font-size:10px;letter-spacing:.1em;font-weight:800}
+.wine-visual-foot{font-size:10px;letter-spacing:.14em;color:#a9c4ee}
+@media(max-width:900px){.nav-links{gap:10px}.nav-links>a{font-size:12px}}
+@media(max-width:700px){.nav-links{gap:0}.nav-links>a{font-size:14px}.wine-visual{min-height:190px}}
+@media(prefers-reduced-motion:reduce){.project-card,.wine-bars i{transition:none!important;animation:none!important}}
