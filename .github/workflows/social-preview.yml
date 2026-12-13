@@ -1,0 +1,40 @@
+name: Generate PNG Social Preview
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets/social-preview.svg"
+      - "scripts/generate-social-preview.mjs"
+      - ".github/workflows/social-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install image conversion tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick librsvg2-bin
+      - name: Generate and validate social preview
+        run: node scripts/generate-social-preview.mjs
+      - name: Commit generated PNG when it changes
+        run: |
+          git add assets/social-preview.png
+          if git diff --cached --quiet; then
+            echo "Social preview is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Generate updated PNG social preview"
+          git push origin HEAD:main

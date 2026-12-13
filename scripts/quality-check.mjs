@@ -37,18 +37,18 @@ require(html.includes("assets/alihub-login.webp")&&html.includes("Mobile sign-in
 require(fs.existsSync("assets/alihub-login.webp"),"ALI HUB mobile login screenshot asset must exist.");
 for(const asset of ["assets/alihub-dashboard.webp","assets/alihub-quick-access.webp","assets/alihub-learning-space.webp","assets/alihub-sidebar-workspace.webp","assets/alihub-sidebar-tools.webp"]){require(fs.existsSync(asset),`ALI HUB screenshot asset must exist: ${asset}`);require(html.includes(asset),`ALI HUB screenshot must be referenced in the gallery: ${asset}`);}
 
-const allMarkup=html+"\\n"+cv;
-const ids=[...allMarkup.matchAll(/\\bid=["']([^"']+)["']/g)].map(match=>match[1]);
+const allMarkup=html+"\n"+cv;
+const ids=[...allMarkup.matchAll(/\bid=["']([^"']+)["']/g)].map(match=>match[1]);
 require(new Set(ids).size===ids.length,"HTML pages must not contain duplicate IDs.");
 const idSet=new Set(ids);
 const anchorTargets=[...allMarkup.matchAll(/href=["']#([^"']+)["']/g)].map(match=>match[1]);
 require(anchorTargets.every(target=>idSet.has(target)),"Every local anchor link must point to an existing element.");
-const imageTags=[...allMarkup.matchAll(/<img\\b[^>]*>/gi)].map(match=>match[0]);
-require(imageTags.every(tag=>/\\balt=["'][^"']*["']/.test(tag)),"Every image must provide an alt attribute.");
-const buttonTags=[...allMarkup.matchAll(/<button\\b[^>]*>/gi)].map(match=>match[0]);
-require(buttonTags.every(tag=>/\\btype=["'](?:button|submit|reset)["']/.test(tag)),"Every button must declare an explicit type.");
-const newTabLinks=[...allMarkup.matchAll(/<a\\b[^>]*target=["']_blank["'][^>]*>/gi)].map(match=>match[0]);
-require(newTabLinks.every(tag=>/\\brel=["'][^"']*noopener[^"']*["']/.test(tag)),"Every new-tab link must include rel=noopener.");
+const imageTags=[...allMarkup.matchAll(/<img\b[^>]*>/gi)].map(match=>match[0]);
+require(imageTags.every(tag=>/\balt=["'][^"']*["']/.test(tag)),"Every image must provide an alt attribute.");
+const buttonTags=[...allMarkup.matchAll(/<button\b[^>]*>/gi)].map(match=>match[0]);
+require(buttonTags.every(tag=>/\btype=["'](?:button|submit|reset)["']/.test(tag)),"Every button must declare an explicit type.");
+const newTabLinks=[...allMarkup.matchAll(/<a\b[^>]*target=["']_blank["'][^>]*>/gi)].map(match=>match[0]);
+require(newTabLinks.every(tag=>/\brel=["'][^"']*noopener[^"']*["']/.test(tag)),"Every new-tab link must include rel=noopener.");
 require(llms.includes("Muhammad Ali Abid")&&llms.includes("Bahauddin Zakariya University"),"llms.txt must identify the portfolio owner and university.");
 require(llms.includes("Iris Classifier")&&llms.includes("ALI HUB")&&llms.includes("Bus Reservation System")&&llms.includes("Inventory Management System"),"llms.txt must include the published featured projects.");
 require(!/ai\\.studio\\/apps\\//i.test(llms)&&!/current stage|third semester|3rd semester/i.test(llms),"llms.txt must not expose the unpublished prototype or stale semester status.");

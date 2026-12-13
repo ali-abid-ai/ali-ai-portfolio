@@ -1,0 +1,44 @@
+name: Portfolio Quality Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  static-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Generate and verify PNG social preview
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick librsvg2-bin
+          node scripts/generate-social-preview.mjs
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check script.js
+      - name: Check serverless API syntax
+        run: node --check api/guide.js
+      - name: Run AI Guide API smoke tests
+        run: node scripts/api-smoke.mjs
+      - name: Set up Python for the ML project
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install and test the supervised ML project
+        run: |
+          python -m pip install -r ml-projects/iris-classifier/requirements.txt
+          cd ml-projects/iris-classifier
+          python train.py
+          python -m pytest -q
+      - name: Run portfolio source checks
+        run: node scripts/quality-check.mjs
