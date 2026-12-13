@@ -11,7 +11,7 @@ const require=(ok,message)=>{if(!ok)errors.push(message)};
 require(html.includes("<title>Muhammad Ali Abid | AI Student & Builder</title>"),"Portfolio title and social identity must match.");
 require(html.includes('og:title" content="Muhammad Ali Abid | AI Student & Builder"'),"Open Graph title must match the page title.");
 require(html.includes('id="work"')&&html.includes('id="about"')&&html.includes('id="contact"'),"Core portfolio sections are required.");
-require((html.match(/class="project-card/g)||[]).length===6,"Selected work should contain five substantive projects.");
+require((html.match(/class="project-card/g)||[]).length===6,"Selected work should contain six project cards.");
 require(!html.includes("ai.studio/apps/")&&!js.includes("ai.studio/apps/"),"Unpublished third-party BZU prototype must not be linked.");
 require(html.includes("not the original coursework submission"),"Coursework implementation provenance must be explicit.");
 require(html.includes("Static list · verified public repository links."),"GitHub workbench must use static repository links.");
@@ -27,7 +27,7 @@ require(html.includes('id="readiness" hidden')&&html.includes('id="project-build
 require(html.includes('href="cv.html"')&&cv.includes("Relevant Coursework"),"CV link and relevant coursework should be present.");
 require(html.includes("Iris Classifier")&&html.includes("92.1%")&&cv.includes("Iris Classifier"),"A real, evidenced Iris machine-learning project must be featured.");
 require(html.includes("Wine Dataset Classifier")&&cv.includes("Wine Dataset Classifier")&&llms.includes("Wine Dataset Classifier"),"The second reproducible ML project must be consistently listed in the portfolio, CV, and llms.txt.");
-require(cv.includes("Python")&&cv.includes("scikit-learn")&&cv.includes("stratified cross-validation"),"CV must reflect the documented Python ML work.");
+require(cv.includes("Python")&&cv.includes("scikit-learn")&&cv.includes("stratified five-fold cross-validation"),"CV must reflect the documented Python ML work.");
 require(cv.includes('href="cv.pdf"')&&html.includes('href="cv.pdf"'),"A direct CV PDF download must be linked.");
 require(!cv.includes("raoa99075@gmail.com")&&!html.includes("raoa99075@gmail.com"),"Old personal email must not be exposed publicly.");
 require(html.includes("2025–2029")&&!html.includes("3RD SEMESTER")&&!cv.includes("3rd semester"),"Portfolio should avoid a semester-specific status.");
@@ -57,4 +57,4 @@ require(readme.includes("curated static repository links")&&!readme.includes("Gi
 require(sitemap.includes("<lastmod>2026-12-13</lastmod>"),"Sitemap last-modified dates must reflect this content update.");
 
 if(errors.length){console.error("Portfolio quality checks FAILED:");errors.forEach(e=>console.error(" - "+e));process.exit(1)}
-console.log("Portfolio quality checks passed: six selected projects, truthful provenance, two ML projects, navigation, static repository links, core interactions, responsive/accessibility hooks and CV.");
+console.log("Portfolio quality checks passed: six selected project cards, truthful provenance, two ML projects, navigation, static repository links, core interactions, responsive/accessibility hooks and CV.");
