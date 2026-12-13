@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://ali-abid-ai.github.io/ali-ai-portfolio/sitemap.xml

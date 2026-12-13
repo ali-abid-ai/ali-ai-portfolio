@@ -71,8 +71,10 @@ The endpoint is protected with origin checks, input limits, a short conversation
 
 ## Quality and verification
 
+The `llms.txt` file mirrors only the published portfolio projects and profile details; unpublished prototypes and temporary semester labels are intentionally excluded. Source checks guard this consistency and the sitemap update date.
+
 - Automated browser smoke tests cover project filters, search, empty state, Escape handling, project modal, theme switching, command palette, custom 404 page, CV navigation, mobile horizontal overflow, browser runtime errors, and axe-core WCAG 2.1 A/AA scans of both portfolio themes and the CV.
-- Automated static checks cover duplicate HTML IDs, unsafe external links, button types, image alt text, selector references, keyboard focus, reduced motion, SEO metadata, a validated 1200×630 PNG social preview for both portfolio and CV pages, structured data, sitemap, robots.txt, and contact-card files.
+- Automated source checks cover portfolio identity and metadata, project provenance, static repository links, theme and interaction hooks, ML/CV consistency, required screenshot assets, unique HTML IDs, valid in-page anchors, image alt attributes, explicit button types, and safe new-tab links.
 - Mobile Lighthouse audits gate Performance (90+), Accessibility, Best Practices, and SEO (100 each), plus Core Web Vitals budgets for FCP, LCP, CLS, and Total Blocking Time; the JSON report is uploaded as a GitHub Actions artifact.
 - Browser smoke coverage includes Guide interactions, feature-space mode switching and keyboard tilt, BFS/DFS traversal, project case-study content, modal focus handling, quiz scoring, study planner, career navigator, CV print behavior, and mobile overflow.
 - Static checks cover markup integrity, accessibility safeguards, local assets, metadata, structured data, and key interactive features. Browser accessibility scans are automated checks, not a substitute for human review.
@@ -94,4 +96,4 @@ Open `index.html` directly or use the VS Code Live Server extension.
 
 The Decision Studio includes a local confusion-matrix workbench for accuracy, precision, recall, F1 score, and specificity. Its counts are illustrative; evaluate real models on a separate, representative test set.
 
-GitHub repository details are loaded only when the evidence panel approaches the viewport, keeping external requests off the initial page load.
+The GitHub workbench uses curated static repository links, avoiding unauthenticated API calls and keeping the portfolio independent of live GitHub API availability.
