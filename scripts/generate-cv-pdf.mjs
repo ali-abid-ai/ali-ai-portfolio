@@ -13,9 +13,9 @@ try {
     printBackground: true,
     preferCSSPageSize: true,
     displayHeaderFooter: false,
-    margin: { top: "10mm", right: "10mm", bottom: "10mm", left: "10mm" }
+    margin: { top: "7mm", right: "7mm", bottom: "7mm", left: "7mm" }
   });
-  console.log("Generated cv.pdf from the current print stylesheet.");
+  console.log("Generated A4 CV PDF using the compact one-page print stylesheet.");
 } finally {
   await browser.close();
 }
