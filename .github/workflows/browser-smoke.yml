@@ -57,7 +57,12 @@ jobs:
         run: node scripts/generate-cv-pdf.mjs
       - name: Verify CV PDF is one-page, readable, and under 1 MB
         run: |
-          pdfinfo cv.pdf | tee /tmp/cv-pdf-info.txt | grep -Eq '^Pages:[[:space:]]+1
+          pdfinfo cv.pdf | awk '$1=="Pages:" && $2==1 { ok=1 } END { exit !ok }' || { pdfinfo cv.pdf; echo 'CV PDF must be exactly one A4 page'; exit 1; }
+          test "$(stat -c%s cv.pdf)" -lt 1048576
+          pdftotext cv.pdf /tmp/cv-pdf-text.txt
+          grep -Eiq 'Muhammad Ali Abid' /tmp/cv-pdf-text.txt
+          grep -Eiq 'Bahauddin Zakariya University' /tmp/cv-pdf-text.txt
+          grep -Eiq 'Selected Projects' /tmp/cv-pdf-text.txt
       - name: Run browser interaction, accessibility tests, and project screenshots
         timeout-minutes: 4
         run: mkdir -p artifacts && node scripts/browser-smoke.mjs
