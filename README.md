@@ -77,8 +77,7 @@ The `llms.txt` file mirrors only the published portfolio projects and profile de
 - Automated source checks cover portfolio identity and metadata, project provenance, static repository links, theme and interaction hooks, ML/CV consistency, required screenshot assets, unique HTML IDs, valid in-page anchors, image alt attributes, explicit button types, and safe new-tab links.
 - Mobile Lighthouse audits gate Performance (90+), Accessibility, Best Practices, and SEO (100 each), plus Core Web Vitals budgets for FCP, LCP, CLS, and Total Blocking Time; the JSON report is uploaded as a GitHub Actions artifact.
 - Browser smoke coverage includes Guide interactions, feature-space mode switching and keyboard tilt, BFS/DFS traversal, project case-study content, modal focus handling, quiz scoring, study planner, career navigator, CV print behavior, and mobile overflow.
-- Static checks cover markup integrity, accessibility safeguards, local assets, metadata, structured data, and key interactive features. Browser accessibility scans are automated checks, not a substitute for human review.
-- Automated accessibility and Lighthouse audits are useful regression checks, not a substitute for manual testing on physical devices. Lighthouse scores can vary with the CI environment.
+- Automated checks are regression gates, not a substitute for human review on physical devices; Lighthouse scores can vary with the CI environment.
 
 ## Run locally
 
