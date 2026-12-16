@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c2d"><meta property="og:title" content="Cognivara AI — Interactive Learning Lab"><meta property="og:description" content="Learn artificial intelligence through course modules, experiments, Python examples and advanced 2D/3D studios.">
+<meta name="description" content="Cognivara AI — an interactive learning space for artificial intelligence, algorithms and intelligent systems.">
+<title>Cognivara AI — Learn Intelligence by Experimenting</title>
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--ink:#17263b;--muted:#617187;--line:#e2e8f0;--navy:#101c2d;--navy2:#172b42;--teal:#087f79;--mint:#b7f2df;--gold:#e7b45c;--blue:#4d82bd;--shadow:0 18px 55px #152b4510}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.shell{max-width:1440px;margin:auto;padding:0 30px}
+.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #ffffff20;color:white;position:relative;z-index:5}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:-.04em;font-size:20px}.brandmark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#b7f2df,#50bca9);display:grid;place-items:center;color:#102b3b;font-weight:950;font-size:19px;box-shadow:0 6px 18px #4ac6a744}.brand small{display:block;color:#9eb3c7;font-size:9px;letter-spacing:.19em;font-weight:700;margin-top:-4px}.toplinks{display:flex;gap:24px;align-items:center;color:#c4d2df;font-size:13px}.toplinks a:hover{color:white}.top-actions{display:flex;gap:9px}.btn{border:1px solid var(--line);border-radius:10px;padding:10px 15px;background:white;color:var(--ink);font-weight:750;font-size:13px;transition:.2s}.btn:hover{transform:translateY(-1px);border-color:var(--teal)}.btn.primary{background:var(--teal);border-color:var(--teal);color:white}.btn.ghost{background:#ffffff12;border-color:#ffffff30;color:white}.btn.small{padding:7px 11px;font-size:12px}.hero-wrap{background:radial-gradient(ellipse at 80% 12%,#1c786f55,transparent 28%),radial-gradient(ellipse at 10% 100%,#456c9b44,transparent 34%),linear-gradient(125deg,#0d1929,#142b42 58%,#123c43);color:white;overflow:hidden}
+.hero{min-height:570px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:38px;padding-top:50px;padding-bottom:70px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#9ee8d3;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:850}.eyebrow:before{content:"";width:23px;height:1px;background:currentColor}.hero h1{font-size:clamp(42px,6vw,76px);line-height:.99;letter-spacing:-.065em;margin:19px 0 22px;max-width:720px}.hero h1 span{color:#a6ebd8}.hero-copy{font-size:16px;color:#c5d3df;max-width:590px;line-height:1.8}.hero-buttons{display:flex;gap:11px;flex-wrap:wrap;margin-top:29px}.hero-stats{display:flex;gap:32px;margin-top:43px}.stat strong{font-size:24px;display:block;letter-spacing:-.04em}.stat span{font-size:11px;color:#a8bac9}.visual{position:relative;min-height:390px;display:grid;place-items:center}.orbit{position:absolute;width:min(34vw,390px);aspect-ratio:1;border:1px solid #a5e8d322;border-radius:50%;animation:spin 35s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #a5e8d322;border-radius:50%;inset:12%}.orbit:after{inset:25%}.core{width:180px;height:180px;border-radius:42px;transform:rotate(45deg);background:linear-gradient(145deg,#c5f4e6,#50b9a9 58%,#287a83);box-shadow:0 0 90px #56d7b855, inset 0 0 25px #ffffff70;display:grid;place-items:center;position:relative}.core b{transform:rotate(-45deg);font-size:52px;color:#103044;letter-spacing:-.1em}.node{position:absolute;border:1px solid #ffffff35;background:#17374dce;backdrop-filter:blur(10px);border-radius:14px;padding:12px 15px;min-width:130px;box-shadow:0 12px 35px #0002}.node b{display:block;font-size:12px;color:white}.node span{font-size:10px;color:#9db8c9}.node.n1{top:35px;right:0}.node.n2{bottom:45px;left:0}.node.n3{bottom:5px;right:25px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8de7c9;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}
+.section{padding:76px 0}.section-head{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:28px}.kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:850}.section h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.05em;line-height:1.1;margin:9px 0 10px}.section-head p{max-width:510px;color:var(--muted);margin:0}.pill{display:inline-flex;padding:5px 9px;border-radius:99px;background:#e7f4f1;color:#08766f;font-size:10px;font-weight:800;letter-spacing:.06em}
+.path-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.path-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);transition:.22s}.path-card:hover{transform:translateY(-4px);border-color:#9bcfc5}.path-icon{width:44px;height:44px;border-radius:13px;background:#e9f5f2;display:grid;place-items:center;font-size:21px;margin-bottom:18px}.path-card h3{margin:0 0 8px;font-size:17px}.path-card p{margin:0;color:var(--muted);font-size:13px}.path-meta{display:flex;justify-content:space-between;margin-top:18px;padding-top:13px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.learning{display:grid;grid-template-columns:290px minmax(0,1fr);gap:22px;align-items:start}.sidebar{position:sticky;top:18px;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow)}.side-title{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:850;color:var(--muted);padding:5px 8px 12px}.module-nav{display:grid;gap:5px}.module-nav button{border:0;background:transparent;text-align:left;border-radius:10px;padding:10px;display:flex;gap:10px;align-items:center;color:#5b6d82;font-size:12px;font-weight:700}.module-nav button:hover,.module-nav button.active{background:#eaf5f2;color:#08766f}.module-nav .n{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#eff3f7;font-size:10px}.module-nav button.active .n{background:var(--teal);color:white}.progressbox{border-top:1px solid var(--line);margin-top:14px;padding:15px 7px 3px}.progressline{height:6px;background:#e8edf2;border-radius:9px;overflow:hidden;margin:9px 0}.progressline i{height:100%;width:0;background:linear-gradient(90deg,var(--teal),#70c9ad);display:block;transition:.3s}.progressbox small{font-size:11px;color:var(--muted)}
+.lesson{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:clamp(20px,3vw,34px);box-shadow:var(--shadow);min-height:470px}.lesson-top{display:flex;justify-content:space-between;gap:15px;align-items:start}.lesson-count{font-size:11px;color:var(--muted);font-weight:800}.lesson h3{font-size:clamp(25px,3vw,34px);letter-spacing:-.045em;line-height:1.12;margin:12px 0}.lesson-lead{color:var(--muted);font-size:15px;max-width:850px}.lesson-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:23px 0}.info-tile{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fbfcfe}.info-tile b{font-size:11px;color:var(--teal);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.08em}.info-tile p{font-size:13px;color:#52647a;margin:0}.codebox{background:#101e2e;color:#d7e7ef;padding:16px;border-radius:12px;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow:auto;margin-top:12px}.lesson-foot{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:17px;border-top:1px solid var(--line)}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.lab-card{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}.lab-card h3{margin:0 0 5px;font-size:17px}.lab-card>p{font-size:12px;color:var(--muted);margin:0 0 16px}.lab-screen{background:#f2f7f8;border:1px solid #dfe9e9;border-radius:12px;padding:14px;min-height:180px}.lab-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:13px}.control{display:grid;gap:5px;min-width:125px;flex:1}.control label{font-size:11px;font-weight:800;color:#52677b}.control input,.control select{width:100%;accent-color:var(--teal)}.metric-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.metric{background:white;border:1px solid var(--line);border-radius:10px;padding:8px 11px;min-width:90px}.metric b{display:block;font-size:18px}.metric span{font-size:10px;color:var(--muted)}.result{font-size:12px;color:#24564f;background:#e4f4ef;border-radius:9px;padding:10px;margin-top:12px;min-height:38px}.gridmap{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:340px;margin:6px auto}.cell{aspect-ratio:1;border:1px solid #d7e2e8;border-radius:6px;background:white;display:grid;place-items:center;font-size:12px;font-weight:800;color:#68798b}.cell.wall{background:#33475b;color:white}.cell.start{background:#c8f0df;color:#17624c}.cell.goal{background:#f7dfad;color:#76551a}.cell.path{background:#b7e7dc;color:#135f55}.cell.visited{background:#e3ebf2}.cell button{border:0;background:transparent;width:100%;height:100%;font-size:inherit}
+.quiz{background:linear-gradient(140deg,#13283e,#1b4250);color:white;border-radius:20px;padding:clamp(22px,4vw,38px);display:grid;grid-template-columns:.8fr 1.2fr;gap:25px}.quiz p{color:#bfd0dc}.quiz h2{font-size:34px;line-height:1.05;letter-spacing:-.05em;margin:10px 0}.question{background:#ffffff0d;border:1px solid #ffffff20;border-radius:14px;padding:18px}.question h3{font-size:17px;margin:0 0 13px}.answers{display:grid;gap:8px}.answers button{border:1px solid #ffffff30;background:#ffffff0a;color:white;text-align:left;padding:11px 13px;border-radius:9px;font-size:13px}.answers button:hover{background:#ffffff18}.answers button.correct{background:#1c765f;border-color:#61c8a8}.answers button.wrong{background:#78454a;border-color:#d58b8b}.feedback{font-size:12px;color:#bce9d9;min-height:24px;margin-top:10px}
+.project{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}.project-main{background:linear-gradient(145deg,#10243a,#174a50);color:white;border-radius:19px;padding:27px}.project-main h3{font-size:28px;line-height:1.1;letter-spacing:-.04em;margin:10px 0}.project-main p{color:#c4d8dd;font-size:13px}.project-flow{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.project-flow span{border:1px solid #ffffff30;border-radius:8px;padding:8px 10px;font-size:10px;color:#d8ece8}.project-details{display:grid;gap:10px}.detail{background:white;border:1px solid var(--line);border-radius:13px;padding:15px}.detail b{font-size:12px;color:var(--teal);display:block}.detail p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.demo{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:17px}.demo textarea{width:100%;min-height:78px;border:1px solid #d6e1e8;border-radius:10px;padding:12px;resize:vertical}.demo-output{background:#f0f7f5;border-left:3px solid var(--teal);padding:13px;border-radius:8px;margin-top:12px;color:#345c55;font-size:13px;min-height:48px}
+.footer{background:#101c2d;color:#aabaca;padding:34px 0;margin-top:35px}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer strong{color:white}.footer small{font-size:11px}
+.modalback{position:fixed;inset:0;background:#09152299;display:none;place-items:center;padding:20px;z-index:20}.modalback.open{display:grid}.modal{background:white;border-radius:16px;max-width:540px;width:100%;padding:23px;box-shadow:0 20px 80px #0004}.modal h3{margin-top:0}.modal textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:9px;padding:10px}
+body.dark{--bg:#0c1725;--surface:#132338;--ink:#e7eef6;--muted:#9eb0c4;--line:#2a3d52;--shadow:0 18px 55px #0002}body.dark .path-card,body.dark .lesson,body.dark .lab-card,body.dark .sidebar,body.dark .demo,body.dark .detail,body.dark .modal{background:#132338;color:#e7eef6}body.dark .info-tile,body.dark .lab-screen{background:#182d43;border-color:#2a4358}body.dark .info-tile p,body.dark .lesson-lead,body.dark .path-card p,body.dark .detail p{color:#a9bbcd}body.dark .module-nav button{color:#a9bbcd}body.dark .module-nav button.active{background:#1b4948;color:#a5e8d6}body.dark .metric{background:#1a3046;border-color:#2a4358}body.dark .result,body.dark .demo-output{background:#1b4544;color:#bde9dc}body.dark .demo textarea,body.dark .modal textarea{background:#102033;color:#e7eef6;border-color:#38516a}body.dark .btn:not(.primary){background:#172b40;color:#e7eef6;border-color:#38516a}
+@media(max-width:950px){.hero{grid-template-columns:1fr;padding-top:65px}.visual{min-height:300px}.orbit{width:290px}.learning{grid-template-columns:1fr}.sidebar{position:static}.module-nav{grid-template-columns:repeat(2,1fr)}.quiz{grid-template-columns:1fr}.project{grid-template-columns:1fr}}
+@media(max-width:650px){.shell{padding:0 17px}.topbar{height:66px}.toplinks{display:none}.hero{padding-top:48px;min-height:auto}.hero h1{font-size:48px}.visual{min-height:260px}.core{width:135px;height:135px}.core b{font-size:42px}.node{min-width:110px;padding:9px}.node.n1{right:-3px}.node.n2{left:-3px}.hero-stats{gap:19px}.section{padding:53px 0}.section-head{display:block}.path-grid,.lab-grid{grid-template-columns:1fr}.lesson-grid{grid-template-columns:1fr}.module-nav{grid-template-columns:1fr 1fr}.lesson{padding:19px}.footer-inner{display:block}.footer small{display:block;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<style id="cognivara-advanced-studio-css">
+
+/* ===== IJX studio shell ===== */
+.ijx{--x-bg:#ffffff;--x-bg2:#f3f8f9;--x-ink:#17344a;--x-muted:#5d7684;--x-line:#d6e4e8;--x-acc:#0b8a7f;--x-acc2:#e2a13a;--x-pink:#d9577f;--x-chip:#eef6f5;--x-shadow:0 18px 44px rgba(16,48,64,.10);
+  color:var(--x-ink);background:var(--x-bg);border:1px solid var(--x-line);border-radius:22px;margin:22px 0;box-shadow:var(--x-shadow);overflow:hidden;font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+.ijx[data-theme=dark]{--x-bg:#0e2034;--x-bg2:#122a42;--x-ink:#e8f3ff;--x-muted:#9db4c9;--x-line:#2b4560;--x-acc:#55e6cb;--x-acc2:#f8c97c;--x-pink:#f28cb1;--x-chip:#14304a;--x-shadow:0 22px 50px rgba(0,0,0,.35)}
+.ijx *{box-sizing:border-box}
+.ijx-wrap{padding:0 0 18px}
+.ijx-head{padding:26px 26px 6px;background:radial-gradient(circle at 92% -20%,color-mix(in srgb,var(--x-acc) 22%,transparent),transparent 55%),linear-gradient(180deg,var(--x-bg2),var(--x-bg))}
+.ijx-head h2{margin:6px 0 6px;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.025em;line-height:1.15;color:var(--x-ink)}
+.ijx-head p{margin:0 0 6px;color:var(--x-muted);max-width:880px}
+.ijx-kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--x-acc)}
+.ijx-sum{list-style:none;cursor:pointer;padding:20px 24px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;background:radial-gradient(circle at 95% 0%,color-mix(in srgb,var(--x-acc) 26%,transparent),transparent 55%),linear-gradient(115deg,var(--x-bg2),var(--x-bg))}
+.ijx-sum::-webkit-details-marker{display:none}
+.ijx-sum::after{content:'Open studio +';grid-row:1/3;grid-column:3;font-size:12px;font-weight:800;color:var(--x-acc);border:1px solid var(--x-acc);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.ijx-fold[open] .ijx-sum::after{content:'Close −'}
+.ijx-sum-badge{grid-row:1/3;font-size:10px;font-weight:900;letter-spacing:.12em;color:#fff;background:linear-gradient(135deg,var(--x-acc),var(--x-pink));padding:6px 9px;border-radius:9px}
+.ijx[data-theme=dark] .ijx-sum-badge{color:#06221d}
+.ijx-sum-title{font-size:18px;font-weight:850;letter-spacing:-.01em}
+.ijx-sum-sub{grid-column:2;color:var(--x-muted);font-size:13px}
+.ijx-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;padding:14px 20px 6px}
+.ijx-tabs button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--x-line);background:var(--x-bg2);color:var(--x-ink);border-radius:14px;padding:10px 12px;cursor:pointer;font:inherit;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+.ijx-tabs button:hover{transform:translateY(-1px);border-color:var(--x-acc)}
+.ijx-tabs button[aria-selected=true]{background:linear-gradient(135deg,color-mix(in srgb,var(--x-acc) 18%,var(--x-bg)),var(--x-bg));border-color:var(--x-acc);box-shadow:0 8px 20px color-mix(in srgb,var(--x-acc) 18%,transparent)}
+.ijx-tabs b{display:block;font-size:13.5px}.ijx-tabs small{display:block;color:var(--x-muted);font-size:11.5px;line-height:1.3}
+.ijx-ico{display:grid;place-items:center;min-width:34px;height:34px;border-radius:10px;background:var(--x-chip);color:var(--x-acc);font-size:17px}
+.ijx-body{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;padding:8px 20px 0}
+.ijx-blurb h3{margin:6px 0 4px;font-size:18px;color:var(--x-ink)}.ijx-blurb p{margin:0 0 10px;color:var(--x-muted);font-size:13.5px}
+.ijx-cw{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--x-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 28px rgba(10,40,60,.08);background:var(--x-bg2)}
+.ijx-cw canvas{display:block;width:100%;height:clamp(340px,52vh,520px);outline:none}
+.ijx-cw canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--x-acc2)}
+.ijx-cw:fullscreen{background:var(--x-bg);display:flex;flex-direction:column}.ijx-cw:fullscreen canvas{height:100%;flex:1}
+.ijx-tool{position:absolute;top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ijx-tool button,.ijx-seg button{font:700 12px system-ui;border:1px solid var(--x-line);background:color-mix(in srgb,var(--x-bg) 86%,transparent);color:var(--x-ink);border-radius:9px;padding:6px 10px;cursor:pointer;backdrop-filter:blur(6px)}
+.ijx-tool button:hover{border-color:var(--x-acc)}.ijx-tool button:disabled{opacity:.4;cursor:default}
+.ijx-tool button.on{background:var(--x-acc);color:#fff;border-color:var(--x-acc)}.ijx[data-theme=dark] .ijx-tool button.on{color:#06221d}
+.ijx-seg{display:flex;border-radius:10px;overflow:hidden}.ijx-seg button{border-radius:0;margin:0}.ijx-seg button:first-child{border-radius:9px 0 0 9px}.ijx-seg button:last-child{border-radius:0 9px 9px 0;border-left:0}
+.ijx-seg button[aria-pressed=true]{background:var(--x-acc);color:#fff;border-color:var(--x-acc)}.ijx[data-theme=dark] .ijx-seg button[aria-pressed=true]{color:#06221d}
+.ijx-legend{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;max-width:60%;pointer-events:none}
+.ijx-legend span{font:700 11px system-ui;background:color-mix(in srgb,var(--x-bg) 84%,transparent);border:1px solid var(--x-line);border-radius:999px;padding:3px 9px;display:inline-flex;gap:6px;align-items:center;backdrop-filter:blur(6px)}
+.ijx-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.ijx-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin:12px 0}
+.ijx-stat{background:var(--x-chip);border:1px solid color-mix(in srgb,var(--x-line) 60%,transparent);border-radius:12px;padding:9px 11px;font-size:11.5px;color:var(--x-muted);transition:background .3s}
+.ijx-stat b{display:block;color:var(--x-ink);font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:-.01em;overflow-wrap:anywhere}
+.ijx-stat.good b{color:var(--x-acc)}.ijx-stat.warn b{color:var(--x-acc2)}.ijx-stat.bad b{color:var(--x-pink)}
+.ijx-note{font-size:13px;color:var(--x-muted);background:color-mix(in srgb,var(--x-acc2) 12%,var(--x-bg));border-left:3px solid var(--x-acc2);padding:10px 12px;border-radius:8px}
+.ijx-note b{color:var(--x-ink)}
+.ijx-side{display:flex;flex-direction:column;gap:12px}
+.ijx-card{background:var(--x-bg2);border:1px solid var(--x-line);border-radius:16px;padding:14px}
+.ijx-card h4{margin:0 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--x-acc)}
+.ijx-params{display:flex;flex-direction:column;gap:10px}
+.ijx-f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--x-ink)}
+.ijx-fl{display:flex;justify-content:space-between;gap:8px}.ijx-fl output{color:var(--x-acc);font-variant-numeric:tabular-nums}
+.ijx input[type=range]{width:100%;accent-color:var(--x-acc)}
+.ijx select,.ijx input[type=text],.ijx textarea{width:100%;font:inherit;font-size:13px;font-weight:500;color:var(--x-ink);background:var(--x-bg);border:1px solid var(--x-line);border-radius:9px;padding:7px 9px}
+.ijx textarea{resize:vertical;margin-top:4px}
+.ijx-chk{display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:650;margin:4px 0}
+.ijx-acts,.ijx-ab,.ijx-presets{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.ijx-acts button,.ijx-ab button,.ijx-presets button,.ijx-sweep button,.ijx-card>button{font:700 12.5px system-ui;border:1px solid var(--x-line);background:var(--x-bg);color:var(--x-ink);border-radius:10px;padding:7px 11px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.ijx-acts button:hover,.ijx-ab button:hover,.ijx-presets button:hover,.ijx-sweep button:hover,.ijx-card>button:hover{border-color:var(--x-acc)}
+.ijx-acts button:active,.ijx-presets button:active{transform:translateY(1px)}
+.ijx-primary{background:var(--x-acc)!important;color:#fff!important;border-color:var(--x-acc)!important}.ijx[data-theme=dark] .ijx-primary{color:#06221d!important}
+.ijx-presets{margin-top:6px}.ijx-presets button{text-align:left;font-weight:650}
+.ijx-presets button.on,.ijx-ab button.on{border-color:var(--x-acc2);background:color-mix(in srgb,var(--x-acc2) 18%,var(--x-bg))}
+.ijx-q{margin-top:10px;font-size:13px;background:var(--x-bg);border:1px dashed var(--x-acc2);border-radius:10px;padding:10px}
+.ijx-q summary{cursor:pointer;font-weight:750;color:var(--x-acc);margin-top:6px}.ijx-q p{margin:6px 0 0}
+.ijx-sweep{display:flex;gap:7px;align-items:end;margin-top:12px}.ijx-sweep label{flex:1;font-size:12px;font-weight:700}
+.ijx-mini{font-size:12px;color:var(--x-muted);margin:4px 0}
+.ijx-abt table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+.ijx-abt th,.ijx-abt td{padding:5px 6px;border-bottom:1px solid var(--x-line);text-align:left;font-variant-numeric:tabular-nums}
+.ijx-abt th{color:var(--x-acc);font-size:11px;background:transparent;position:static}.ijx-abt td.up{color:var(--x-acc)}.ijx-abt td.dn{color:var(--x-pink)}
+.ijx-notes-l{display:block;font-size:12px;font-weight:700;margin-top:10px}
+.ijx-card>button{margin-top:8px}
+@media(max-width:1100px){.ijx-body{grid-template-columns:1fr}.ijx-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+@media(max-width:620px){.ijx-tabs{grid-template-columns:1fr 1fr;padding:12px}.ijx-tabs small{display:none}.ijx-body{padding:8px 12px 0}.ijx-cw canvas{height:320px}.ijx-tool{top:auto;bottom:8px;right:8px}.ijx-legend{max-width:90%}.ijx-sum{grid-template-columns:1fr}.ijx-sum::after,.ijx-sum-badge{grid-row:auto;grid-column:auto;justify-self:start}}
+@media print{.ijx-tool,.ijx-side{display:none}}
+
+/* ===== Global polish for the host pages ===== */
+:root{--ijx-ease:cubic-bezier(.2,.75,.2,1)}
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:#ffd98a;color:#10233a}
+*{scrollbar-width:thin;scrollbar-color:rgba(90,130,150,.45) transparent}
+button{transition:background-color .18s,border-color .18s,color .18s,box-shadow .18s,transform .12s}
+button:not(:disabled):active{transform:translateY(1px)}
+.card,.panel,.stat,.lab,.intro article,.modulegrid button,details.card{transition:transform .25s var(--ijx-ease),box-shadow .25s var(--ijx-ease),border-color .25s}
+.card:hover,.stat:hover,.modulegrid button:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(16,45,60,.13)}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:-40%;z-index:-1;background:radial-gradient(closest-side at 30% 40%,rgba(85,230,203,.20),transparent 70%),radial-gradient(closest-side at 72% 62%,rgba(248,201,124,.16),transparent 70%),radial-gradient(closest-side at 55% 20%,rgba(120,167,255,.16),transparent 70%);animation:ijxAurora 18s ease-in-out infinite alternate;pointer-events:none}
+@keyframes ijxAurora{0%{transform:translate3d(-4%,-2%,0) rotate(0deg)}100%{transform:translate3d(5%,3%,0) rotate(8deg)}}
+@keyframes ijxRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.view.active>.section,.view.active>.hero,#content>section,#content>.lesson,#lesson>section,#lesson>.lower,.ijx{animation:ijxRise .5s var(--ijx-ease) both}
+#lesson>section:nth-child(2),#content>section:nth-child(2){animation-delay:.06s}#lesson>section:nth-child(3),#content>section:nth-child(3){animation-delay:.12s}
+canvas.scene,canvas.canvas,.plotbox canvas,.ij-chart canvas,#sim-canvas{box-shadow:0 10px 26px rgba(12,40,58,.09)}
+.ij-studio,.ij-journal{transition:box-shadow .25s}
+.ij-studio[open]{box-shadow:0 18px 40px rgba(16,45,60,.14)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+@media(prefers-reduced-motion:reduce){.ijx *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hero-wrap">
+<div class="shell">
+<header class="topbar">
+<a class="brand" href="#home"><span class="brandmark">C</span><span>COGNIVARA<small>ARTIFICIAL INTELLIGENCE LAB</small></span></a>
+<nav class="toplinks"><a href="#pathways">Learning paths</a><a href="#academy">Academy</a><a href="#laboratory">Experiments</a><a href="#advanced-studios">Advanced Studios</a><a href="#challenge">Challenge</a></nav>
+<div class="top-actions"><button class="btn ghost small" id="themeBtn" aria-label="Toggle theme">◐ Theme</button><a class="btn primary small" href="#academy">Enter the lab ↗</a></div>
+</header>
+<section class="hero" id="home">
+<div><span class="eyebrow">A different way to learn intelligent systems</span><h1>Don't just study AI.<br><span>Make it think.</span></h1>
+<p class="hero-copy">Explore the ideas behind artificial intelligence, experiment with algorithms, and understand why intelligent systems make the decisions they do. Every concept leads to something you can test.</p>
+<div class="hero-buttons"><a class="btn primary" href="#academy">Start learning <span>→</span></a><a class="btn ghost" href="#laboratory">Explore experiments</a></div>
+<div class="hero-stats"><div class="stat"><strong>09</strong><span>Core learning modules</span></div><div class="stat"><strong>10</strong><span>Practical lab themes</span></div><div class="stat"><strong>2D + 3D</strong><span>Visual exploration</span></div></div></div>
+<div class="visual" aria-label="Abstract illustration of connected intelligence"><div class="orbit"></div><div class="core"><b>AI</b></div><div class="node n1"><b><i class="dot"></i>Reasoning</b><span>Rules · knowledge</span></div><div class="node n2"><b><i class="dot"></i>Learning</b><span>Patterns · models</span></div><div class="node n3"><b><i class="dot"></i>Search</b><span>Paths · decisions</span></div></div>
+</section>
+</div></div>
+
+<main class="shell">
+<section class="section" id="pathways"><div class="section-head"><div><span class="kicker">Your learning journey</span><h2>Understand the system.<br>Then challenge it.</h2></div><p>Move from foundations to problem-solving, then explore how learning systems interpret information and make decisions.</p></div>
+<div class="path-grid">
+<article class="path-card"><div class="path-icon">⌘</div><h3>01 · Foundations</h3><p>Understand intelligent behaviour, knowledge representation and the logic behind rule-based systems.</p><div class="path-meta"><span>Concepts & reasoning</span><span>3 modules ↗</span></div></article>
+<article class="path-card"><div class="path-icon">⌁</div><h3>02 · Search & strategy</h3><p>Explore state spaces, compare search algorithms and reason about decisions in competitive environments.</p><div class="path-meta"><span>Algorithms & decisions</span><span>3 modules ↗</span></div></article>
+<article class="path-card"><div class="path-icon">✳</div><h3>03 · Learning & language</h3><p>Discover neural networks, natural language processing and practical AI applications with human oversight.</p><div class="path-meta"><span>Models & applications</span><span>3 modules ↗</span></div></article>
+</div></section>
+
+<section class="section" id="academy"><div class="section-head"><div><span class="kicker">The AI academy</span><h2>Learn it in layers.</h2></div><p>Each module combines a clear explanation, a practical perspective and a small experiment you can run or adapt.</p></div>
+<div class="learning">
+<aside class="sidebar"><div class="side-title">Course contents · 09 modules</div><div class="module-nav" id="moduleNav"></div><div class="progressbox"><div style="display:flex;justify-content:space-between"><b style="font-size:12px">Your progress</b><b id="progressText" style="font-size:12px;color:var(--teal)">0 / 9</b></div><div class="progressline"><i id="progressBar"></i></div><small>Completed modules are saved on this device.</small></div></aside>
+<article class="lesson" id="lesson"><div id="lessonContent"></div></article>
+</div></section>
+
+<section class="section" id="laboratory"><div class="section-head"><div><span class="kicker">Interactive laboratory</span><h2>Change a variable.<br>See what changes.</h2></div><p>These small browser-based experiments are designed to make abstract AI ideas observable. Adjust the controls and compare the outcomes.</p></div>
+<div class="lab-grid">
+<article class="lab-card"><h3>01 · Search path explorer</h3><p>Compare how breadth-first search and A* explore a small grid.</p><div class="lab-screen"><div class="gridmap" id="routeGrid" aria-label="Search grid"></div><div class="metric-row"><div class="metric"><b id="routeSteps">—</b><span>Path steps</span></div><div class="metric"><b id="routeVisited">—</b><span>Visited nodes</span></div></div></div><div class="lab-controls"><div class="control"><label for="searchMode">Search strategy</label><select id="searchMode"><option value="bfs">Breadth-first search</option><option value="astar">A* search</option></select></div><button class="btn primary small" id="runRoute">Run search</button><button class="btn small" id="resetRoute">Reset</button></div><div class="result" id="routeResult" aria-live="polite">Select a strategy and run the search.</div></article>
+<article class="lab-card"><h3>02 · Classification threshold</h3><p>Move the decision threshold and watch how a simple classifier labels examples.</p><div class="lab-screen"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:12px">Model confidence</b><b id="thresholdVal" style="color:var(--teal)">0.50</b></div><input id="threshold" type="range" min="10" max="90" value="50" style="width:100%;accent-color:var(--teal);margin:18px 0"><div id="dots" style="display:flex;gap:8px;flex-wrap:wrap"></div><div class="metric-row"><div class="metric"><b id="positiveCount">—</b><span>Predicted positive</span></div><div class="metric"><b id="negativeCount">—</b><span>Predicted negative</span></div></div></div><div class="result" id="thresholdResult" aria-live="polite">A higher threshold usually makes positive predictions less frequent.</div></article>
+<article class="lab-card"><h3>03 · Rule-based inference</h3><p>Enable facts and see which conclusions follow from a small rule set.</p><div class="lab-screen"><div style="display:grid;gap:9px;font-size:12px"><label><input type="checkbox" class="fact" value="rain" checked> It is raining</label><label><input type="checkbox" class="fact" value="cold"> It is cold</label><label><input type="checkbox" class="fact" value="umbrella"> An umbrella is available</label></div><div class="result" id="ruleResult">Derived facts will appear here.</div></div><div class="result">Rules: rain → wet ground; rain + cold → slippery road; rain + umbrella → protected walk.</div></article>
+<article class="lab-card"><h3>04 · Vector similarity</h3><p>Adjust two document vectors and observe cosine similarity.</p><div class="lab-screen"><div class="control"><label for="vecA">Document A · first feature</label><input id="vecA" type="range" min="0" max="10" value="8"></div><div class="control"><label for="vecB">Document B · first feature</label><input id="vecB" type="range" min="0" max="10" value="6"></div><div class="metric-row"><div class="metric"><b id="cosVal">—</b><span>Cosine similarity</span></div><div class="metric"><b id="cosLabel">—</b><span>Relationship</span></div></div></div><div class="result" id="cosResult">Cosine similarity compares vector direction, not just document length.</div></article>
+</div></section>
+
+
+<section class="section" id="advanced-studios">
+  <div class="shell">
+    <div class="section-head">
+      <div><span class="kicker">Advanced interactive laboratory</span>
+        <h2>Explore the deeper mechanics.</h2>
+        <p>Go beyond the introductory exercises with 2D and 3D experiments in decision-making, optimization and reasoning under uncertainty.</p>
+      </div>
+      <span class="pill">3 advanced studios · 2D / 3D</span>
+    </div>
+    <div id="advancedLabAnchor"></div>
+    <p class="comp-muted" style="margin:10px 2px 0">Educational simulations with adjustable assumptions. Results are illustrative, not production decision systems.</p>
+  </div>
+</section>
+
+<section class="section" id="challenge"><div class="section-head"><div><span class="kicker">Beyond the syllabus</span><h2>From concept to a responsible solution.</h2></div><p>Use your AI knowledge to frame a real problem, design a pipeline, evaluate its limits and explain your decisions.</p></div>
+<div class="project"><div class="project-main"><span class="pill">Flagship concept · prototype challenge</span><h3>CampusCompass AI</h3><p>A source-grounded campus information assistant concept. It helps students find answers in approved university documents, points to evidence and says when it cannot verify an answer.</p><div class="project-flow"><span>01 · Ask</span><span>02 · Retrieve</span><span>03 · Ground</span><span>04 · Respond</span><span>05 · Review</span></div></div>
+<div class="project-details"><div class="detail"><b>The problem</b><p>Important campus information can be scattered across notices, handbooks and official documents.</p></div><div class="detail"><b>The AI approach</b><p>Retrieval-augmented generation (RAG): retrieve relevant approved passages before generating a concise response.</p></div><div class="detail"><b>The trust layer</b><p>Show the source, avoid unsupported claims, protect personal information and route uncertain questions to staff.</p></div></div></div>
+<div class="demo"><h3 style="margin:0 0 5px">Try the grounded-response concept</h3><p style="font-size:12px;color:var(--muted);margin:0 0 12px">Local RAG walkthrough: retrieve relevant sample passages, inspect the evidence and abstain when the source does not answer. The documents are fictional examples — not BZU policies — and no live LLM or university database is connected.</p><textarea id="campusQuestion" placeholder="Ask about exam dates, fee matters, office hours or something else..."></textarea><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:10px"><button class="btn primary small" id="askCampus">Retrieve evidence</button><button class="btn small" id="clearCampus">Clear</button></div><div class="demo-output" id="campusAnswer" aria-live="polite">Your response will appear here, with a note about whether this sample can verify it.</div></div>
+</section>
+
+<section class="section"><div class="quiz"><div><span class="eyebrow">Knowledge checkpoint</span><h2>Can you explain the why?</h2><p>Test your understanding with a short question. A good AI learner does not only memorize terms — they understand the trade-offs.</p><div class="pill">Instant feedback · 1 question at a time</div></div><div class="question"><div class="lesson-count" id="quizCount">QUESTION 01 / 05</div><h3 id="quizQuestion">Which search algorithm is designed to find a minimum-cost path when edge costs differ?</h3><div class="answers" id="quizAnswers"></div><div class="feedback" id="quizFeedback" aria-live="polite"></div><div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn ghost small" id="nextQuiz">Next question →</button></div></div></div></section>
+</main>
+<footer class="footer"><div class="shell footer-inner"><div><strong>COGNIVARA AI</strong><br><small>Explore. Experiment. Understand.</small></div><small>Independent educational project · Interactive learning experience<br>Local progress is stored in this browser.</small></div></footer>
+<div class="modalback" id="notesModal"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center"><h3>My learning notes</h3><button class="btn small" id="closeNotes">Close</button></div><p style="font-size:12px;color:var(--muted)">Write a short note for the current module. It stays on this device.</p><textarea id="noteText" placeholder="What did you understand? What do you want to revisit?"></textarea><div style="display:flex;gap:8px;margin-top:12px"><button class="btn primary small" id="saveNote">Save note</button><button class="btn small" id="downloadNotes">Export notes</button></div><div id="noteStatus" style="font-size:11px;color:var(--teal);margin-top:9px"></div></div></div>
+<script>
+const modules=[
+{title:"Introduction to Artificial Intelligence and Knowledge-Based Systems",tag:"Foundations · Knowledge · Rules",lead:"Artificial intelligence studies systems that perform tasks associated with intelligent behaviour. A knowledge-based system represents facts and rules separately from the procedure that applies them.",idea:"Represent information explicitly, then apply rules to derive a decision.",use:"Useful when decisions need to be explainable and the domain rules are relatively stable — for example, inventory alerts or eligibility checks.",experiment:"Change the stock and demand values in the code example. When does the rule recommend a reorder?",code:'stock, demand = 20, 30\\nfacts = {"low_stock": stock < demand}\\nrules = {"low_stock": "reorder"}\\nprint([v for k,v in rules.items() if facts.get(k)])',question:"Which is knowledge rather than raw data?",options:["A stock measurement of 20","IF stock is below demand, reorder","The Python interpreter"],answer:1},
+{title:"Reasoning and Knowledge Representation",tag:"Facts · Rules · Inference",lead:"Knowledge representation encodes entities, relationships and propositions so a machine can use them. Inference derives new information from facts and rules.",idea:"Forward chaining repeatedly applies rules whose conditions are true until no new facts can be derived.",use:"Symbolic reasoning can support transparent decisions such as prerequisite checks, policy rules and structured troubleshooting.",experiment:"Toggle facts in the rule-based inference lab and watch which conclusions become derivable.",code:'facts = {"rain", "cold"}\\nrules = [({"rain"}, "wet"),\\n         ({"wet", "cold"}, "slippery")]\\nwhile True:\\n    new = {b for a,b in rules if a <= facts} - facts\\n    if not new: break\\n    facts |= new\\nprint(facts)',question:"A rule A AND B → C fires when…",options:["Either A or B holds","Both A and B hold","C is false"],answer:1},
+{title:"Problem Solving by Uninformed Search",tag:"State spaces · BFS · DFS · UCS",lead:"A search problem can be described using states, actions, a transition model, an initial state, a goal test and (sometimes) a path-cost function.",idea:"BFS explores shallowest states first; DFS explores deeply along a branch; uniform-cost search expands the frontier path with the lowest accumulated cost.",use:"BFS is useful for fewest-step solutions when all steps have equal cost. UCS handles non-uniform non-negative costs.",experiment:"Run the search path explorer with BFS. Compare the number of visited cells and the final path.",code:'from collections import deque\\ngraph = {"A":["B","C"], "B":["D"],\\n         "C":["D"], "D":[]}\\nqueue = deque([["A"]])\\nwhile queue:\\n    path = queue.popleft()\\n    if path[-1] == "D":\\n        print(path); break\\n    for node in graph[path[-1]]:\\n        queue.append(path + [node])',question:"Which algorithm targets minimum path cost with unequal positive edge costs?",options:["Depth-first search","Breadth-first search","Uniform-cost search"],answer:2},
+{title:"Informed, Heuristic and Local Search",tag:"Heuristics · A* · Optimization",lead:"Informed search uses problem-specific estimates to guide exploration. A* combines the cost already paid with an estimate of the remaining cost.",idea:"A* evaluates f(n) = g(n) + h(n). Greedy best-first search uses h(n) alone. Local search improves a candidate solution without necessarily keeping a full path tree.",use:"Heuristic search is useful in route planning and puzzles. A* optimality depends on conditions such as an admissible heuristic and correct graph-search handling.",experiment:"Switch the route explorer to A*. Notice that a heuristic can change exploration order without changing the goal.",code:'f_score = g_score + h_score\\n# g_score: cost from the start\\n# h_score: estimated cost to the goal\\n# A* selects the frontier node with\\n# the smallest f_score.',question:"If h(n) = 0 for every node, A* behaves like…",options:["Uniform-cost search","Depth-first search","Hill climbing"],answer:0},
+{title:"Game Playing, Minimax and Alpha-Beta Pruning",tag:"Adversarial search · Strategy",lead:"In a two-player zero-sum game, one player tries to maximize utility while the opponent tries to minimize it. Minimax models this alternating decision process.",idea:"Alpha-beta pruning skips branches that cannot change the final minimax decision.",use:"These ideas apply to deterministic, perfect-information games. Larger games often need depth limits and evaluation functions.",experiment:"Think about how an opponent's best response changes the value of your move. Pruning can reduce work without changing the minimax result.",code:'def minimax(values, maximizing=True):\\n    if isinstance(values, int):\\n        return values\\n    scores = [minimax(v, not maximizing)\\n              for v in values]\\n    return (max if maximizing else min)(scores)',question:"Alpha-beta pruning changes…",options:["The exact minimax value","The number of explored nodes, not the exact value","The game rules"],answer:1},
+{title:"Classical AI Case Studies",tag:"GPS · ELIZA · STUDENT · MACSYMA",lead:"Early AI systems demonstrated means–ends reasoning, pattern matching, semantic parsing and symbolic computation. Their narrow designs reveal both the power and limits of symbolic methods.",idea:"GPS selected operators to reduce differences; ELIZA matched text patterns; STUDENT interpreted restricted word problems; MACSYMA manipulated symbolic expressions.",use:"Studying classical systems helps explain why representation and carefully defined problem domains matter.",experiment:"Try changing a simple pattern in an ELIZA-style response rule. A pattern matcher can sound conversational without understanding meaning.",code:'import re\\ntext = "I feel worried"\\nmatch = re.match(r"I feel (.+)", text, re.I)\\nif match:\\n    print("Why do you feel " + match[1] + "?")',question:"Which classical system focused on symbolic mathematics?",options:["ELIZA","MACSYMA","GPS"],answer:1},
+{title:"Learning from Examples and Artificial Neural Networks",tag:"Data · Weights · Training",lead:"Machine learning fits model parameters using examples. An artificial neural network combines weighted inputs, biases and activation functions to produce outputs.",idea:"Training adjusts parameters to reduce a loss function. A decision threshold then converts a predicted probability into a class label.",use:"Supervised learning is useful for prediction and classification when suitable labelled examples exist. Evaluation should use data not used for training.",experiment:"Adjust the threshold in the classification lab. Observe how the number of positive predictions changes.",code:'import math\\nx, y, w, b = 2., 1., 0., 0.\\np = 1/(1+math.exp(-(w*x+b)))\\nw -= 0.1*(p-y)*x\\nb -= 0.1*(p-y)\\nprint(w, b)',question:"What changes during model training?",options:["The learned parameters","The number of classes must always double","The definition of Python"],answer:0},
+{title:"Natural Language Processing",tag:"Tokens · Text vectors · Similarity",lead:"Natural language processing turns language into representations that algorithms can process. Common steps include tokenization, vocabulary construction and vectorization.",idea:"Document-term counts and TF-IDF represent text numerically. Cosine similarity compares the angle between two vectors.",use:"These techniques support text search, classification and document similarity. Lexical overlap does not always mean two passages have the same meaning.",experiment:"Adjust the vector values in the similarity lab. Compare how direction, not just vector size, affects cosine similarity.",code:'from collections import Counter\\nimport math\\na = Counter(["ai", "learns", "data"])\\nb = Counter(["ai", "uses", "data"])\\nvocab = set(a) | set(b)\\ndot = sum(a[t]*b[t] for t in vocab)\\nprint("dot product:", dot)',question:"Cosine similarity primarily measures…",options:["The angle relationship of vectors","The number of characters only","The spelling of a word"],answer:0},
+{title:"Recent Trends and Applications of AI",tag:"Applications · Hybrid systems · Oversight",lead:"Modern AI applications often combine representations, search, learned predictions and software tools. Real deployments must also consider uncertainty, privacy and the role of people.",idea:"A decision-support pipeline can combine a forecast, a rule check, a confidence threshold and a recommendation for human review.",use:"Hybrid AI can support logistics, production and information retrieval — but an output should not be treated as guaranteed truth.",experiment:"In the CampusCompass concept, notice what happens when a question is outside the small local example knowledge base.",code:'stock, forecast, capacity = 30, 70, 25\\nconfidence = 0.80\\norder = min(capacity, max(0, forecast-stock))\\nif confidence < 0.70:\\n    print("Send for human review")\\nelse:\\n    print("Propose", order, "units")',question:"Why include human oversight?",options:["All model outputs are guaranteed correct","Uncertainty and real-world constraints need review","It removes the need for data"],answer:1}
+];
+let current=0,completed=new Set(),notes={};try{completed=new Set(JSON.parse(localStorage.getItem("cognivara_done")||"[]"));notes=JSON.parse(localStorage.getItem("cognivara_notes")||"{}")}catch(e){/* Continue in memory when browser storage is unavailable. */}
+const $=id=>document.getElementById(id);
+function renderNav(){ $("moduleNav").innerHTML=modules.map((m,i)=>`<button class="${i===current?'active':''}" data-i="${i}"><span class="n">${String(i+1).padStart(2,"0")}</span><span>${m.title}</span>${completed.has(i)?'<span style="margin-left:auto;color:#087f79">✓</span>':''}</button>`).join("");$("moduleNav").querySelectorAll("button").forEach(b=>b.onclick=()=>showModule(+b.dataset.i));updateProgress()}
+function updateProgress(){$("progressText").textContent=`${completed.size} / 9`;$("progressBar").style.width=(completed.size/9*100)+"%"}
+function showModule(i){current=i;const m=modules[i];$("lessonContent").innerHTML=`<div class="lesson-top"><span class="pill">${m.tag}</span><span class="lesson-count">MODULE ${String(i+1).padStart(2,"0")} / 09</span></div><h3>${m.title}</h3><p class="lesson-lead">${m.lead}</p><div class="lesson-grid"><div class="info-tile"><b>Core idea</b><p>${m.idea}</p></div><div class="info-tile"><b>Where it is useful</b><p>${m.use}</p></div><div class="info-tile"><b>Try this</b><p>${m.experiment}</p></div><div class="info-tile"><b>Python practical</b><p>Read the starter example, predict the output, then run and modify it in a local Python interpreter.</p></div></div><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:12px">Starter code</b><button class="btn small" id="copyCode">Copy code</button></div><pre class="codebox" id="moduleCode">${m.code}</pre><div class="lesson-foot"><button class="btn small" id="notesBtn">✎ My notes</button><div style="display:flex;gap:8px"><button class="btn small" id="prevMod" ${i===0?'disabled':''}>← Previous</button><button class="btn primary small" id="completeMod">${completed.has(i)?'Completed ✓':'Mark complete'}</button><button class="btn small" id="nextMod" ${i===8?'disabled':''}>Next →</button></div></div>`;renderNav();$("copyCode").onclick=async()=>{try{if(!navigator.clipboard?.writeText)throw new Error("Clipboard unavailable");await navigator.clipboard.writeText(m.code);$("copyCode").textContent="Copied ✓"}catch(e){$("copyCode").textContent="Clipboard unavailable — select code"}};$("prevMod").onclick=()=>showModule(Math.max(0,i-1));$("nextMod").onclick=()=>showModule(Math.min(8,i+1));$("completeMod").onclick=()=>{if(completed.has(i))completed.delete(i);else completed.add(i);try{localStorage.setItem("cognivara_done",JSON.stringify([...completed]))}catch(e){}renderNav();$("completeMod").textContent=completed.has(i)?"Completed ✓":"Mark complete"};$("notesBtn").onclick=()=>{ $("noteText").value=notes[i]||"";$("noteStatus").textContent="";$("notesModal").classList.add("open")}}
+renderNav();showModule(0);
+try{if(localStorage.getItem("cognivara_theme")==="dark")document.body.classList.add("dark")}catch(e){};$("themeBtn").onclick=()=>{const dark=document.body.classList.toggle("dark");try{localStorage.setItem("cognivara_theme",dark?"dark":"light")}catch(e){}};
+$("closeNotes").onclick=()=>$("notesModal").classList.remove("open");
+$("saveNote").onclick=()=>{notes[current]=$("noteText").value;try{localStorage.setItem("cognivara_notes",JSON.stringify(notes));$("noteStatus").textContent="Saved on this device."}catch(e){$("noteStatus").textContent="Saved for this session only; browser storage is unavailable."}};
+$("downloadNotes").onclick=()=>{const txt=modules.map((m,i)=>notes[i]?`# ${m.title}\n${notes[i]}`:"").filter(Boolean).join("\n\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download="cognivara-learning-notes.txt";a.click();URL.revokeObjectURL(a.href)};
+const routeWalls=new Set([9,10,17,24,31,38]);const start=0,goal=41;
+function searchRoute(){const mode=$("searchMode").value,open=[{p:start,g:0}],came=new Map(),cost=new Map([[start,0]]),seen=new Set();while(open.length){open.sort((a,b)=>mode==="bfs"?a.g-b.g:(a.g+Math.abs(a.p%7-goal%7)+Math.abs(Math.floor(a.p/7)-Math.floor(goal/7)))-(b.g+Math.abs(b.p%7-goal%7)+Math.abs(Math.floor(b.p/7)-Math.floor(goal/7))));const cur=open.shift();if(seen.has(cur.p))continue;seen.add(cur.p);if(cur.p===goal)break;const ns=[cur.p-7,cur.p+7,cur.p%7?cur.p-1:-1,cur.p%7<6?cur.p+1:-1].filter(n=>n>=0&&n<49&&!routeWalls.has(n));for(const n of ns){const ng=cost.get(cur.p)+1;if(ng<(cost.get(n)??Infinity)){cost.set(n,ng);came.set(n,cur.p);open.push({p:n,g:ng})}}}let path=[],at=goal;if(!came.has(goal))return null;while(at!==start){path.unshift(at);at=came.get(at)}path.unshift(start);return{path,visited:[...seen],seen:seen.size}}
+function drawRoute(path=[],visited=[]){$("routeGrid").innerHTML=Array.from({length:49},(_,i)=>`<div class="cell ${routeWalls.has(i)?'wall':i===start?'start':i===goal?'goal':path.includes(i)?'path':visited.includes(i)?'visited':''}">${i===start?'S':i===goal?'G':routeWalls.has(i)?'■':path.includes(i)?'•':''}</div>`).join("")}
+drawRoute();$("runRoute").onclick=()=>{const r=searchRoute();if(r){drawRoute(r.path,r.visited);$("routeSteps").textContent=r.path.length-1;$("routeVisited").textContent=r.seen;$("routeResult").textContent=`${$("searchMode").selectedOptions[0].text}: found a path of ${r.path.length-1} steps after exploring ${r.seen} cells.`}else $("routeResult").textContent="No route found in this grid."};$("resetRoute").onclick=()=>{drawRoute();$("routeSteps").textContent="—";$("routeVisited").textContent="—";$("routeResult").textContent="Grid reset. Choose a strategy."};
+const scores=[.12,.21,.29,.38,.44,.51,.58,.66,.73,.81,.89,.95];
+function drawThreshold(){const t=+$("threshold").value/100;$("thresholdVal").textContent=t.toFixed(2);let pos=0; $("dots").innerHTML=scores.map(v=>{const yes=v>=t;if(yes)pos++;return `<span title="confidence ${v}" style="width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:${yes?'#087f79':'#dce5eb'};color:${yes?'white':'#5c6c7b'};font-size:9px">${Math.round(v*100)}</span>`}).join("");$("positiveCount").textContent=pos;$("negativeCount").textContent=scores.length-pos;$("thresholdResult").textContent=`At threshold ${t.toFixed(2)}, ${pos} of ${scores.length} examples are labelled positive. A threshold changes the decision rule, not the model's underlying confidence scores.`}
+$("threshold").oninput=drawThreshold;drawThreshold();
+function infer(){const f=[...document.querySelectorAll(".fact:checked")].map(x=>x.value),out=[];if(f.includes("rain"))out.push("wet ground");if(f.includes("rain")&&f.includes("cold"))out.push("slippery road");if(f.includes("rain")&&f.includes("umbrella"))out.push("protected walk");$("ruleResult").textContent=out.length?"Derived conclusions: "+out.join(" · "):"No conclusions are triggered by the current facts."}
+document.querySelectorAll(".fact").forEach(x=>x.onchange=infer);infer();
+function cosine(){const a=+$("vecA").value,b=+$("vecB").value;const v=[a,4],w=[b,5],c=(v[0]*w[0]+v[1]*w[1])/(Math.hypot(...v)*Math.hypot(...w));$("cosVal").textContent=c.toFixed(3);$("cosLabel").textContent=c>.95?"Very close":c>.8?"Similar":"Less similar";$("cosResult").textContent=`Vectors [${v.join(", ")}] and [${w.join(", ")}] have cosine similarity ${c.toFixed(3)}. A value closer to 1 indicates a smaller angle between them.`}
+$("vecA").oninput=cosine;$("vecB").oninput=cosine;cosine();
+const ragDocs=[
+{title:"Demo Student Portal Guide (fictional)",section:"Course records",text:"Students can review their own course enrolment information through the student portal. This fictional sample does not provide registration deadlines, login instructions or individual student records."},
+{title:"Demo Library Services Guide (fictional)",section:"Membership and borrowing",text:"Library membership and borrowing guidance are described in the Library Services section. This fictional sample does not provide today's opening hours or current book availability."},
+{title:"Demo Assessment Guide (fictional)",section:"Assessment feedback",text:"Assessment feedback is shared in the course learning area. This fictional sample does not provide examination dates, grade-release dates or a grading policy."}
+];
+const ragStop=new Set(["the","a","an","is","are","to","of","for","in","on","at","and","or","what","when","where","how","can","i","my","me","please","tell","about","does","do","this","that"]);
+const escapeRag=value=>String(value).replace(/[&<>"\']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\'":"&#39;"}[ch]));
+function ragTokens(text){return text.toLowerCase().match(/[a-z0-9]+/g)?.filter(w=>w.length>1&&!ragStop.has(w))||[]}
+$("askCampus").onclick=()=>{
+ const query=$("campusQuestion").value.trim(),a=$("campusAnswer");
+ if(!query){a.textContent="Enter a question first.";return}
+ const terms=[...new Set(ragTokens(query))];
+ if(!terms.length){a.textContent="Please enter a more specific question so the retriever can identify useful terms.";return}
+ const ranked=ragDocs.map(doc=>{
+  const words=new Set(ragTokens(doc.title+" "+doc.section+" "+doc.text));
+  const hits=terms.filter(t=>words.has(t));
+  const score=hits.length/Math.sqrt(Math.max(1,terms.length));
+  return {doc,hits,score};
+ }).filter(x=>x.hits.length).sort((x,y)=>y.score-x.score);
+ if(!ranked.length || ranked[0].hits.length < Math.min(2,terms.length)){
+  a.innerHTML="<b>Grounded response: I cannot verify this.</b><p>No sufficiently relevant passage was found in the local sample corpus. A trustworthy RAG system should abstain instead of treating a weak keyword overlap as evidence.</p><small>Retrieval: no reliable match · Generation: skipped</small>";
+  return;
+ }
+ const best=ranked[0],d=best.doc;
+ const citation=escapeRag(d.title)+" · "+escapeRag(d.section);
+ const excerpt=escapeRag(d.text);
+ const related=ranked.length>1?`<p><b>Additional retrieved chunks:</b> ${ranked.length-1}</p>`:"";
+ const missing=/does not provide|does not specify/.test(d.text);
+ a.innerHTML=`<b>Grounded response:</b> ${missing?"A related source was retrieved, but it explicitly leaves some details unspecified. I cannot confirm information that is not present in the passage.":"The retrieved passage provides relevant information for this question. Read the cited text before relying on it."}<blockquote style="margin:10px 0;padding:10px;border-left:3px solid var(--teal);background:#ffffff9c;border-radius:6px">${excerpt}</blockquote><small><b>Source:</b> ${citation}<br><b>Retrieval:</b> ${best.hits.length} matching query terms · score ${best.score.toFixed(2)} · ${ranked.length} chunk(s) retrieved<br><b>Pipeline:</b> query → chunk retrieval → relevance ranking → source-grounded response / abstention</small>${related}`;
+};
+$("clearCampus").onclick=()=>{$("campusQuestion").value="";$("campusAnswer").textContent="Your response will appear here, with a note about whether this sample can verify it."};
+const quiz=[{q:"Which search algorithm targets minimum path cost when edge costs differ?",o:["DFS","BFS","Uniform-cost search"],a:2,e:"Uniform-cost search expands the lowest accumulated path-cost frontier node."},{q:"What does A* combine?",o:["g(n) + h(n)","Only h(n)","Only the depth of a node"],a:0,e:"A* combines the cost so far with an estimate of remaining cost."},{q:"What is a model threshold used for?",o:["Changing training data","Turning scores into class decisions","Increasing the number of features"],a:1,e:"A threshold maps a score or probability to a class label."},{q:"What does cosine similarity compare?",o:["Vector direction","Text colour","File size"],a:0,e:"Cosine similarity measures the angle relationship between vectors."},{q:"What should a grounded assistant do when evidence is missing?",o:["Guess confidently","Invent a citation","Say it cannot verify and route appropriately"],a:2,e:"A trustworthy system communicates uncertainty and avoids unsupported claims."}];let qi=0;
+function showQuiz(){const q=quiz[qi];$("quizCount").textContent=`QUESTION ${String(qi+1).padStart(2,"0")} / 05`;$("quizQuestion").textContent=q.q;$("quizFeedback").textContent="";$("quizAnswers").innerHTML=q.o.map((x,i)=>`<button data-a="${i}">${String.fromCharCode(65+i)} · ${x}</button>`).join("");$("quizAnswers").querySelectorAll("button").forEach(b=>b.onclick=()=>{const n=+b.dataset.a;$("quizAnswers").querySelectorAll("button").forEach((el,j)=>{el.disabled=true;if(j===q.a)el.classList.add("correct");else if(j===n)el.classList.add("wrong")});$("quizFeedback").textContent=(n===q.a?"Correct. ":"Not quite. ")+q.e})}
+$("nextQuiz").onclick=()=>{qi=(qi+1)%quiz.length;showQuiz()};showQuiz();
+</script>
+<script id="cognivara-ijx-engine">
+
+/* IJX Visual Engine · shared 2D/3D renderer, studio shell and what-if tools. Self-contained, no external libraries. */
+(function(global){
+'use strict';
+const TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const reduced=()=>!!(global.matchMedia&&global.matchMedia('(prefers-reduced-motion: reduce)').matches);
+/* ---------- colour ---------- */
+function parse(c){
+  if(Array.isArray(c))return [c[0],c[1],c[2],c[3]??1];
+  if(typeof c!=='string')return null;c=c.trim();
+  if(c[0]==='#'){let h=c.slice(1);if(h.length===3||h.length===4)h=[...h].map(x=>x+x).join('');if(h.length!==6&&h.length!==8)return null;
+    const v=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));if(v.some(Number.isNaN))return null;return [...v,h.length===8?parseInt(h.slice(6,8),16)/255:1]}
+  const m=c.match(/^rgba?\(([^)]+)\)/i);if(m){const p=m[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat);return [p[0],p[1],p[2],p[3]??1]}
+  return null}
+const rgba=(p,a)=>`rgba(${Math.round(clamp(p[0],0,255))},${Math.round(clamp(p[1],0,255))},${Math.round(clamp(p[2],0,255))},${(a??p[3]??1).toFixed(3)})`;
+function tint(c,k){const p=parse(c);if(!p)return c;const t=k>0?255:0,a=Math.min(1,Math.abs(k));return rgba([lerp(p[0],t,a),lerp(p[1],t,a),lerp(p[2],t,a)],p[3])}
+function alpha(c,a){const p=parse(c);return p?rgba(p,a):c}
+const MAPS={
+  viridis:['#440154','#3b528b','#21918c','#5ec962','#fde725'],
+  ocean:['#0b2545','#13506b','#178a8a','#5cc8a8','#f4e3a1'],
+  magma:['#0c0926','#51127c','#b63679','#fb8861','#fcfdbf'],
+  teal:['#0e3b4b','#0f6e74','#26a69a','#9be0c9','#fff3c4'],
+  ice:['#f7fbff','#c6dbef','#6baed6','#2171b5','#08306b'],
+  diverge:['#1f6fb2','#69aad3','#f5f2ec','#ef8a62','#b2182b'],
+  tealpink:['#0f8f86','#7fd3c3','#f4f1ea','#f2a7c3','#c2457a'],
+  sunset:['#16324f','#2f6690','#3a7ca5','#f4b860','#e76f51']};
+function cmap(name,t){const s=MAPS[name]||MAPS.viridis;t=clamp(Number.isFinite(t)?t:0,0,1)*(s.length-1);const i=Math.min(s.length-2,Math.floor(t)),f=t-i,a=parse(s[i]),b=parse(s[i+1]);return [lerp(a[0],b[0],f),lerp(a[1],b[1],f),lerp(a[2],b[2],f)]}
+const cmapCss=(n,t,a=1)=>rgba(cmap(n,t),a);
+/* ---------- numbers ---------- */
+function fmt(v,d=3){if(v===null||v===undefined)return '—';if(typeof v!=='number')return String(v);if(!Number.isFinite(v))return v>0?'∞':v<0?'−∞':'—';const a=Math.abs(v);
+  if(a>=1e9)return (v/1e9).toFixed(2)+'B';if(a>=1e6)return (v/1e6).toFixed(2)+'M';if(a>=1e4)return (v/1e3).toFixed(1)+'k';if(Number.isInteger(v))return String(v);if(a>=100)return v.toFixed(0);if(a>=1)return String(+v.toFixed(2));if(a===0)return '0';if(a<1e-3)return v.toExponential(1);return v.toFixed(d)}
+function rng(seed){let s=(seed>>>0)||1;return()=>((s=(Math.imul(1664525,s)+1013904223)>>>0)/4294967296)}
+function gauss(r){return Math.sqrt(-2*Math.log(Math.max(r(),1e-12)))*Math.cos(TAU*r())}
+/* ---------- 2D helpers ---------- */
+function ball(g,x,y,r,color,stroke,lw=1.4){
+  if(!(r>0))return;const p=parse(color);g.beginPath();g.arc(x,y,r,0,TAU);
+  if(p&&r>=2.5){const gr=g.createRadialGradient(x-r*.38,y-r*.42,r*.08,x,y,r);gr.addColorStop(0,tint(color,.6));gr.addColorStop(.42,color);gr.addColorStop(1,tint(color,-.42));g.fillStyle=gr}else g.fillStyle=color;
+  g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke()}}
+/* Filled, lit mesh for legacy projections: proj(x,y,z)->[sx,sy,(depth)] */
+function mesh(g,o){
+  const [x0,x1]=o.x||[-3,3],[y0,y1]=o.y||[-3,3],n=o.n||24,m=o.m||n,Z=[];let lo=Infinity,hi=-Infinity;
+  for(let i=0;i<=n;i++){Z[i]=[];for(let j=0;j<=m;j++){let z=o.f(lerp(x0,x1,i/n),lerp(y0,y1,j/m));if(!Number.isFinite(z))z=0;Z[i][j]=z;lo=Math.min(lo,z);hi=Math.max(hi,z)}}
+  const [r0,r1]=o.range||[lo,hi],span=(r1-r0)||1,L=[-.45,-.55,.85],ln=Math.hypot(...L),base=o.base?parse(o.base):null,A=o.alpha??(base?base[3]:.9),q=[];
+  for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+    const xa=lerp(x0,x1,i/n),xb=lerp(x0,x1,(i+1)/n),ya=lerp(y0,y1,j/m),yb=lerp(y0,y1,(j+1)/m),zs=[Z[i][j],Z[i+1][j],Z[i+1][j+1],Z[i][j+1]],W=[[xa,ya],[xb,ya],[xb,yb],[xa,yb]];
+    const P=W.map((w,k)=>o.proj(w[0],w[1],zs[k]));if(P.some(p=>!p||!Number.isFinite(p[0])||!Number.isFinite(p[1])))continue;
+    const dzx=((zs[1]+zs[2])-(zs[0]+zs[3]))/2/(xb-xa),dzy=((zs[2]+zs[3])-(zs[0]+zs[1]))/2/(yb-ya),nn=Math.hypot(dzx,dzy,1),sh=.5+.55*Math.abs((-dzx*L[0]-dzy*L[1]+L[2])/(nn*ln));
+    const zm=(zs[0]+zs[1]+zs[2]+zs[3])/4,t=(zm-r0)/span;let c=base?[...parse(tint(rgba(base,1),lerp(-.45,.4,clamp(t,0,1))))]:cmap(o.map||'ocean',t);
+    const d=o.depth?o.depth((xa+xb)/2,(ya+yb)/2,zm):P.reduce((s,p)=>s+(p.length>2?p[2]:p[1]),0)/4;q.push({d,P,c:rgba([c[0]*sh,c[1]*sh,c[2]*sh],A)})}
+  q.sort((a,b)=>a.d-b.d);g.save();g.lineJoin='round';
+  for(const it of q){g.beginPath();g.moveTo(it.P[0][0],it.P[0][1]);for(let k=1;k<4;k++)g.lineTo(it.P[k][0],it.P[k][1]);g.closePath();g.fillStyle=it.c;g.fill();g.strokeStyle=o.stroke||'rgba(255,255,255,.14)';g.lineWidth=.5;g.stroke()}
+  g.restore();return {lo,hi}}
+/* Marching squares: Z[i][j] on (nx+1)x(ny+1) grid → segments in fractional grid coordinates */
+function contour(Z,nx,ny,lv){const S=[],I=(a,b)=>Math.abs(b-a)<1e-12?.5:(lv-a)/(b-a);
+  for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const a=Z[i][j],b=Z[i+1][j],c=Z[i+1][j+1],d=Z[i][j+1];if(![a,b,c,d].every(Number.isFinite))continue;
+    const k=(a>lv?1:0)|(b>lv?2:0)|(c>lv?4:0)|(d>lv?8:0);if(k===0||k===15)continue;
+    const e=[[i+I(a,b),j],[i+1,j+I(b,c)],[i+I(d,c),j+1],[i,j+I(a,d)]];
+    const T={1:[[0,3]],2:[[0,1]],3:[[1,3]],4:[[1,2]],5:[[0,1],[2,3]],6:[[0,2]],7:[[2,3]],8:[[2,3]],9:[[0,2]],10:[[0,3],[1,2]],11:[[1,2]],12:[[1,3]],13:[[0,1]],14:[[0,3]]}[k];
+    for(const [u,v] of T)S.push([e[u][0],e[u][1],e[v][0],e[v][1]])}return S}
+function heat(nx,ny,fn){const c=document.createElement('canvas');c.width=nx;c.height=ny;const g=c.getContext('2d'),im=g.createImageData(nx,ny);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const col=fn(i,j),o=4*(j*nx+i);im.data[o]=col[0];im.data[o+1]=col[1];im.data[o+2]=col[2];im.data[o+3]=col[3]??255}g.putImageData(im,0,0);return c}
+function frame2d(g,box,xr,yr,th,o={}){const [L,T,R,B]=box,sx=x=>L+(x-xr[0])/(xr[1]-xr[0])*(R-L),sy=y=>B-(y-yr[0])/(yr[1]-yr[0])*(B-T);
+  g.save();g.font='11px system-ui';g.fillStyle=th.muted;g.strokeStyle=th.grid;g.lineWidth=1;const nt=o.ticks||5;
+  for(let i=0;i<=nt;i++){const x=lerp(xr[0],xr[1],i/nt),y=lerp(yr[0],yr[1],i/nt);g.beginPath();g.moveTo(sx(x),T);g.lineTo(sx(x),B);g.moveTo(L,sy(y));g.lineTo(R,sy(y));g.stroke();
+    g.textAlign='center';g.textBaseline='top';g.fillText((o.fx||fmt)(x),sx(x),B+5);g.textAlign='right';g.textBaseline='middle';g.fillText((o.fy||fmt)(y),L-6,sy(y))}
+  g.strokeStyle=th.axis;g.lineWidth=1.2;g.strokeRect(L,T,R-L,B-T);g.fillStyle=th.ink;g.font='600 12px system-ui';
+  if(o.xl){g.textAlign='center';g.textBaseline='bottom';g.fillText(o.xl,(L+R)/2,B+34)}
+  if(o.yl){g.save();g.translate(L-42,(T+B)/2);g.rotate(-Math.PI/2);g.textAlign='center';g.textBaseline='middle';g.fillText(o.yl,0,0);g.restore()}
+  g.restore();return {sx,sy}}
+function legend(g,x,y,items,th){g.save();g.font='600 11px system-ui';g.textBaseline='middle';let w=0;items.forEach(([c,t])=>{w=Math.max(w,g.measureText(t).width)});
+  const H=items.length*18+10;g.fillStyle=th.panel;g.strokeStyle=th.grid;g.beginPath();g.roundRect?g.roundRect(x,y,w+34,H,8):g.rect(x,y,w+34,H);g.fill();g.stroke();
+  items.forEach(([c,t],i)=>{g.fillStyle=c;g.beginPath();g.arc(x+13,y+14+i*18,5,0,TAU);g.fill();g.fillStyle=th.ink;g.textAlign='left';g.fillText(t,x+24,y+14+i*18)});g.restore()}
+function arrow(g,x0,y0,x1,y1,color,w=2,head=7){const a=Math.atan2(y1-y0,x1-x0);g.save();g.strokeStyle=g.fillStyle=color;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(x0,y0);g.lineTo(x1-Math.cos(a)*head*.6,y1-Math.sin(a)*head*.6);g.stroke();
+  g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-head*Math.cos(a-.45),y1-head*Math.sin(a-.45));g.lineTo(x1-head*Math.cos(a+.45),y1-head*Math.sin(a+.45));g.closePath();g.fill();g.restore()}
+function rrect(g,x,y,w,h,r){g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h)}
+const THEMES={
+  light:{bg0:'#fbfdfe',bg1:'#eaf3f5',ink:'#17344a',muted:'#5f7a88',grid:'rgba(28,72,92,.11)',axis:'rgba(28,72,92,.45)',panel:'rgba(255,255,255,.88)',accent:'#0b8a7f',gold:'#e2a13a',pink:'#d9577f',blue:'#2f7fc1',floor:'rgba(28,72,92,.10)'},
+  dark:{bg0:'#0c1d31',bg1:'#071321',ink:'#e8f3ff',muted:'#93abc2',grid:'rgba(150,195,230,.12)',axis:'rgba(170,210,240,.45)',panel:'rgba(12,29,49,.88)',accent:'#55e6cb',gold:'#f8c97c',pink:'#f28cb1',blue:'#78a7ff',floor:'rgba(150,195,230,.12)'}};
+/* ---------- 3D scene ---------- */
+class Scene{
+  constructor(canvas,o={}){
+    Object.assign(this,{c:canvas,g:canvas.getContext('2d'),az:-.75,el:.55,zoom:1,D:17,three:true,orbit:false,vaz:0,vel:0,W:1,H:1,S:60,items:[],under:[],tops:[],dirty:true,visible:true,raf:0,last:0,theme:THEMES[o.theme||'light'],extent:7.4,cy:.58,ghost:null,ghostOn:false});
+    this.home={az:-.75,el:.55,zoom:1};this.L=[-.42,-.58,.82];const l=Math.hypot(...this.L);this.L=this.L.map(v=>v/l);this.bind();
+    this.ro=new ResizeObserver(()=>this.invalidate());this.ro.observe(canvas);
+    if('IntersectionObserver' in global){this.io=new IntersectionObserver(es=>{this.visible=es.some(e=>e.isIntersecting);if(this.visible)this.invalidate()});this.io.observe(canvas)}}
+  camera(o={}){Object.assign(this,{az:o.az??-.75,el:o.el??.55,zoom:o.zoom??1,extent:o.extent??7.4,cy:o.cy??.58});this.home={az:this.az,el:this.el,zoom:this.zoom};this.vaz=this.vel=0}
+  resetView(){this.az=this.home.az;this.el=this.home.el;this.zoom=this.home.zoom;this.vaz=this.vel=0;this.invalidate()}
+  invalidate(){this.dirty=true;this.kick()}
+  kick(){if(!this.raf)this.raf=requestAnimationFrame(t=>this.frame(t))}
+  frame(t){this.raf=0;const dt=this.last?Math.min(.05,(t-this.last)/1000):1/60;this.last=t;let busy=false;
+    if(this.onTick&&this.visible){try{busy=!!this.onTick(dt)}catch(e){console.error(e)}if(busy)this.dirty=true}
+    if(this.three){if(this.orbit){this.az+=dt*.3;this.dirty=true;busy=true}
+      if(!this.drag&&(Math.abs(this.vaz)>2e-4||Math.abs(this.vel)>2e-4)){this.az+=this.vaz;this.el=clamp(this.el+this.vel,-1.45,1.45);this.vaz*=.9;this.vel*=.9;this.dirty=true;busy=true}}
+    if(this.dirty&&this.visible){this.dirty=false;this.render()}
+    if(busy&&this.visible)this.kick();else this.last=0}
+  size(){const r=this.c.getBoundingClientRect(),d=Math.min(global.devicePixelRatio||1,2),W=Math.max(1,r.width),H=Math.max(1,r.height);
+    if(this.c.width!==Math.round(W*d)||this.c.height!==Math.round(H*d)){this.c.width=Math.round(W*d);this.c.height=Math.round(H*d)}this.W=W;this.H=H;this.g.setTransform(d,0,0,d,0,0)}
+  render(){this.size();const g=this.g,W=this.W,H=this.H,th=this.theme;if(W<4||H<4)return;g.clearRect(0,0,W,H);
+    const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,th.bg0);bg.addColorStop(1,th.bg1);g.fillStyle=bg;g.fillRect(0,0,W,H);
+    this.S=Math.min(W,H*1.35)/(this.extent*1.18);this.t=[Math.cos(this.az),Math.sin(this.az),Math.cos(this.el),Math.sin(this.el)];
+    g.save();try{if(this.three){this.items.length=0;this.under.length=0;this.tops.length=0;this.draw3d&&this.draw3d(this);this.flush()}else this.draw2d&&this.draw2d(g,W,H,this)}catch(e){console.error(e)}g.restore();
+    if(this.ghost&&this.ghostOn){g.save();g.globalAlpha=.32;g.drawImage(this.ghost,0,0,W,H);g.restore();g.save();g.font='700 11px system-ui';g.fillStyle=th.pink;g.textAlign='left';g.fillText('Ghost: scenario A',12,H-12);g.restore()}
+    if(this.three&&this.hint!==false){g.save();g.font='11px system-ui';g.fillStyle=alpha(th.muted,.85);g.textAlign='right';g.fillText('drag to orbit · click then scroll to zoom · double-click resets',W-10,H-10);g.restore()}
+    this.after&&this.after()}
+  P(x,y,z){const [ca,sa,ce,se]=this.t,u=x*ca-y*sa,d0=x*sa+y*ca,v=z*ce+d0*se,dep=-d0*ce+z*se,k=this.D/Math.max(.6,this.D-dep),s=this.S*this.zoom;return [this.W/2+u*k*s,this.H*this.cy-v*k*s,dep,k]}
+  camVec(){const [ca,sa,ce,se]=this.t;return [-sa*ce,-ca*ce,se]}
+  add(d,f){this.items.push({d,f})}
+  flush(){const g=this.g;for(const f of this.under)f(g);this.items.sort((a,b)=>a.d-b.d);for(const it of this.items)it.f(g);for(const f of this.tops)f(g)}
+  shade(n){const l=Math.hypot(n[0],n[1],n[2])||1,L=this.L;return .46+.6*Math.abs((n[0]*L[0]+n[1]*L[1]+n[2]*L[2])/l)}
+  fillOf(base,n,a=1){const p=Array.isArray(base)?base:parse(base)||[128,128,128,1],s=this.shade(n);return rgba([p[0]*s,p[1]*s,p[2]*s],a*(p[3]??1))}
+  face(pts,base,a=1,stroke=null,bias=0){const P=pts.map(q=>this.P(q[0],q[1],q[2]));const d=P.reduce((s,q)=>s+q[2],0)/P.length+bias;
+    const A=pts[0],B=pts[1],C=pts[2],Dd=pts[pts.length-1],u=[C[0]-A[0],C[1]-A[1],C[2]-A[2]],v=[Dd[0]-B[0],Dd[1]-B[1],Dd[2]-B[2]],n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const fill=this.fillOf(base,n,a);
+    this.add(d,g=>{g.beginPath();g.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length;i++)g.lineTo(P[i][0],P[i][1]);g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=.6;g.stroke()}})}
+  surface(f,o={}){const [x0,x1]=o.x||[-3,3],[y0,y1]=o.y||[-3,3],n=o.n||28,m=o.m||n,Z=[];let lo=Infinity,hi=-Infinity;
+    for(let i=0;i<=n;i++){Z[i]=[];for(let j=0;j<=m;j++){let z=f(lerp(x0,x1,i/n),lerp(y0,y1,j/m));if(!Number.isFinite(z))z=o.clip?o.clip[1]:0;if(o.clip)z=clamp(z,o.clip[0],o.clip[1]);Z[i][j]=z;lo=Math.min(lo,z);hi=Math.max(hi,z)}}
+    const [r0,r1]=o.range||[lo,hi],span=(r1-r0)||1;
+    for(let i=0;i<n;i++)for(let j=0;j<m;j++){const xa=lerp(x0,x1,i/n),xb=lerp(x0,x1,(i+1)/n),ya=lerp(y0,y1,j/m),yb=lerp(y0,y1,(j+1)/m),za=Z[i][j],zb=Z[i+1][j],zc=Z[i+1][j+1],zd=Z[i][j+1],zm=(za+zb+zc+zd)/4;
+      const base=o.color?o.color((xa+xb)/2,(ya+yb)/2,zm,i,j):cmap(o.map||'viridis',(zm-r0)/span);this.face([[xa,ya,za],[xb,ya,zb],[xb,yb,zc],[xa,yb,zd]],base,o.alpha??.96,o.stroke??null,o.bias||0)}
+    return {lo,hi,Z}}
+  line(a,b,color,w=1.5,bias=0,dash=null){const p=this.P(a[0],a[1],a[2]),q=this.P(b[0],b[1],b[2]);this.add((p[2]+q[2])/2+bias,g=>{g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.strokeStyle=color;g.lineWidth=w;g.lineCap='round';if(dash)g.setLineDash(dash);g.stroke();if(dash)g.setLineDash([])})}
+  path(pts,color,w=2,bias=.02){for(let i=1;i<pts.length;i++)this.line(pts[i-1],pts[i],color,w,bias)}
+  sphere(p,r,color,stroke='rgba(255,255,255,.85)',bias=.05){const q=this.P(p[0],p[1],p[2]),R=Math.max(2,r*q[3]*this.zoom*this.S*.62);this.add(q[2]+bias,g=>ball(g,q[0],q[1],R,color,stroke,1.2))}
+  text(p,s,color,size=12,align='center',top=true){const q=this.P(p[0],p[1],p[2]),f=g=>{g.font=`600 ${size}px system-ui`;g.textAlign=align;g.textBaseline='middle';g.lineWidth=3;g.strokeStyle=alpha(this.theme.bg0,.85);g.strokeText(s,q[0],q[1]);g.fillStyle=color;g.fillText(s,q[0],q[1])};if(top)this.tops.push(f);else this.add(q[2]+.1,f)}
+  box(x,y,z0,dx,dy,h,color,a=1,stroke=null){const C=this.camVec(),x1=x+dx,y1=y+dy,z1=z0+h,faces=[];
+    const F=(n,pts)=>{if(n[0]*C[0]+n[1]*C[1]+n[2]*C[2]>0)faces.push([n,pts])};
+    F([0,0,1],[[x,y,z1],[x1,y,z1],[x1,y1,z1],[x,y1,z1]]);F([0,0,-1],[[x,y,z0],[x,y1,z0],[x1,y1,z0],[x1,y,z0]]);
+    F([1,0,0],[[x1,y,z0],[x1,y1,z0],[x1,y1,z1],[x1,y,z1]]);F([-1,0,0],[[x,y,z0],[x,y,z1],[x,y1,z1],[x,y1,z0]]);
+    F([0,1,0],[[x,y1,z0],[x,y1,z1],[x1,y1,z1],[x1,y1,z0]]);F([0,-1,0],[[x,y,z0],[x1,y,z0],[x1,y,z1],[x,y,z1]]);
+    const P=faces.map(([n,pts])=>[this.fillOf(color,n,a),pts.map(q=>this.P(q[0],q[1],q[2]))]),c=this.P(x+dx/2,y+dy/2,z0+h/2);
+    this.add(c[2],g=>{for(const [fill,q] of P){g.beginPath();g.moveTo(q[0][0],q[0][1]);for(let i=1;i<4;i++)g.lineTo(q[i][0],q[i][1]);g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=.6;g.stroke()}}})}
+  floor(xr=[-3,3],yr=[-3,3],step=1,z=0){const th=this.theme;this.under.push(g=>{g.save();g.strokeStyle=th.floor;g.lineWidth=1;for(let x=xr[0];x<=xr[1]+1e-9;x+=step){const a=this.P(x,yr[0],z),b=this.P(x,yr[1],z);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
+    for(let y=yr[0];y<=yr[1]+1e-9;y+=step){const a=this.P(xr[0],y,z),b=this.P(xr[1],y,z);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}g.restore()})}
+  axes(o={}){const th=this.theme,[x0,x1]=o.x||[-3,3],[y0,y1]=o.y||[-3,3],[z0,z1]=o.z||[0,3],lab=o.labels||['x','y','z'];this.floor([x0,x1],[y0,y1],o.step||1,z0);
+    const A=[x0,y0,z0];this.under.push(g=>{g.save();g.strokeStyle=th.axis;g.lineWidth=1.4;for(const B of [[x1,y0,z0],[x0,y1,z0],[x0,y0,z1]]){const p=this.P(...A),q=this.P(...B);g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()}g.restore()});
+    this.text([(x0+x1)/2,y0-.75,z0],lab[0],th.muted,12);this.text([x0-.75,(y0+y1)/2,z0],lab[1],th.muted,12);this.text([x0,y0,z1+.3],lab[2],th.muted,12);
+    (o.ticks||[]).forEach(([p,s])=>this.text(p,s,th.muted,10))}
+  local(e){const r=this.c.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+  bind(){const c=this.c;c.tabIndex=0;
+    c.addEventListener('pointerdown',e=>{const p=this.local(e);if(this.three){this.drag={x:e.clientX,y:e.clientY};this.vaz=this.vel=0;try{c.setPointerCapture(e.pointerId)}catch{}}else if(this.onPointer2d){this.drag2=true;try{c.setPointerCapture(e.pointerId)}catch{}this.onPointer2d('down',p.x,p.y);this.invalidate()}});
+    c.addEventListener('pointermove',e=>{if(this.drag){const dx=e.clientX-this.drag.x,dy=e.clientY-this.drag.y;this.drag={x:e.clientX,y:e.clientY};this.az+=dx*.008;this.el=clamp(this.el+dy*.008,-1.45,1.45);this.vaz=dx*.008;this.vel=dy*.008;this.invalidate()}else if(this.drag2&&this.onPointer2d){const p=this.local(e);this.onPointer2d('move',p.x,p.y);this.invalidate()}});
+    const up=()=>{if(this.drag2&&this.onPointer2d)this.onPointer2d('up');this.drag=null;this.drag2=false;this.kick()};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+    c.addEventListener('wheel',e=>{if(!this.three||document.activeElement!==c)return;e.preventDefault();this.zoom=clamp(this.zoom*Math.exp(-e.deltaY*.0012),.45,3.2);this.invalidate()},{passive:false});
+    c.addEventListener('dblclick',()=>{if(this.three)this.resetView()});
+    c.addEventListener('keydown',e=>{if(!this.three)return;const k=e.key;if(k==='ArrowLeft')this.az-=.12;else if(k==='ArrowRight')this.az+=.12;else if(k==='ArrowUp')this.el=clamp(this.el+.08,-1.45,1.45);else if(k==='ArrowDown')this.el=clamp(this.el-.08,-1.45,1.45);else if(k==='+'||k==='=')this.zoom=clamp(this.zoom*1.1,.45,3.2);else if(k==='-')this.zoom=clamp(this.zoom/1.1,.45,3.2);else if(k==='r'||k==='R')this.resetView();else return;e.preventDefault();this.invalidate()})}
+}
+/* ---------- studio shell ---------- */
+let uid=0;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function studio(cfg){
+  const id='ijx'+(++uid),th=cfg.theme||'light',root=document.createElement(cfg.fold?'details':'section');root.className='ijx'+(cfg.fold?' ijx-fold':'');root.dataset.theme=th;if(cfg.open)root.open=true;
+  root.innerHTML=`${cfg.fold?`<summary class="ijx-sum"><span class="ijx-sum-badge">NEW · 2D + 3D</span><span class="ijx-sum-title">${esc(cfg.title)}</span><span class="ijx-sum-sub">${esc(cfg.subtitle||'')}</span></summary>`:''}
+  <div class="ijx-wrap">${cfg.fold?'':`<header class="ijx-head"><div class="ijx-kicker">Advanced studio · 2D + 3D what-if lab</div><h2>${esc(cfg.title)}</h2><p>${esc(cfg.subtitle||'')}</p></header>`}
+  <div class="ijx-tabs" role="tablist" aria-label="Studios">${cfg.sims.map((s,i)=>`<button type="button" role="tab" id="${id}-t${i}" aria-selected="${i===0}" data-i="${i}"><span class="ijx-ico">${s.icon||'◆'}</span><span><b>${esc(s.label)}</b><small>${esc(s.tag||'')}</small></span></button>`).join('')}</div>
+  <div class="ijx-body"><div class="ijx-stage"><div class="ijx-blurb"></div>
+    <div class="ijx-cw"><canvas aria-label="Interactive simulation canvas"></canvas>
+      <div class="ijx-tool" role="toolbar" aria-label="View controls"><div class="ijx-seg"><button type="button" data-v="2">2D</button><button type="button" data-v="3">3D</button></div>
+        <button type="button" data-act="orbit" title="Auto-orbit the 3D camera">⟳ Orbit</button><button type="button" data-act="home" title="Reset camera">⌂</button><button type="button" data-act="png" title="Save the current view as PNG">⬇ PNG</button><button type="button" data-act="full" title="Full screen">⛶</button></div>
+      <div class="ijx-legend"></div></div>
+    <div class="ijx-stats" aria-live="off"></div><div class="ijx-note" aria-live="polite"></div></div>
+  <aside class="ijx-side"><div class="ijx-card"><h4>Parameters</h4><div class="ijx-params"></div><div class="ijx-acts"></div></div>
+    <div class="ijx-card ijx-what"><h4>What-if scenarios</h4><p class="ijx-mini">Pick a scenario, predict the outcome, then reveal the explanation.</p><div class="ijx-presets"></div><div class="ijx-q" hidden></div>
+      <div class="ijx-sweep"><label>Sweep a parameter<select></select></label><button type="button" data-act="sweep">▶ Sweep</button></div></div>
+    <div class="ijx-card"><h4>Compare scenarios A / B</h4><div class="ijx-ab"><button type="button" data-pin="A">Pin A</button><button type="button" data-pin="B">Pin B</button><button type="button" data-act="restoreA">Load A</button><button type="button" data-act="clear">Clear</button></div>
+      <label class="ijx-chk"><input type="checkbox" data-act="ghost"> Overlay A as a ghost</label><div class="ijx-abt"></div>
+      <label class="ijx-notes-l">Prediction → observation → explanation<textarea rows="3" placeholder="I predict … I observed … because …"></textarea></label><button type="button" data-act="notes">⬇ Download notes</button></div></aside></div></div>`;
+  const q=s=>root.querySelector(s),canvas=q('canvas'),scene=new Scene(canvas,{theme:th});scene.theme=THEMES[th];
+  let sim=null,si=0,p={},st=null,playing=false,sweep=null,pins={A:null,B:null},lastStats='',lastNote='',statT=0;
+  const api={scene,theme:THEMES[th],invalidate:()=>scene.invalidate(),set:(k,v)=>setParam(k,v,true),play:on=>setPlay(on),get playing(){return playing},reinit:()=>reinit()};
+  function setPlay(on){playing=!!on&&!!sim.tick;const b=q('[data-act="play"]');if(b){b.textContent=playing?'❚❚ Pause':'▶ Play';b.classList.toggle('on',playing)}if(playing)scene.kick()}
+  function reinit(){st=sim.init(p,api);scene.invalidate()}
+  function paramUI(){const box=q('.ijx-params');box.innerHTML=sim.params.map(d=>{const t=d.type||'range';
+      if(t==='select')return `<label class="ijx-f">${esc(d.label)}<select data-p="${d.id}">${d.options.map(o=>`<option ${o===p[d.id]?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+      if(t==='check')return `<label class="ijx-chk"><input type="checkbox" data-p="${d.id}" ${p[d.id]?'checked':''}> ${esc(d.label)}</label>`;
+      if(t==='text')return `<label class="ijx-f">${esc(d.label)}<input type="text" data-p="${d.id}" value="${esc(p[d.id])}" spellcheck="false"></label>`;
+      return `<label class="ijx-f"><span class="ijx-fl">${esc(d.label)}<output data-o="${d.id}">${esc((d.fmt||fmt)(p[d.id]))}</output></span><input type="range" data-p="${d.id}" min="${d.min}" max="${d.max}" step="${d.step}" value="${p[d.id]}"></label>`}).join('');
+    box.querySelectorAll('[data-p]').forEach(el=>{const ev=el.type==='text'?'change':'input';el.addEventListener(ev,()=>{const d=sim.params.find(x=>x.id===el.dataset.p);let v=el.type==='checkbox'?el.checked:el.type==='range'?+el.value:el.value;setParam(d.id,v,false)})});
+    const sw=q('.ijx-sweep select');const nums=sim.params.filter(d=>(d.type||'range')==='range'&&d.sweep!==false);sw.innerHTML=nums.map(d=>`<option value="${d.id}">${esc(d.label)}</option>`).join('');q('.ijx-sweep').hidden=!nums.length}
+  function setParam(k,v,ui){const d=sim.params.find(x=>x.id===k);if(!d)return;p[k]=v;if(ui){const el=q(`[data-p="${k}"]`);if(el){if(el.type==='checkbox')el.checked=!!v;else el.value=v}}const o=q(`[data-o="${k}"]`);if(o)o.textContent=(d.fmt||fmt)(v);
+    if(d.live&&sim.update)sim.update(p,st,k,api);else if(!d.live)reinit();scene.invalidate()}
+  function actUI(){const a=q('.ijx-acts');a.innerHTML='';const add=(label,fn,cls)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(cls)b.dataset.act=cls;b.onclick=fn;a.appendChild(b);return b};
+    if(sim.tick){add('▶ Play',()=>setPlay(!playing),'play').classList.add('ijx-primary');if(sim.step)add('Step →',()=>{setPlay(false);sim.step(p,st,api);scene.invalidate()});add('↺ Reset',()=>{setPlay(false);reinit()})}
+    (sim.actions||[]).forEach(x=>add(x.label,()=>{x.run(p,st,api);scene.invalidate()}))}
+  function presetUI(){const box=q('.ijx-presets');box.innerHTML=(sim.presets||[]).map((s,i)=>`<button type="button" data-ps="${i}">${esc(s.label)}</button>`).join('');
+    box.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{const s=sim.presets[+b.dataset.ps];setPlay(false);Object.assign(p,s.set);paramUI();reinit();if(s.play)setPlay(true);if(s.view)setView(s.view);
+      const qa=q('.ijx-q');qa.hidden=false;qa.innerHTML=`<b>Predict:</b> ${s.q}<details><summary>Reveal explanation</summary><p>${s.a}</p></details>`;box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))})}
+  function setView(v){scene.three=v===3;root.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===v)));q('[data-act="orbit"]').disabled=!scene.three;q('[data-act="home"]').disabled=!scene.three;
+    canvas.style.touchAction=scene.three||sim.onPointer2d?'none':'pan-y';canvas.style.cursor=scene.three?'grab':(sim.onPointer2d?'crosshair':'default');q('.ijx-legend').innerHTML=(scene.three?sim.legend3:sim.legend2)||sim.legend||'';scene.invalidate()}
+  function stats(force){const now=performance.now();if(!force&&now-statT<120)return;statT=now;const m=sim.metrics?sim.metrics(p,st):[];const html=m.map(([k,v,c])=>`<div class="ijx-stat${c?' '+c:''}"><span>${esc(k)}</span><b>${esc(typeof v==='number'?fmt(v):v)}</b></div>`).join('');
+    if(html!==lastStats){q('.ijx-stats').innerHTML=html;lastStats=html}const n=sim.note?sim.note(p,st):'';if(n!==lastNote){q('.ijx-note').innerHTML=n;lastNote=n}}
+  function numMetrics(){const o={};(sim.metrics?sim.metrics(p,st):[]).forEach(([k,v])=>{o[k]=v});return o}
+  function abUI(){const t=q('.ijx-abt');if(!pins.A&&!pins.B){t.innerHTML='<p class="ijx-mini">Pin the current configuration as A, change one parameter, then pin B to see every metric side by side.</p>';return}
+    const keys=[...new Set([...Object.keys(pins.A?.m||{}),...Object.keys(pins.B?.m||{})])],pd=sim.params.filter(d=>pins.A&&pins.B&&String(pins.A.p[d.id])!==String(pins.B.p[d.id]));
+    const cell=v=>v===undefined?'—':esc(typeof v==='number'?fmt(v):v);
+    t.innerHTML=`<table><thead><tr><th>Metric</th><th>A</th><th>B</th><th>Δ</th></tr></thead><tbody>${keys.map(k=>{const a=pins.A?.m[k],b=pins.B?.m[k],dd=typeof a==='number'&&typeof b==='number'?b-a:null;return `<tr><td>${esc(k)}</td><td>${cell(a)}</td><td>${cell(b)}</td><td class="${dd>0?'up':dd<0?'dn':''}">${dd===null?'':(dd>0?'+':'')+fmt(dd)}</td></tr>`}).join('')}</tbody></table>${pd.length?`<p class="ijx-mini"><b>Changed:</b> ${pd.map(d=>`${esc(d.label)} ${esc(String((d.fmt||fmt)(pins.A.p[d.id])))} → ${esc(String((d.fmt||fmt)(pins.B.p[d.id])))}`).join('; ')}</p>`:''}`}
+  function select(i){setPlay(false);sweep=null;si=i;sim=cfg.sims[i];p={};sim.params.forEach(d=>p[d.id]=d.value);pins={A:null,B:null};scene.ghost=null;q('[data-act="ghost"]').checked=false;scene.ghostOn=false;
+    root.querySelectorAll('[role=tab]').forEach((b,j)=>{b.setAttribute('aria-selected',String(j===i));b.tabIndex=j===i?0:-1});
+    q('.ijx-blurb').innerHTML=`<h3>${esc(sim.title||sim.label)}</h3><p>${sim.blurb||''}</p>`;q('.ijx-q').hidden=true;
+    scene.camera(sim.camera||{});scene.draw3d=s=>sim.draw3d(s,p,st);scene.draw2d=(g,W,H,s)=>sim.draw2d(g,W,H,s,p,st);scene.onPointer2d=sim.onPointer2d?(t,x,y)=>sim.onPointer2d(t,x,y,p,st,scene,api):null;
+    try{q('textarea').value=localStorage.getItem('ijx-notes-'+(cfg.key||'')+'-'+sim.id)||''}catch{q('textarea').value=''}
+    paramUI();actUI();presetUI();abUI();reinit();setView(sim.default3d===false?2:3);if(sim.autoplay)setPlay(true);lastStats='';stats(true)}
+  scene.onTick=dt=>{let busy=false;if(playing&&sim.tick){const more=sim.tick(dt,p,st,api);if(more===false)setPlay(false);busy=true}
+    if(sweep){sweep.t+=dt;const d=sim.params.find(x=>x.id===sweep.id),f=Math.min(1,sweep.t/sweep.dur);let v=d.min+(d.max-d.min)*f;v=Math.round(v/d.step)*d.step;v=+v.toFixed(6);if(v!==p[d.id])setParam(d.id,v,true);if(f>=1){sweep=null;q('[data-act="sweep"]').textContent='▶ Sweep'}busy=true}
+    if(sim.always)busy=sim.always(dt,p,st,api)||busy;return busy};
+  scene.after=()=>stats(false);
+  root.querySelectorAll('[role=tab]').forEach(b=>{b.onclick=()=>select(+b.dataset.i);b.onkeydown=e=>{const n=cfg.sims.length;let j=null;if(e.key==='ArrowRight')j=(si+1)%n;else if(e.key==='ArrowLeft')j=(si-1+n)%n;if(j!==null){e.preventDefault();select(j);root.querySelector(`[data-i="${j}"]`).focus()}}});
+  root.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>setView(+b.dataset.v));
+  q('[data-act="orbit"]').onclick=e=>{scene.orbit=!scene.orbit;e.currentTarget.classList.toggle('on',scene.orbit);scene.kick()};
+  q('[data-act="home"]').onclick=()=>scene.resetView();
+  q('[data-act="png"]').onclick=()=>{try{const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download=(sim.id||'studio')+(scene.three?'-3d':'-2d')+'.png';a.click()}catch{}};
+  q('[data-act="full"]').onclick=()=>{const el=q('.ijx-cw');if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen().catch(()=>{})};
+  q('[data-act="sweep"]').onclick=e=>{if(sweep){sweep=null;e.currentTarget.textContent='▶ Sweep';return}const id=q('.ijx-sweep select').value;if(!id)return;setPlay(false);sweep={id,t:0,dur:reduced()?8:5};e.currentTarget.textContent='■ Stop sweep';scene.kick()};
+  root.querySelectorAll('[data-pin]').forEach(b=>b.onclick=()=>{const k=b.dataset.pin,img=document.createElement('canvas');img.width=canvas.width;img.height=canvas.height;img.getContext('2d').drawImage(canvas,0,0);pins[k]={p:{...p},m:numMetrics(),img};if(k==='A')scene.ghost=img;abUI();b.classList.add('on');setTimeout(()=>b.classList.remove('on'),600)});
+  q('[data-act="restoreA"]').onclick=()=>{if(!pins.A)return;Object.assign(p,pins.A.p);paramUI();reinit()};
+  q('[data-act="clear"]').onclick=()=>{pins={A:null,B:null};scene.ghost=null;abUI();scene.invalidate()};
+  q('[data-act="ghost"]').onchange=e=>{scene.ghostOn=e.target.checked;scene.invalidate()};
+  q('textarea').oninput=e=>{try{localStorage.setItem('ijx-notes-'+(cfg.key||'')+'-'+sim.id,e.target.value)}catch{}};
+  q('[data-act="notes"]').onclick=()=>{const line=x=>x?Object.entries(x.p).map(([k,v])=>`  ${k} = ${v}`).join('\n')+'\n  --\n'+Object.entries(x.m).map(([k,v])=>`  ${k}: ${typeof v==='number'?fmt(v):v}`).join('\n'):'  (not pinned)';
+    const txt=`${cfg.title} · ${sim.title||sim.label}\n\nSCENARIO A\n${line(pins.A)}\n\nSCENARIO B\n${line(pins.B)}\n\nNOTES\n${q('textarea').value}\n`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download=(sim.id||'studio')+'-notes.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+  if(cfg.fold)root.addEventListener('toggle',()=>{if(root.open)scene.invalidate()});
+  root.ijx={select,scene};
+  cfg.mount(root);select(0);return root}
+global.IJX={TAU,clamp,lerp,parse,rgba,tint,alpha,cmap,cmapCss,fmt,rng,gauss,ball,mesh,contour,heat,frame2d,legend,arrow,rrect,THEMES,Scene,studio,esc};
+})(window);
+
+
+</script>
+<script id="cognivara-advanced-studios">
+
+/* Artificial Intelligence · Advanced 2D/3D studios */
+(function(){
+'use strict';
+const X=window.IJX;if(!X)return;
+const {rng,gauss,fmt,clamp,lerp,ball,rrect,arrow}=X;
+/* ===================== 1. MDP value iteration ===================== */
+const C=8,R=6,START=[0,5],DIRS=[[0,-1],[1,0],[0,1],[-1,0]],DN=['↑','→','↓','←'];
+const defaultGrid=()=>{const g=Array.from({length:R},()=>Array(C).fill(0));for(let c=1;c<7;c++)g[5][c]=2;g[5][7]=3;g[1][3]=1;g[2][3]=1;g[3][5]=1;return g};
+let GRID=defaultGrid();
+function mdpQ(V,p,r,c,a){let q=0;const outs=[[a,1-p.noise],[(a+1)%4,p.noise/2],[(a+3)%4,p.noise/2]];
+  for(const [d,pr] of outs){if(!pr)continue;let nr=r+DIRS[d][1],nc=c+DIRS[d][0];if(nr<0||nr>=R||nc<0||nc>=C||GRID[nr][nc]===1){nr=r;nc=c}q+=pr*(p.living+p.gamma*V[nr][nc])}return q}
+function termV(t){return t===3?1:t===2?-1:0}
+function mdpSweep(st,p){const V=st.V,N=V.map(r=>r.slice());let res=0;for(let r=0;r<R;r++)for(let c=0;c<C;c++){const t=GRID[r][c];if(t===1)continue;if(t>=2){N[r][c]=termV(t);continue}
+    let best=-Infinity,ba=0;for(let a=0;a<4;a++){const q=mdpQ(V,p,r,c,a);if(q>best){best=q;ba=a}}N[r][c]=best;st.pi[r][c]=ba;res=Math.max(res,Math.abs(best-V[r][c]))}
+  st.V=N;st.iter++;st.res=res;st.hist.push(res);return res}
+function greedy(st){let [c,r]=START;const seen=new Set();for(let k=0;k<80;k++){const t=GRID[r][c];if(t===3)return {len:k,end:'goal'};if(t===2)return {len:k,end:'pit'};const key=r*C+c;if(seen.has(key))return {len:k,end:'loops'};seen.add(key);const a=st.pi[r][c],nr=r+DIRS[a][1],nc=c+DIRS[a][0];if(!(nr<0||nr>=R||nc<0||nc>=C||GRID[nr][nc]===1)){r=nr;c=nc}}return {len:80,end:'no exit'}}
+const vcol=(v,a=1)=>v>=0?X.rgba(X.parse(X.cmapCss('teal',.45+.5*Math.min(1,v))),a):X.rgba(X.parse(X.cmapCss('magma',.55-.3*Math.min(1,-v))),a);
+function cellColor(v){const t=clamp(v,-1,1);return t>=0?[lerp(238,11,t),lerp(244,138,t),lerp(246,127,t)]:[lerp(238,217,-t),lerp(244,87,-t),lerp(246,127,-t)]}
+const MDP={id:'mdp',label:'MDP value iteration',icon:'🧭',tag:'Bellman updates · policies · risk',title:'Markov decision process: value iteration on a cliff world',
+  blurb:'The agent starts at <b>S</b> and wants the +1 exit; the bottom row is a cliff of −1 pits. Moves slip sideways with the chosen noise. Each sweep applies the Bellman optimality update V(s) ← max<sub>a</sub> Σ P(s′|s,a)[r + γV(s′)]. In 2D, <b>click a cell</b> to cycle empty → wall → pit.',
+  params:[{id:'gamma',label:'Discount γ',min:.1,max:.99,step:.01,value:.9},{id:'noise',label:'Slip noise',min:0,max:.5,step:.01,value:.2},{id:'living',label:'Living reward per step',min:-2,max:.5,step:.01,value:-.04},
+    {id:'speed',label:'Sweeps per second',min:1,max:30,step:1,value:6,live:true,sweep:false}],
+  init(p){const st={V:Array.from({length:R},(_,r)=>Array.from({length:C},(_,c)=>GRID[r][c]>=2?termV(GRID[r][c]):0)),pi:Array.from({length:R},()=>Array(C).fill(1)),iter:0,res:Infinity,hist:[],acc:0,agent:null,rng:rng(7)};return st},
+  update(){},autoplay:true,
+  tick(dt,p,st){st.acc+=dt;let busy=false;const gap=1/p.speed;
+    if(st.res>1e-4){while(st.acc>=gap){st.acc-=gap;mdpSweep(st,p);if(st.res<=1e-4)break}busy=true}
+    if(st.agent&&!st.agent.done){st.agent.t+=dt;if(st.agent.t>.32){st.agent.t=0;const ag=st.agent,[c,r]=ag.pos,a=st.pi[r][c],u=st.rng(),d=u<1-p.noise?a:u<1-p.noise/2?(a+1)%4:(a+3)%4;let nr=r+DIRS[d][1],nc=c+DIRS[d][0];if(nr<0||nr>=R||nc<0||nc>=C||GRID[nr][nc]===1){nr=r;nc=c}ag.pos=[nc,nr];ag.trail.push([nc,nr]);ag.ret+=p.living*ag.disc;ag.disc*=p.gamma;const t=GRID[nr][nc];if(t>=2||ag.trail.length>80){ag.done=true;ag.end=t===3?'goal':t===2?'pit':'timeout';if(t>=2)ag.ret+=termV(t)*ag.disc}}busy=true}
+    return busy},
+  step(p,st){mdpSweep(st,p)},
+  actions:[{label:'🤖 Run agent',run:(p,st,api)=>{st.agent={pos:[...START],trail:[[...START]],t:0,done:false,ret:0,disc:1};api.play(true)}},{label:'Reset layout',run:(p,st,api)=>{GRID=defaultGrid();api.reinit();api.play(true)}}],
+  metrics(p,st){const gp=greedy(st),ag=st.agent;return [['Sweeps',st.iter],['Bellman residual',st.res===Infinity?'—':st.res,st.res<1e-4?'good':''],['V(start)',st.V[START[1]][START[0]].toFixed(3)],['Greedy route',gp.end==='goal'?`${gp.len} steps to +1`:gp.end,gp.end==='goal'?'good':'bad'],['Agent',ag?(ag.done?`${ag.end} · return ${ag.ret.toFixed(2)}`:'moving…'):'—',ag&&ag.done?(ag.end==='goal'?'good':'bad'):'']]},
+  note(p){return `Value iteration is a γ-contraction: the residual shrinks at least by a factor γ = ${p.gamma} per sweep, so it needs about log(ε)/log γ ≈ ${Math.ceil(Math.log(1e-4)/Math.log(p.gamma))} sweeps for ε = 10⁻⁴. Arrows show the greedy policy; colour shows V(s).`},
+  legend:'<span><i style="background:#0b8a7f"></i>high value</span><span><i style="background:#d9577f"></i>low value / pit</span><span><i style="background:#e2a13a"></i>policy</span>',
+  onPointer2d(type,x,y,p,st,s,api){if(type!=='down'||!s.frame2)return;const {L,T,cs}=s.frame2,c=Math.floor((x-L)/cs),r=Math.floor((y-T)/cs);if(c<0||c>=C||r<0||r>=R)return;if((c===START[0]&&r===START[1])||GRID[r][c]===3)return;GRID[r][c]=GRID[r][c]===0?1:GRID[r][c]===1?2:0;api.reinit();api.play(true)},
+  draw2d(g,W,H,s,p,st){const th=s.theme,cs=Math.min((W-40)/C,(H-110)/R),L=(W-cs*C)/2,T=58;s.frame2={L,T,cs};
+    for(let r=0;r<R;r++)for(let c=0;c<C;c++){const x=L+c*cs,y=T+r*cs,t=GRID[r][c],v=st.V[r][c];rrect(g,x+2,y+2,cs-4,cs-4,8);
+      if(t===1){g.fillStyle='#34495c';g.fill();continue}const col=t===2?[217,87,127]:t===3?[11,138,127]:cellColor(v);g.fillStyle=X.rgba(col,1);g.fill();
+      g.fillStyle=Math.abs(v)>.55||t>=2?'#fff':th.ink;g.font=`700 ${Math.max(10,cs*.17)}px system-ui`;g.textAlign='center';g.textBaseline='middle';
+      if(t===2)g.fillText('−1',x+cs/2,y+cs/2);else if(t===3)g.fillText('+1',x+cs/2,y+cs/2);else{g.fillText(v.toFixed(2),x+cs/2,y+cs*.78);const a=st.pi[r][c],cx=x+cs/2,cy=y+cs*.4;arrow(g,cx-DIRS[a][0]*cs*.16,cy-DIRS[a][1]*cs*.16,cx+DIRS[a][0]*cs*.2,cy+DIRS[a][1]*cs*.2,th.gold,3,9)}
+      if(c===START[0]&&r===START[1]){g.fillStyle=th.ink;g.font='800 12px system-ui';g.fillText('S',x+12,y+13)}}
+    if(st.agent){const tr=st.agent.trail;g.beginPath();tr.forEach(([c,r],i)=>{const x=L+(c+.5)*cs,y=T+(r+.5)*cs;i?g.lineTo(x,y):g.moveTo(x,y)});g.strokeStyle=X.alpha(th.blue,.8);g.lineWidth=3;g.stroke();const [c,r]=st.agent.pos;ball(g,L+(c+.5)*cs,T+(r+.5)*cs,cs*.18,th.blue,'#fff',2)}
+    const hx=L,hy=T+R*cs+14,hw=cs*C,hh=Math.max(20,H-hy-14);if(st.hist.length>1&&hh>18){const m=Math.log10(Math.max(...st.hist.filter(Number.isFinite),1e-6)),lo=-5;g.strokeStyle=th.grid;g.strokeRect(hx,hy,hw,hh);g.beginPath();st.hist.forEach((v,i)=>{const xx=hx+i/Math.max(1,st.hist.length-1)*hw,yy=hy+hh-(Math.log10(Math.max(v,1e-5))-lo)/(m-lo||1)*hh;i?g.lineTo(xx,yy):g.moveTo(xx,yy)});g.strokeStyle=th.accent;g.lineWidth=2;g.stroke();g.fillStyle=th.muted;g.font='10px system-ui';g.textAlign='left';g.fillText('log residual per sweep',hx+6,hy+11)}},
+  draw3d(s,p,st){const th=s.theme,cs=.8,x0=-3.2,y0=2.4;s.floor([-3.2,3.2],[-2.4,2.4],.8,0);
+    for(let r=0;r<R;r++)for(let c=0;c<C;c++){const t=GRID[r][c],v=st.V[r][c],x=x0+c*cs+.06,y=y0-(r+1)*cs+.06;
+      if(t===1){s.box(x,y,0,cs-.12,cs-.12,.9,'#3d5468',1);continue}const col=t===2?[217,87,127]:t===3?[11,138,127]:cellColor(v),h=v*1.6;
+      if(h>=0)s.box(x,y,0,cs-.12,cs-.12,Math.max(.02,h),col,.97);else s.box(x,y,h,cs-.12,cs-.12,-h,col,.97);
+      if(t===0){const a=st.pi[r][c],cx=x+(cs-.12)/2,cy=y+(cs-.12)/2,z=Math.max(0,h)+.04;s.line([cx-DIRS[a][0]*.18,cy+DIRS[a][1]*.18,z],[cx+DIRS[a][0]*.24,cy-DIRS[a][1]*.24,z],th.gold,3,.05);s.sphere([cx+DIRS[a][0]*.24,cy-DIRS[a][1]*.24,z],.05,th.gold,null)}}
+    s.text([x0+.4,y0-5.5*cs,.55],'S',th.ink,13);s.text([x0+7.5*cs,y0-5.5*cs,1.95],'+1',th.ink,13);
+    if(st.agent){const [c,r]=st.agent.pos,v=st.V[r][c];s.sphere([x0+(c+.5)*cs,y0-(r+.5)*cs,Math.max(0,v*1.6)+.25],.2,th.blue);s.path(st.agent.trail.map(([c,r])=>[x0+(c+.5)*cs,y0-(r+.5)*cs,Math.max(0,st.V[r][c]*1.6)+.2]),X.alpha(th.blue,.8),2.5,.2)}},
+  camera:{az:-.5,el:.75,extent:7.6,cy:.55},
+  presets:[
+    {label:'Low noise hugs the cliff',set:{noise:0,gamma:.9,living:-.04},q:'With no slipping, which route does the policy take from S to +1?',a:'The shortest one, straight along the row just above the pits: with deterministic moves the cliff costs nothing as long as you never step into it.'},
+    {label:'High noise takes the safe road',set:{noise:.4,gamma:.9,living:-.04},q:'Raise slip noise to 0.4. Does the route change?',a:'Yes. Near the cliff every step risks a sideways slip into a −1 pit, so the policy climbs to the upper rows and accepts a longer path. Risk is priced through expected value.'},
+    {label:'Costly living → reckless jump',set:{noise:.2,gamma:.9,living:-1.5},q:'Every step now costs 1.5. What does the agent at S do?',a:'It jumps into the nearest pit. −1 once is better than paying −1.5 for each of the many steps to the exit: the reward design, not the agent, causes the “suicidal” behaviour.'},
+    {label:'Positive living reward',set:{noise:.2,gamma:.95,living:.1},q:'Each step now earns +0.1. Will the agent ever exit?',a:'No. Staying alive forever is worth up to 0.1/(1 − γ) = 2 > 1, so the greedy policy avoids both exits (route shows “loops”). A classic reward-hacking lesson.'},
+    {label:'Myopic agent (γ = 0.3)',set:{gamma:.3,noise:.2,living:-.04},q:'With a very small discount, how do values far from the exit look?',a:'They are near zero: rewards several steps away are discounted by 0.3ᵏ. Value iteration converges in very few sweeps, but distant states barely “see” the goal.'}]};
+/* ===================== 2. Local search: hill climbing vs annealing ===================== */
+function land(seed,rug){const r=rng(seed*313+11),W=Array.from({length:8},()=>({x:-2.6+5.2*r(),y:-2.6+5.2*r(),a:.6+1.6*r(),w:.12+.7*r()}));
+  const E=(x,y)=>.12*(x*x+y*y)-W.reduce((s,k)=>s+k.a*Math.exp(-((x-k.x)**2+(y-k.y)**2)/k.w),0)+rug*.32*(Math.sin(3.1*x)*Math.cos(2.7*y)+Math.sin(2.3*(x+y)));
+  let gm=Infinity,gx=0,gy=0;for(let i=0;i<=150;i++)for(let j=0;j<=150;j++){const x=-3+i*.04,y=-3+j*.04,v=E(x,y);if(v<gm){gm=v;gx=x;gy=y}}let mx=-Infinity;for(let i=0;i<=60;i++)for(let j=0;j<=60;j++)mx=Math.max(mx,E(-3+i*.1,-3+j*.1));return {E,gm,gx,gy,mx}}
+function lsInit(p){const Ld=land(p.seed,p.rug),r=rng(p.seed*7+5),sx=-2.4+4.8*r(),sy=-2.4+4.8*r(),mk=(name,col)=>({name,col,x:sx,y:sy,e:Ld.E(sx,sy),best:Ld.E(sx,sy),bx:sx,by:sy,trail:[[sx,sy]],fails:0,stuck:false,evals:0,restarts:[]});
+  const img=X.heat(180,180,(i,j)=>X.cmap('viridis',Math.pow(clamp((Ld.E(-3+6*i/179,3-6*j/179)-Ld.gm)/(Ld.mx-Ld.gm),0,1),.7)));const Z=[];for(let i=0;i<=70;i++){Z[i]=[];for(let j=0;j<=70;j++)Z[i][j]=Ld.E(-3+i*6/70,-3+j*6/70)}
+  const segs=Array.from({length:9},(_,k)=>X.contour(Z,70,70,lerp(Ld.gm,Ld.mx,(k+.5)/10)));
+  return {L:Ld,img,segs,r,agents:[mk('Hill climbing','#78a7ff'),mk('Random-restart HC','#e2a13a'),mk('Simulated annealing','#d9577f')],T:p.T0,t:0,acc:[],tHist:[]}}
+function lsStep(st,p){const Ld=st.L,r=st.r;st.t++;st.T=p.T0*Math.pow(p.alpha,st.t);
+  for(const a of st.agents){if(a.evals>=2500||(a.stuck&&a.name==='Hill climbing'))continue;a.evals++;const nx=clamp(a.x+p.step*gauss(r),-3,3),ny=clamp(a.y+p.step*gauss(r),-3,3),ne=Ld.E(nx,ny),dE=ne-a.e;let ok=dE<0;
+    if(a.name==='Simulated annealing'){if(!ok&&st.T>1e-9){const pr=Math.exp(-dE/st.T);ok=r()<pr;st.acc.push(ok?1:0);if(st.acc.length>200)st.acc.shift()}}
+    if(ok){a.x=nx;a.y=ny;a.e=ne;a.fails=0;a.trail.push([nx,ny]);if(a.trail.length>500)a.trail.shift();if(ne<a.best){a.best=ne;a.bx=nx;a.by=ny}}else a.fails++;
+    if(a.fails>60&&a.name!=='Simulated annealing'){if(a.name==='Hill climbing')a.stuck=true;else{a.x=-3+6*r();a.y=-3+6*r();a.e=Ld.E(a.x,a.y);a.fails=0;a.restarts.push([a.x,a.y]);a.trail.push(null,[a.x,a.y])}}}
+  if(st.t%5===0){st.tHist.push(st.T);if(st.tHist.length>400)st.tHist.shift()}}
+const LS={id:'anneal',label:'Annealing vs hill climbing',icon:'🔥',tag:'Local search · temperature · restarts',title:'Escaping local minima: hill climbing, restarts and simulated annealing',
+  blurb:'Three searchers minimise the same rugged energy landscape from the same start, using Gaussian neighbour proposals. Hill climbing accepts only improvements; random-restart hill climbing jumps elsewhere when stuck; simulated annealing accepts a worse move with probability e<sup>−ΔE/T</sup> while T cools geometrically.',
+  params:[{id:'T0',label:'Initial temperature T₀',min:0,max:3,step:.05,value:1.2},{id:'alpha',label:'Cooling rate α (T ← αT)',min:.9,max:.9995,step:.0005,value:.996,fmt:v=>v.toFixed(4)},{id:'step',label:'Step size σ',min:.05,max:1,step:.01,value:.3},
+    {id:'rug',label:'Landscape ruggedness',min:0,max:2,step:.05,value:.9},{id:'seed',label:'Landscape seed',min:1,max:30,step:1,value:6},{id:'speed',label:'Proposals per frame',min:1,max:40,step:1,value:6,live:true,sweep:false}],
+  init:p=>lsInit(p),update(){},autoplay:true,
+  tick(dt,p,st){for(let k=0;k<p.speed;k++)lsStep(st,p);return st.agents.some(a=>a.evals<2500&&!(a.stuck&&a.name==='Hill climbing'))},
+  step(p,st){lsStep(st,p)},
+  metrics(p,st){const gm=st.L.gm,acc=st.acc.length?st.acc.reduce((a,b)=>a+b,0)/st.acc.length:0,cls=a=>a.best-gm<.02?'good':'warn';return [...st.agents.map(a=>[a.name,`best ${fmt(a.best-gm)} above min`,cls(a)]),['Temperature T',st.T<1e-3?st.T.toExponential(1):st.T.toFixed(3)],['Worse moves accepted',(100*acc).toFixed(0)+'%'],['Proposals',st.t]]},
+  note(p,st){return `Gap to the global minimum (found by exhaustive grid search) is shown for each searcher. SA’s acceptance of a worse move falls as T shrinks: P = exp(−ΔE/T). Geometric cooling with α = ${p.alpha.toFixed(4)} halves T every ${Math.round(Math.log(.5)/Math.log(p.alpha))} proposals.`},
+  legend:'<span><i style="background:#78a7ff"></i>hill climbing</span><span><i style="background:#e2a13a"></i>random restarts</span><span><i style="background:#d9577f"></i>annealing</span><span><i style="background:#fff;border:1px solid #999"></i>global min</span>',
+  draw2d(g,W,H,s,p,st){const th=s.theme,S=Math.min(W-200,H-90),L=60,T=54,box=[L,T,L+S,T+S];g.drawImage(st.img,L,T,S,S);g.save();g.strokeStyle='rgba(255,255,255,.3)';for(const sg of st.segs){g.beginPath();for(const q of sg){g.moveTo(L+q[0]/70*S,T+S-q[1]/70*S);g.lineTo(L+q[2]/70*S,T+S-q[3]/70*S)}g.stroke()}g.restore();
+    const {sx,sy}=X.frame2d(g,box,[-3,3],[-3,3],{...th,grid:'rgba(255,255,255,.08)'},{ticks:4});g.save();g.beginPath();g.rect(L,T,S,S);g.clip();
+    for(const a of st.agents){g.beginPath();let pen=false;for(const q of a.trail){if(!q){pen=false;continue}pen?g.lineTo(sx(q[0]),sy(q[1])):g.moveTo(sx(q[0]),sy(q[1]));pen=true}g.strokeStyle=X.alpha(a.col,.85);g.lineWidth=1.8;g.stroke();a.restarts.forEach(q=>{g.fillStyle=a.col;g.fillRect(sx(q[0])-2,sy(q[1])-2,4,4)});ball(g,sx(a.x),sy(a.y),6.5,a.col,'#fff',1.5);g.font='16px system-ui';g.fillStyle=a.col;g.textAlign='center';g.textBaseline='middle';g.fillText('★',sx(a.bx),sy(a.by))}
+    ball(g,sx(st.L.gx),sy(st.L.gy),6,'#ffffff','#111',2);g.restore();
+    const cx=L+S+28,cw=W-cx-16;if(cw>80){g.fillStyle=th.ink;g.font='700 12px system-ui';g.textAlign='left';g.fillText('Temperature schedule',cx,T+8);const ch=110,cy=T+20;g.strokeStyle=th.grid;g.strokeRect(cx,cy,cw,ch);const n=Math.max(1,Math.ceil(2500/5));g.beginPath();for(let k=0;k<=60;k++){const t=k/60*2500,v=p.T0?p.T0*Math.pow(p.alpha,t)/p.T0:0;const x=cx+k/60*cw,y=cy+ch-v*ch;k?g.lineTo(x,y):g.moveTo(x,y)}g.strokeStyle=X.alpha(th.pink,.45);g.lineWidth=1.5;g.stroke();
+      const xn=cx+Math.min(1,st.t/2500)*cw,yn=cy+ch-(p.T0?st.T/p.T0:0)*ch;ball(g,xn,yn,5,th.pink);g.fillStyle=th.muted;g.font='10px system-ui';g.fillText('T / T₀ over 2,500 proposals',cx,cy+ch+14);
+      const acc=st.acc.length?st.acc.reduce((a,b)=>a+b,0)/st.acc.length:0;g.fillStyle=th.ink;g.font='700 12px system-ui';g.fillText('Accepting worse moves',cx,cy+ch+44);g.fillStyle=X.alpha(th.muted,.2);rrect(g,cx,cy+ch+54,cw,14,6);g.fill();g.fillStyle=th.pink;rrect(g,cx,cy+ch+54,Math.max(2,cw*acc),14,6);g.fill();g.fillStyle=th.muted;g.font='11px system-ui';g.fillText((100*acc).toFixed(0)+'% of last 200 uphill proposals',cx,cy+ch+84)}},
+  draw3d(s,p,st){const th=s.theme,Ld=st.L,z=(x,y)=>2.6*(Ld.E(x,y)-Ld.gm)/(Ld.mx-Ld.gm);s.floor([-3,3],[-3,3],1,0);s.surface(z,{x:[-3,3],y:[-3,3],n:40,map:'viridis',range:[0,2.6],alpha:.96,stroke:'rgba(0,0,0,.06)',color:(x,y,zz)=>X.cmap('viridis',Math.pow(clamp(zz/2.6,0,1),.7))});
+    for(const a of st.agents){let seg=[];const out=[];for(const q of a.trail){if(!q){out.push(seg);seg=[];continue}seg.push([q[0],q[1],z(q[0],q[1])+.05])}out.push(seg);out.forEach(sg=>s.path(sg.filter((_,i)=>i%2===0||i===sg.length-1),a.col,2.2,.06));s.sphere([a.x,a.y,z(a.x,a.y)+.12],.14,a.col);s.sphere([a.bx,a.by,z(a.bx,a.by)+.1],.08,a.col,'#fff')}
+    s.sphere([Ld.gx,Ld.gy,.06],.1,'#ffffff','#111');s.line([Ld.gx,Ld.gy,0],[Ld.gx,Ld.gy,.9],'#fff',1.2,.1,[3,3]);s.text([Ld.gx,Ld.gy,1.05],'global min',th.ink,11)},
+  camera:{az:-.7,el:.6,extent:7.6,cy:.6},
+  presets:[
+    {label:'T₀ = 0: annealing = hill climbing',set:{T0:0},play:true,q:'Set the starting temperature to zero. How does annealing behave now?',a:'Exactly like hill climbing: exp(−ΔE/0) = 0, so no uphill move is ever accepted. Temperature is the only thing that lets SA climb out of a basin.'},
+    {label:'Slow cooling (α = 0.999)',set:{T0:1.5,alpha:.999},play:true,q:'Cool very slowly. Will SA find the global minimum more often? At what cost?',a:'Usually yes: it explores many basins while T is high, then settles. The price is many more evaluations; theoretical convergence guarantees need logarithmically slow cooling.'},
+    {label:'Fast quench (α = 0.95)',set:{T0:1.5,alpha:.95},play:true,q:'Cool very fast. What does the temperature curve look like, and where does SA end?',a:'T collapses within ~100 proposals, freezing SA into whatever basin it is in — a “quench”. It then behaves like plain hill climbing.'},
+    {label:'Very rugged landscape',set:{rug:2,T0:1.4,alpha:.997},play:true,q:'Make the surface very bumpy. Which searcher suffers most?',a:'Plain hill climbing stops at the first tiny dimple. Random restarts and annealing both cope better; restarts win when basins are wide, annealing when they are separated by low ridges.'},
+    {label:'Big steps (σ = 0.9)',set:{step:.9,T0:.6},play:true,q:'Use large proposal steps. Do you even need temperature?',a:'Large steps can jump over ridges directly, so even hill climbing explores more — but final convergence is coarse. Step size and temperature are two complementary exploration knobs.'}]};
+/* ===================== 3. Bayesian alarm ===================== */
+const post=(pr,se,fp,k)=>1/(1+((1-pr)/pr)*Math.pow(fp/se,k));
+const BAY={id:'bayes',label:'Bayesian belief update',icon:'⚖',tag:'Base rates · likelihood ratio · evidence',title:'Reasoning under uncertainty: how much should an alarm change your belief?',
+  blurb:'A factory sensor raises an alarm when a machine is faulty (sensitivity) but sometimes on healthy machines (false-alarm rate). Bayes’ rule turns the prior fault rate and the evidence into a posterior. 2D shows 1,000 machines as natural frequencies; 3D shows the posterior over every prior and false-alarm rate.',
+  params:[{id:'prior',label:'Prior fault rate (log₁₀)',min:-3,max:-.3,step:.05,value:-2,fmt:v=>(100*10**v).toPrecision(2)+'%'},{id:'sens',label:'Sensitivity P(alarm | fault)',min:.5,max:.999,step:.001,value:.95,fmt:v=>(100*v).toFixed(1)+'%'},
+    {id:'fpr',label:'False-alarm rate (log₁₀)',min:-3,max:-.5,step:.05,value:-1.3,fmt:v=>(100*10**v).toPrecision(2)+'%'},{id:'k',label:'Independent alarms observed',min:1,max:4,step:1,value:1}],
+  init(p){return {ph:3,t:0}},update(){},
+  tick(dt,p,st){if(st.ph>=3){st.ph=0;st.t=0}st.t+=dt;if(st.t>1.3){st.t=0;st.ph++}return st.ph<3},
+  metrics(p){const pr=10**p.prior,fp=10**p.fpr,ps=post(pr,p.sens,fp,p.k),F=1000*pr,TP=F*p.sens**p.k,FP=(1000-F)*fp**p.k;return [['Posterior P(fault | alarms)',(100*ps).toFixed(ps<.1?2:1)+'%',ps>.5?'good':'warn'],['Likelihood ratio (per alarm)',fmt(p.sens/fp)+'×'],['True alarms /1,000',TP.toFixed(TP<10?2:0)],['False alarms /1,000',FP.toFixed(FP<10?2:0),FP>TP?'bad':''],['Prior odds → posterior odds',`${fmt(pr/(1-pr))} → ${fmt(ps/(1-ps))}`]]},
+  note(p){return `Odds form of Bayes’ rule: posterior odds = prior odds × (sensitivity / false-alarm rate)<sup>k</sup>. Each independent alarm multiplies the odds by the same likelihood ratio. Synthetic teaching scenario — not a diagnostic tool.`},
+  legend2:'<span><i style="background:#d9577f"></i>faulty</span><span><i style="background:#2f7fc1"></i>healthy</span><span><i style="background:#e2a13a"></i>alarm raised</span>',
+  legend3:'<span><i style="background:#e76f51"></i>high posterior</span><span><i style="background:#16324f"></i>low posterior</span><span><i style="background:#e2a13a"></i>50% contour</span>',
+  draw2d(g,W,H,s,p,st){const th=s.theme,pr=10**p.prior,fp=10**p.fpr,F=Math.max(pr>0?1:0,Math.round(1000*pr)),TP=Math.round(F*p.sens**p.k),FP=Math.round((1000-F)*fp**p.k),cols=40,rows=25,cs=Math.min((W*.62-30)/cols,(H-90)/rows),L=20,T=60,ph=st.ph;
+    g.fillStyle=th.ink;g.font='700 12px system-ui';g.textAlign='left';g.fillText(['1,000 machines',`${F} faulty, ${1000-F} healthy`,`${TP+FP} raise ${p.k>1?p.k+' alarms':'an alarm'}`,'Condition on the alarm'][Math.min(3,ph)],L,T-12);
+    for(let i=0;i<1000;i++){const r=Math.floor(i/cols),c=i%cols,x=L+c*cs,y=T+r*cs,faulty=i<F,alarm=faulty?i<TP:(i-F)<FP,dim=ph>=3&&!alarm;g.globalAlpha=dim?.12:1;rrect(g,x+1,y+1,cs-2,cs-2,2);g.fillStyle=ph>=1?(faulty?th.pink:th.blue):X.alpha(th.muted,.6);g.fill();if(ph>=2&&alarm){g.strokeStyle=th.gold;g.lineWidth=2;g.stroke()}}
+    g.globalAlpha=1;const bx=L+cols*cs+30,bw=W-bx-20;if(bw>90){const ps=post(pr,p.sens,fp,p.k),bars=[['Before evidence',pr],['After '+(p.k>1?p.k+' alarms':'the alarm'),ps]];bars.forEach(([n,v],i)=>{const y=T+i*72;g.fillStyle=th.ink;g.font='700 12px system-ui';g.fillText(n,bx,y+4);g.fillStyle=X.alpha(th.muted,.18);rrect(g,bx,y+14,bw,20,7);g.fill();g.fillStyle=i?th.pink:th.blue;rrect(g,bx,y+14,Math.max(3,bw*v),20,7);g.fill();g.fillStyle=th.ink;g.font='800 15px system-ui';g.fillText((100*v).toFixed(v<.1?2:1)+'%',bx,y+54)});
+      g.fillStyle=th.muted;g.font='12px system-ui';const lines=[`Of ${TP+FP} alarmed machines,`,`only ${TP} are actually faulty.`,`Likelihood ratio: ${fmt(p.sens/fp)}× per alarm`];lines.forEach((t,i)=>g.fillText(t,bx,T+170+i*18))}},
+  draw3d(s,p,st){const th=s.theme,X0=v=>(v+1.65)/1.35*3,Y0=v=>(v+1.75)/1.25*3,ux=x=>x/3*1.35-1.65,uy=y=>y/3*1.25-1.75,z=(x,y)=>2.6*post(10**ux(x),p.sens,10**uy(y),p.k);
+    s.axes({x:[-3,3],y:[-3,3],z:[0,2.8],labels:['prior fault rate (log) →','false-alarm rate (log) →','P(fault | alarm)'],ticks:[[[-3,-3.45,0],'0.1%'],[[3,-3.45,0],'50%'],[[-3.6,-3,0],'0.1%'],[[-3.6,3,0],'32%']]});
+    const sf=s.surface(z,{x:[-3,3],y:[-3,3],n:34,alpha:.95,color:(x,y,zz)=>X.cmap('sunset',zz/2.6),stroke:'rgba(255,255,255,.08)'});const segs=X.contour(sf.Z,34,34,1.3);segs.forEach(q=>s.line([-3+q[0]*6/34,-3+q[1]*6/34,1.32],[-3+q[2]*6/34,-3+q[3]*6/34,1.32],th.gold,3,.08));
+    const cx=X0(p.prior),cy=Y0(p.fpr),cz=z(cx,cy);s.sphere([cx,cy,cz+.1],.17,th.pink);s.line([cx,cy,0],[cx,cy,cz],th.pink,1.5,.2,[4,4]);s.text([cx,cy,cz+.5],(100*cz/2.6).toFixed(1)+'%',th.ink,13)},
+  camera:{az:2.45,el:.5,extent:7.8,cy:.62},
+  presets:[
+    {label:'Base-rate fallacy',set:{prior:-2,sens:.99,fpr:-1.3,k:1},play:true,q:'1% of machines are faulty; the sensor catches 99% of faults and false-alarms on 5% of healthy ones. An alarm sounds — how likely is a real fault?',a:'Only about 17%. Among 1,000 machines, ~10 faulty ones trigger ~10 alarms, but ~50 healthy ones also do. The rare base rate dominates a good-looking sensor.'},
+    {label:'A second independent alarm',set:{prior:-2,sens:.99,fpr:-1.3,k:2},play:true,q:'A second, independent sensor also alarms. What is the posterior now?',a:'About 80%. Each alarm multiplies the odds by 19.8, so two alarms multiply them by ~392. Independent evidence compounds quickly — if it is truly independent.'},
+    {label:'Better sensor (0.1% false alarms)',set:{prior:-2,sens:.95,fpr:-3,k:1},play:true,q:'Cut false alarms to 0.1%, keeping the prior at 1%. Which helps more: higher sensitivity or lower false-alarm rate?',a:'Lowering the false-alarm rate: the posterior jumps above 90%. For rare events, specificity drives the predictive value of a positive signal.'},
+    {label:'Common fault (30%)',set:{prior:-.52,sens:.9,fpr:-1,k:1},play:true,q:'If faults are common (30%), how trustworthy is a single alarm from a mediocre sensor?',a:'Quite (≈ 79%). The same sensor is far more convincing when the prior is high: evidence is always interpreted relative to base rates.'}]};
+function mount(){const main=document.querySelector('main');if(!main)return;const anchor=main.querySelector('#advancedLabAnchor')||main.querySelector('.hero');
+  X.studio({key:'ai',theme:'light',fold:true,title:'Advanced 3D studios · decisions, search and uncertainty',subtitle:'MDP value iteration on a cliff world · hill climbing vs simulated annealing · Bayesian belief update — with presets, sweeps and A/B comparison',
+    sims:[MDP,LS,BAY],mount:root=>{if(anchor)anchor.insertAdjacentElement('afterend',root);else main.prepend(root)}})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+})();
+
+
+</script>
+</body></html>
