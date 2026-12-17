@@ -124,4 +124,47 @@ $('resetTextCompare').addEventListener('click',()=>{
   compareDocuments();
 });
 compareDocuments();
+
+const cspNodes=['A','B','C','D','E','F','G'];
+const cspEdges=[['A','B'],['A','C'],['B','C'],['B','D'],['C','D'],['C','E'],['D','E'],['D','F'],['E','F'],['E','G'],['F','G']];
+const cspPositions={A:[42,68],B:[120,35],C:[120,105],D:[205,35],E:[205,105],F:[290,35],G:[290,105]};
+const cspPalette=['#0b8a7f','#e2a13a','#d9577f','#547bb5'];
+let cspSolution=null;
+function paintCsp(solution){
+ const lines=cspEdges.map(edge=>'<line x1="'+cspPositions[edge[0]][0]+'" y1="'+cspPositions[edge[0]][1]+'" x2="'+cspPositions[edge[1]][0]+'" y2="'+cspPositions[edge[1]][1]+'"></line>').join('');
+ const nodes=cspNodes.map(node=>'<circle cx="'+cspPositions[node][0]+'" cy="'+cspPositions[node][1]+'" r="19" fill="'+(solution&&solution[node]!==undefined?cspPalette[solution[node]]:'#8796a5')+'"></circle><text x="'+cspPositions[node][0]+'" y="'+cspPositions[node][1]+'">'+node+'</text>').join('');
+ $('cspGraph').innerHTML='<svg viewBox="0 0 335 145" role="img" aria-label="Seven-region constraint graph">'+lines+nodes+'</svg>';
+}
+function solveCsp(){
+ const count=Number($('cspColors').value),colours=Array.from({length:count},(_,i)=>i);
+ const neighbours=Object.fromEntries(cspNodes.map(node=>[node,[]]));
+ cspEdges.forEach(([a,b])=>{neighbours[a].push(b);neighbours[b].push(a)});
+ let attempts=0,backtracks=0;
+ function domain(node,assignment){return colours.filter(colour=>neighbours[node].every(other=>assignment[other]!==colour))}
+ function search(assignment){
+  if(Object.keys(assignment).length===cspNodes.length)return {...assignment};
+  const unassigned=cspNodes.filter(node=>assignment[node]===undefined).map(node=>({node,values:domain(node,assignment)})).sort((a,b)=>a.values.length-b.values.length||cspNodes.indexOf(a.node)-cspNodes.indexOf(b.node));
+  const chosen=unassigned[0];
+  if(!chosen||chosen.values.length===0){backtracks++;return null}
+  for(const colour of chosen.values){
+   attempts++;assignment[chosen.node]=colour;
+   const forwardOk=cspNodes.filter(node=>assignment[node]===undefined).every(node=>domain(node,assignment).length>0);
+   const result=forwardOk?search(assignment):null;
+   if(result)return result;
+   delete assignment[chosen.node];
+  }
+  backtracks++;return null;
+ }
+ cspSolution=search({});
+ paintCsp(cspSolution);
+ $('cspAssigned').textContent=cspSolution?Object.keys(cspSolution).length+' / 7':'0 / 7';
+ $('cspAttempts').textContent=attempts;
+ $('cspBacktracks').textContent=backtracks;
+ $('cspExplain').textContent=cspSolution?
+  'A valid assignment was found using '+count+' colours. Every connected pair has different colours. MRV selected the most constrained unassigned region first; forward checking rejected choices that left a neighbour with no legal colour.':
+  'No valid assignment exists with '+count+' colours for this graph. The solver exhausted the available assignments and backtracked instead of returning an invalid colouring.';
+}
+$('solveCsp').addEventListener('click',solveCsp);
+$('resetCsp').addEventListener('click',()=>{cspSolution=null;paintCsp(null);$('cspAssigned').textContent='—';$('cspAttempts').textContent='—';$('cspBacktracks').textContent='—';$('cspExplain').textContent='Choose a palette and solve. Two colours are insufficient for this graph.'});
+paintCsp(null);
 })();
