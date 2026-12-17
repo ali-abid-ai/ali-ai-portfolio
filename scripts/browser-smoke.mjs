@@ -111,6 +111,12 @@ try{
  assert.notEqual(await page.locator("#nnProb").textContent(),"—","Neuron should calculate a probability.");
  await page.locator("#runTextCompare").click();
  assert.notEqual(await page.locator("#textCos").textContent(),"—","TF-IDF workbench should calculate similarity.");
+ await page.locator("#cspColors").selectOption("3");
+ await page.locator("#solveCsp").click();
+ assert.equal(await page.locator("#cspAssigned").textContent(),"7 / 7","Three-colour CSP should find a valid assignment.");
+ await page.locator("#cspColors").selectOption("2");
+ await page.locator("#solveCsp").click();
+ assert.equal(await page.locator("#cspAssigned").textContent(),"0 / 7","Two-colour CSP should correctly report no solution for this graph.");
  await page.locator("#advanced-studios").scrollIntoViewIfNeeded();
  assert.equal(await page.locator(".ijx").count(),1,"Advanced 2D/3D studio should mount.");
  await page.locator(".ijx-fold > summary").click();
