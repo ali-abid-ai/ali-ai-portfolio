@@ -97,5 +97,25 @@ try{
  await page.locator("#menuToggle").click();assert.equal(await page.locator("#navLinks").evaluate(e=>e.classList.contains("open")),true);
  await page.locator('#navLinks a[href="#lab"]').click();assert.equal(await page.locator("#navLinks").evaluate(e=>e.classList.contains("open")),false);
  assert.equal(errors.length,0,"Browser runtime errors: "+errors.join("; "));
- console.log("Smoke tests passed: selected projects, static repositories, project modal, theme, model evaluation, AI concepts, bus/inventory demos, CV, accessibility and mobile widths.");
+ await page.goto("http://127.0.0.1:4173/cognivara/",{waitUntil:"networkidle"});
+ assert.match(await page.title(),/Cognivara AI/);
+ assert.equal(await page.locator("#moduleNav button").count(),12,"Cognivara should expose twelve course modules.");
+ await page.locator("#moduleSearch").fill("neural");
+ assert.equal(await page.locator("#moduleNav button:not([hidden])").count(),1,"Module search should find the neural-network lesson.");
+ await page.locator("#moduleNav button:not([hidden])").click();
+ await page.locator('#moduleOptions button[data-answer="0"]').click();
+ assert.match(await page.locator("#moduleFeedback").textContent(),/Correct/);
+ assert.equal(await page.locator("#treeInputs input").count(),8,"Minimax workbench should render eight editable leaves.");
+ assert.equal(await page.locator("#treeMini").textContent(),await page.locator("#treeAB").textContent(),"Alpha-beta must preserve the minimax value.");
+ await page.locator("#nnX1").evaluate(el=>{el.value="0.95";el.dispatchEvent(new Event("input",{bubbles:true}))});
+ assert.notEqual(await page.locator("#nnProb").textContent(),"—","Neuron should calculate a probability.");
+ await page.locator("#runTextCompare").click();
+ assert.notEqual(await page.locator("#textCos").textContent(),"—","TF-IDF workbench should calculate similarity.");
+ await page.locator("#advanced-studios").scrollIntoViewIfNeeded();
+ assert.equal(await page.locator(".ijx").count(),1,"Advanced 2D/3D studio should mount.");
+ await page.locator(".ijx-fold > summary").click();
+ await page.locator('.ijx-tabs [role="tab"]').nth(1).click();
+ assert.match(await page.locator(".ijx-blurb").textContent(),/hill climbing|simulated annealing/i);
+ assert.equal(errors.length,0,"Browser runtime errors, including Cognivara: "+errors.join("; "));
+ console.log("Smoke tests passed: portfolio, demos, CV, accessibility, mobile widths and Cognivara course, minimax, neuron, TF-IDF and advanced studios.");
 }finally{await browser.close()}
