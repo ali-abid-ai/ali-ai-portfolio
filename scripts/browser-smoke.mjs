@@ -105,7 +105,7 @@ try{
  await nnPage.locator("#nnTrain").click();
  const finalNeuralLoss=Number(await nnPage.locator("#nnCurrentLoss").textContent());
  assert.ok(finalNeuralLoss<initialNeuralLoss,"Neural network training should reduce binary cross-entropy loss.");
- assert.ok(Number(await nnPage.locator("#nnAccuracy").textContent().replace("%",""))>=75,"Neural network should learn most XOR training examples.");
+ assert.ok(Number((await nnPage.locator("#nnAccuracy").textContent()).replace("%",""))>=75,"Neural network should learn most XOR training examples.");
  assert.equal(await nnPage.locator("#nnEpochDone").textContent(),"1500","Neural training should report the actual completed epoch count.");
  await nnPage.close();
 
