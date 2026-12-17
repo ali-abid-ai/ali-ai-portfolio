@@ -63,7 +63,7 @@ require(cognivara.includes('id="dashPercent"')&&cognivara.includes('id="continue
 require(cognivara.includes('id="neural-training"')&&cognivara.includes('id="nnSurface"')&&cognivara.includes('id="nnLoss"'),"Cognivara must include the interactive multilayer neural-network training lab.");
 require(fs.existsSync("cognivara/neural-lab.js"),"Cognivara neural-network trainer source must exist.");
 require(cognivara.includes("moduleObjectives")&&cognivara.includes("moduleExplanations"),"All AI lessons must provide learning outcomes and explanatory feedback.");
-require(cognivara.includes("official BZU webpages")&&cognivara.includes("newsID=1521")&&cognivara.includes("studentportal.php")&&cognivara.includes("academic-calendar.php"),"CampusCompass must cite its official BZU public-source snapshot.");
+require(cognivara.includes("public BZU webpages")&&cognivara.includes("newsID=1521")&&cognivara.includes("studentportal.php")&&cognivara.includes("academic-calendar.php"),"CampusCompass must cite its official BZU public-source snapshot.");
 require(cognivara.includes("I cannot verify this from the indexed BZU sources")&&cognivara.includes("No live LLM is connected"),"CampusCompass must abstain when evidence is insufficient and disclose its limitations.");
 require(pythonWorker.includes("loadPyodide")&&pythonWorker.includes("runPythonAsync"),"Python worker must load and execute the Pyodide runtime.");
 require(cognivara.includes('id="pythonCode"')&&cognivara.includes('id="loadPython"')&&cognivara.includes("python-runner-worker.js"),"Cognivara must provide a browser Python practice studio.");
