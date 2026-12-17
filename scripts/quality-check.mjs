@@ -59,7 +59,7 @@ require(readme.includes("curated static repository links")&&!readme.includes("Gi
 require(sitemap.includes("<lastmod>2026-12-17</lastmod>"),"Sitemap last-modified dates must reflect this content update.");
 require(readme.includes("https://ali-abid-ai.github.io/ali-ai-portfolio/cognivara/")&&sitemap.includes("<loc>https://ali-abid-ai.github.io/ali-ai-portfolio/cognivara/</loc>"),"Cognivara live URL must be documented in the README and sitemap.");
 require(cognivara.includes('id="applied-labs"')&&cognivara.includes('id="advanced-studios"')&&cognivara.includes("12 modules"),"Cognivara must retain its applied lab, advanced studio and expanded 12-module curriculum.");
-require(appliedLabs.includes("function minimax")&&appliedLabs.includes("function renderNeuron")&&appliedLabs.includes("function compareDocuments"),"Cognivara applied labs must implement minimax, a neuron forward pass and TF-IDF comparison.");
+require(appliedLabs.includes("function minimax")&&appliedLabs.includes("function renderNeuron")&&appliedLabs.includes("function compareDocuments")&&appliedLabs.includes("function solveCsp"),"Cognivara applied labs must implement minimax, a neuron forward pass, TF-IDF comparison and a CSP solver.");
 require(cognivara.includes('src="applied-labs.js"'),"Cognivara must load its dedicated applied-labs interaction script.");
 
 if(errors.length){console.error("Portfolio quality checks FAILED:");errors.forEach(e=>console.error(" - "+e));process.exit(1)}
