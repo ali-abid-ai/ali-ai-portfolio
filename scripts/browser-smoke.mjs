@@ -147,5 +147,5 @@ try{
  await page.locator('.ijx-tabs [role="tab"]').nth(1).click();
  assert.match(await page.locator(".ijx-blurb").textContent(),/hill climbing|simulated annealing/i);
  assert.equal(errors.length,0,"Browser runtime errors, including Cognivara: "+errors.join("; "));
- console.log("Smoke tests passed: portfolio, demos, CV, accessibility, mobile widths and Cognivara course, minimax, neuron, TF-IDF and advanced studios.");
+ console.log("Smoke tests passed: portfolio, demos, CV, accessibility, mobile widths, Cognivara lessons, search algorithms, Minimax, TF-IDF, CSP, neural training, source-grounded CampusCompass, Pyodide execution and advanced studios.");
 }finally{await browser.close()}
