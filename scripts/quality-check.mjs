@@ -58,6 +58,10 @@ require(!/ai\.studio\/apps\//i.test(llms)&&!/current stage|third semester|3rd se
 require(readme.includes("curated static repository links")&&!readme.includes("GitHub repository details are loaded only when the evidence panel approaches the viewport"),"README must accurately describe the static GitHub workbench.");
 require(sitemap.includes("<lastmod>2026-12-17</lastmod>"),"Sitemap last-modified dates must reflect this content update.");
 require(readme.includes("https://ali-abid-ai.github.io/ali-ai-portfolio/cognivara/")&&sitemap.includes("<loc>https://ali-abid-ai.github.io/ali-ai-portfolio/cognivara/</loc>"),"Cognivara live URL must be documented in the README and sitemap.");
+require(cognivara.includes('id="dashPercent"')&&cognivara.includes('id="continueLearning"')&&cognivara.includes("dashRemaining"),"Cognivara must provide a live learning progress dashboard.");
+require(cognivara.includes('id="pythonCode"')&&cognivara.includes('id="loadPython"')&&cognivara.includes("python-runner-worker.js"),"Cognivara must provide a browser Python practice studio.");
+require(cognivara.includes('option value="dfs"')&&cognivara.includes('option value="ucs"')&&cognivara.includes("routeTerrain"),"Cognivara route explorer must include DFS, UCS and weighted terrain.");
+require(cognivara.includes("modules.length-1,i+1")&&!cognivara.includes("Math.min(8,i+1)"),"Cognivara module navigation must support all twelve modules.");
 require(cognivara.includes('id="applied-labs"')&&cognivara.includes('id="advanced-studios"')&&cognivara.includes("12 modules"),"Cognivara must retain its applied lab, advanced studio and expanded 12-module curriculum.");
 require(appliedLabs.includes("function minimax")&&appliedLabs.includes("function renderNeuron")&&appliedLabs.includes("function compareDocuments")&&appliedLabs.includes("function solveCsp"),"Cognivara applied labs must implement minimax, a neuron forward pass, TF-IDF comparison and a CSP solver.");
 require(cognivara.includes('src="applied-labs.js"'),"Cognivara must load its dedicated applied-labs interaction script.");
