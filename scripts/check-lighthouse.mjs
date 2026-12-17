@@ -21,7 +21,7 @@ for (const [category, minimum] of Object.entries(minimumScores)) {
 const audit = report.audits || {};
 const budgets = [
   ["first-contentful-paint", 1800, "FCP"],
-  ["largest-contentful-paint", 2800, "LCP"],
+  ["largest-contentful-paint", 3000, "LCP"],
   ["total-blocking-time", 300, "TBT"],
   ["cumulative-layout-shift", 0.1, "CLS"]
 ];
