@@ -28,10 +28,10 @@ These are educational experiments on small, curated datasets—not production mo
 - **Interactive demos:** local browser prototypes for the bus and inventory workflows. They use sample data and do not connect to a production backend.
 
 ### Cognivara AI — Interactive Learning Studio
-A browser-based AI learning experience with nine course modules, quick knowledge checks, search and reasoning labs, model and language experiments, and advanced visual studios. Learning progress and notes are stored locally in the visitor's browser; the CampusCompass section is an illustrative concept demo, not a live university service.
+A browser-based AI learning experience with twelve course modules, quick knowledge checks, BFS/A* search, rule inference, classification thresholds, cosine similarity, a minimax/alpha-beta game tree, a configurable sigmoid neuron, TF-IDF document comparison, and advanced 2D/3D studios for MDP value iteration, simulated annealing and Bayesian reasoning. Learning progress and notes are stored locally in the visitor's browser; the CampusCompass section is an illustrative concept demo, not a live university service. The applied workbench runs locally in the browser and does not call a hosted AI model.
 
 - **Live website:** https://ali-abid-ai.github.io/ali-ai-portfolio/cognivara/
-- **Source:** [cognivara/index.html](cognivara/index.html)
+- **Source:** [cognivara/index.html](cognivara/index.html) · [applied-labs.js](cognivara/applied-labs.js)
 
 ## What the site includes
 
