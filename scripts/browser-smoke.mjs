@@ -100,7 +100,7 @@ try{
  await page.goto("http://127.0.0.1:4173/cognivara/",{waitUntil:"networkidle"});
  assert.match(await page.title(),/Cognivara AI/);
  assert.equal(await page.locator("#moduleNav button").count(),12,"Cognivara should expose twelve course modules.");
- await page.locator("#moduleSearch").fill("neural");
+ await page.locator("#moduleSearch").fill("deep learning");
  assert.equal(await page.locator("#moduleNav button:not([hidden])").count(),1,"Module search should find the neural-network lesson.");
  await page.locator("#moduleNav button:not([hidden])").click();
  await page.locator('#moduleOptions button[data-answer="0"]').click();
