@@ -123,6 +123,24 @@ try{
  assert.equal(await page.locator("#pythonCode").count(),1,"Python practice editor should render.");assert.equal(await page.locator("#loadPython").count(),1,"Python runtime loader should render.");assert.equal(await page.locator("#pythonRuntimeBadge").textContent(),"Runtime not loaded");
  assert.equal(await page.locator("#dashPercent").textContent(),"0%","Learning dashboard should start at zero on a fresh browser context.");assert.equal(await page.locator("#dashRemaining").textContent(),"12");
  await page.locator("#moduleSearch").fill("");await page.locator("#moduleNav button").last().click();assert.match(await page.locator("#lessonContent").textContent(),/Generative AI/,"The final curriculum module should be reachable.");assert.equal(await page.locator("#nextMod").isDisabled(),true,"The final module must not point beyond the course.");
+ await page.locator("#neural-training").scrollIntoViewIfNeeded();
+ const initialNeuralLoss=Number(await page.locator("#nnInitialLoss").textContent());
+ await page.locator("#nnEpochs").fill("1500");await page.locator("#nnRate").fill("0.6");await page.locator("#nnTrain").click();
+ const finalNeuralLoss=Number(await page.locator("#nnCurrentLoss").textContent());
+ assert.ok(finalNeuralLoss<initialNeuralLoss,"Neural network training should reduce binary cross-entropy loss.");
+ assert.ok(Number(await page.locator("#nnAccuracy").textContent().replace("%",""))>=75,"Neural network should learn most XOR training examples.");
+ assert.equal(await page.locator("#nnEpochDone").textContent(),"1501","Neural training should record sampled loss points and completion.");
+ await page.locator("#campusQuestion").fill("When is the Spring 2027 admission application deadline?");
+ await page.locator("#askCampus").click();assert.match(await page.locator("#campusAnswer").textContent(),/28 December 2026/,"CampusCompass should retrieve the dated official admissions fact.");
+ assert.match(await page.locator("#campusAnswer a").getAttribute("href"),/bzu\.edu\.pk\/news\.php\?newsID=1521/,"CampusCompass should cite the official BZU admission announcement.");
+ await page.locator("#campusQuestion").fill("What are today's library opening hours?");
+ await page.locator("#askCampus").click();assert.match(await page.locator("#campusAnswer").textContent(),/cannot verify/i,"CampusCompass must abstain on unsupported current opening hours.");
+ await page.locator("#loadPython").click();
+ await page.waitForFunction(()=>document.querySelector("#pythonRuntimeBadge")?.textContent.includes("Python 0.27.7 ready"),null,{timeout:90000});
+ await page.locator("#pythonCode").fill('print("Cognivara Python runtime works")');
+ await page.locator("#runPython").click();
+ await page.waitForFunction(()=>document.querySelector("#pythonOutput")?.textContent.includes("Cognivara Python runtime works"),null,{timeout:15000});
+
  await page.locator("#advanced-studios").scrollIntoViewIfNeeded();
  assert.equal(await page.locator(".ijx").count(),1,"Advanced 2D/3D studio should mount.");
  await page.locator(".ijx-fold > summary").click();
