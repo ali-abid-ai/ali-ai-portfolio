@@ -97,7 +97,7 @@ try{
  await page.locator("#menuToggle").click();assert.equal(await page.locator("#navLinks").evaluate(e=>e.classList.contains("open")),true);
  await page.locator('#navLinks a[href="#lab"]').click();assert.equal(await page.locator("#navLinks").evaluate(e=>e.classList.contains("open")),false);
  assert.equal(errors.length,0,"Browser runtime errors: "+errors.join("; "));
- await context.close();await browser.close();browser=await chromium.launch({headless:true,args:["--disable-dev-shm-usage","--enable-webgl","--ignore-gpu-blocklist","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});context=await browser.newContext({viewport:{width:1365,height:900}});page=await context.newPage();page.on("pageerror",e=>errors.push("Cognivara: "+e.message));page.on("crash",()=>errors.push("Cognivara page crashed"));await page.goto("http://127.0.0.1:4173/cognivara/",{waitUntil:"networkidle"});
+ await context.close();await browser.close();browser=await chromium.launch({headless:true,args:["--disable-dev-shm-usage","--disable-gpu","--disable-gpu-compositing"]});context=await browser.newContext({viewport:{width:1365,height:900}});page=await context.newPage();page.on("pageerror",e=>errors.push("Cognivara: "+e.message));page.on("crash",()=>errors.push("Cognivara page crashed"));browser.on("disconnected",()=>errors.push("Cognivara Chromium process disconnected"));await page.goto("http://127.0.0.1:4173/cognivara/",{waitUntil:"networkidle"});
  assert.match(await page.title(),/Cognivara AI/);
  assert.equal(await page.locator("#moduleNav button").count(),12,"Cognivara should expose twelve course modules.");
  await page.locator("#moduleSearch").fill("deep learning");
