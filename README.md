@@ -39,7 +39,7 @@ A browser-based AI learning experience with nine course modules, quick knowledge
 - Project filters and search, plus case-study dialogs explaining contribution, scope and limitations.
 - Browser-captured screenshots of the bus and inventory prototypes, and a six-screen ALI HUB gallery.
 - Interactive AI learning material: BFS/DFS graph exploration, a fundamentals quiz, a feature-space explorer and an illustrative model-evaluation workbench.
-- An ALI HUB architecture explorer and a curated workbench of **static, curated repository links**; it does not depend on unauthenticated GitHub API calls.
+- An ALI HUB architecture explorer and a curated workbench of **curated static repository links**; it does not depend on unauthenticated GitHub API calls.
 - Light/dark themes, four accent palettes, responsive navigation, keyboard support, visible focus states and reduced-motion handling.
 - A Portfolio Guide with curated fallback answers and optional Gemini-backed responses through a server-side Vercel endpoint. The public GitHub Pages site remains usable when that endpoint is unavailable.
 - A print-friendly CV, direct PDF download, contact card, custom 404 page, SEO metadata, structured profile data, sitemap, robots.txt and llms.txt.
