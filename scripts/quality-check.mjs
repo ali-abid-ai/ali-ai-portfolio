@@ -60,6 +60,11 @@ require(readme.includes("curated static repository links")&&!readme.includes("Gi
 require(sitemap.includes("<lastmod>2026-12-17</lastmod>"),"Sitemap last-modified dates must reflect this content update.");
 require(readme.includes("https://ali-abid-ai.github.io/ali-ai-portfolio/cognivara/")&&sitemap.includes("<loc>https://ali-abid-ai.github.io/ali-ai-portfolio/cognivara/</loc>"),"Cognivara live URL must be documented in the README and sitemap.");
 require(cognivara.includes('id="dashPercent"')&&cognivara.includes('id="continueLearning"')&&cognivara.includes("dashRemaining"),"Cognivara must provide a live learning progress dashboard.");
+require(cognivara.includes('id="neural-training"')&&cognivara.includes('id="nnSurface"')&&cognivara.includes('id="nnLoss"'),"Cognivara must include the interactive multilayer neural-network training lab.");
+require(fs.existsSync("cognivara/neural-lab.js"),"Cognivara neural-network trainer source must exist.");
+require(cognivara.includes("moduleObjectives")&&cognivara.includes("moduleExplanations"),"All AI lessons must provide learning outcomes and explanatory feedback.");
+require(cognivara.includes("official BZU webpages")&&cognivara.includes("newsID=1521")&&cognivara.includes("studentportal.php")&&cognivara.includes("academic-calendar.php"),"CampusCompass must cite its official BZU public-source snapshot.");
+require(cognivara.includes("I cannot verify this from the indexed BZU sources")&&cognivara.includes("No live LLM is connected"),"CampusCompass must abstain when evidence is insufficient and disclose its limitations.");
 require(pythonWorker.includes("loadPyodide")&&pythonWorker.includes("runPythonAsync"),"Python worker must load and execute the Pyodide runtime.");
 require(cognivara.includes('id="pythonCode"')&&cognivara.includes('id="loadPython"')&&cognivara.includes("python-runner-worker.js"),"Cognivara must provide a browser Python practice studio.");
 require(cognivara.includes('option value="dfs"')&&cognivara.includes('option value="ucs"')&&cognivara.includes("routeTerrain"),"Cognivara route explorer must include DFS, UCS and weighted terrain.");
