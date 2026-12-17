@@ -81,3 +81,8 @@ Open `index.html` directly, or use the VS Code Live Server extension.
 - **LinkedIn:** https://www.linkedin.com/in/muhammad-ali-abid-6b6bba379/
 - **Contact card:** `contact.vcf`
 - **Professional email:** available on request
+
+
+### Cognivara AI learning lab
+
+Cognivara includes a twelve-module AI curriculum, a browser-based Python practice studio powered by a separately loaded Pyodide WebAssembly worker, a progress dashboard saved locally in the browser, and interactive BFS, DFS, uniform-cost and A* search demonstrations over a weighted grid. The Python runtime is loaded on demand; the page does not send learner code to a Cognivara server.
