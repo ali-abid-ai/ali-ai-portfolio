@@ -125,11 +125,11 @@ try{
  await page.locator("#moduleSearch").fill("");await page.locator("#moduleNav button").last().click();assert.match(await page.locator("#lessonContent").textContent(),/Generative AI/,"The final curriculum module should be reachable.");assert.equal(await page.locator("#nextMod").isDisabled(),true,"The final module must not point beyond the course.");
  await page.locator("#neural-training").scrollIntoViewIfNeeded();
  const initialNeuralLoss=Number(await page.locator("#nnInitialLoss").textContent());
- await page.locator("#nnEpochs").fill("1500");await page.locator("#nnRate").fill("0.6");await page.locator("#nnTrain").click();
+ await page.locator("#nnEpochs").evaluate(el=>{el.value="1500";el.dispatchEvent(new Event("input",{bubbles:true}))});await page.locator("#nnRate").evaluate(el=>{el.value="0.6";el.dispatchEvent(new Event("input",{bubbles:true}))});await page.locator("#nnTrain").click();
  const finalNeuralLoss=Number(await page.locator("#nnCurrentLoss").textContent());
  assert.ok(finalNeuralLoss<initialNeuralLoss,"Neural network training should reduce binary cross-entropy loss.");
  assert.ok(Number(await page.locator("#nnAccuracy").textContent().replace("%",""))>=75,"Neural network should learn most XOR training examples.");
- assert.equal(await page.locator("#nnEpochDone").textContent(),"1501","Neural training should record sampled loss points and completion.");
+ assert.equal(await page.locator("#nnEpochDone").textContent(),"1500","Neural training should report the actual completed epoch count.");
  await page.locator("#campusQuestion").fill("When is the Spring 2027 admission application deadline?");
  await page.locator("#askCampus").click();assert.match(await page.locator("#campusAnswer").textContent(),/28 December 2026/,"CampusCompass should retrieve the dated official admissions fact.");
  assert.match(await page.locator("#campusAnswer a").getAttribute("href"),/bzu\.edu\.pk\/news\.php\?newsID=1521/,"CampusCompass should cite the official BZU admission announcement.");
