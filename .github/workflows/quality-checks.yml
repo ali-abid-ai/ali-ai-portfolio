@@ -28,6 +28,8 @@ jobs:
         run: node --check script.js
       - name: Check Cognivara applied lab syntax
         run: node --check cognivara/applied-labs.js
+      - name: Check Cognivara Python worker syntax
+        run: node --check cognivara/python-runner-worker.js
       - name: Check serverless API syntax
         run: node --check api/guide.js
       - name: Run AI Guide API smoke tests
