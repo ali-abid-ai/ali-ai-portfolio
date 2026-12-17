@@ -86,3 +86,8 @@ Open `index.html` directly, or use the VS Code Live Server extension.
 ### Cognivara AI learning lab
 
 Cognivara includes a twelve-module AI curriculum, a browser-based Python practice studio powered by a separately loaded Pyodide WebAssembly worker, a progress dashboard saved locally in the browser, and interactive BFS, DFS, uniform-cost and A* search demonstrations over a weighted grid. The Python runtime is loaded on demand; the page does not send learner code to a Cognivara server.
+
+
+### Cognivara AI: neural learning and source-grounded campus demo
+
+The curriculum now presents explicit learning outcomes for all twelve modules. A deterministic 2–4–1 sigmoid multilayer perceptron can be trained on a four-point XOR teaching dataset; its decision surface, binary cross-entropy loss, training accuracy and epoch count are visualised. This is an instructional training set only, not a benchmark or held-out evaluation. CampusCompass uses a small dated index of official public BZU webpages and extractive keyword retrieval with source links and abstention; it is not an official BZU service, live university feed, private student portal or connected generative model. The Python console runs Pyodide in a browser worker and is loaded on demand.
