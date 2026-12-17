@@ -54,7 +54,7 @@ require(llms.includes("Muhammad Ali Abid")&&llms.includes("Bahauddin Zakariya Un
 require(llms.includes("Iris Classifier")&&llms.includes("ALI HUB")&&llms.includes("Bus Reservation System")&&llms.includes("Inventory Management System"),"llms.txt must include the published featured projects.");
 require(!/ai\.studio\/apps\//i.test(llms)&&!/current stage|third semester|3rd semester/i.test(llms),"llms.txt must not expose the unpublished prototype or stale semester status.");
 require(readme.includes("curated static repository links")&&!readme.includes("GitHub repository details are loaded only when the evidence panel approaches the viewport"),"README must accurately describe the static GitHub workbench.");
-require(sitemap.includes("<lastmod>2026-12-13</lastmod>"),"Sitemap last-modified dates must reflect this content update.");
+require(sitemap.includes("<lastmod>2026-12-17</lastmod>"),"Sitemap last-modified dates must reflect this content update.");
 
 if(errors.length){console.error("Portfolio quality checks FAILED:");errors.forEach(e=>console.error(" - "+e));process.exit(1)}
 console.log("Portfolio quality checks passed: six selected project cards, truthful provenance, two ML projects, navigation, static repository links, core interactions, responsive/accessibility hooks and CV.");
