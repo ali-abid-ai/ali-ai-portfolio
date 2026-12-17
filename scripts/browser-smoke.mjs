@@ -117,6 +117,12 @@ try{
  await page.locator("#cspColors").selectOption("2");
  await page.locator("#solveCsp").click();
  assert.equal(await page.locator("#cspAssigned").textContent(),"0 / 7","Two-colour CSP should correctly report no solution for this graph.");
+ await page.locator("#searchMode").selectOption("bfs");await page.locator("#runRoute").click();const bfsCost=Number(await page.locator("#routeCost").textContent());assert.ok(bfsCost>0,"BFS should return a route and terrain cost.");
+ for(const algorithm of ["dfs","ucs","astar"]){await page.locator("#searchMode").selectOption(algorithm);await page.locator("#runRoute").click();assert.ok(Number(await page.locator("#routeSteps").textContent())>0,algorithm+" should find a route.");assert.ok(Number(await page.locator("#routeCost").textContent())>0,algorithm+" should report route cost.");}
+ await page.locator("#searchMode").selectOption("ucs");await page.locator("#runRoute").click();assert.ok(Number(await page.locator("#routeCost").textContent())<=bfsCost,"Uniform-cost search should not exceed BFS route cost on weighted terrain.");
+ assert.equal(await page.locator("#pythonCode").count(),1,"Python practice editor should render.");assert.equal(await page.locator("#loadPython").count(),1,"Python runtime loader should render.");assert.equal(await page.locator("#pythonRuntimeBadge").textContent(),"Runtime not loaded");
+ assert.equal(await page.locator("#dashPercent").textContent(),"0%","Learning dashboard should start at zero on a fresh browser context.");assert.equal(await page.locator("#dashRemaining").textContent(),"12");
+ await page.locator("#moduleNav button").last().click();assert.match(await page.locator("#lessonContent").textContent(),/Generative AI/,"The final curriculum module should be reachable.");assert.equal(await page.locator("#nextMod").isDisabled(),true,"The final module must not point beyond the course.");
  await page.locator("#advanced-studios").scrollIntoViewIfNeeded();
  assert.equal(await page.locator(".ijx").count(),1,"Advanced 2D/3D studio should mount.");
  await page.locator(".ijx-fold > summary").click();
