@@ -6,6 +6,8 @@ const cv=fs.readFileSync("cv.html","utf8");
 const llms=fs.readFileSync("llms.txt","utf8");
 const readme=fs.readFileSync("README.md","utf8");
 const sitemap=fs.readFileSync("sitemap.xml","utf8");
+const cognivara=fs.readFileSync("cognivara/index.html","utf8");
+const appliedLabs=fs.readFileSync("cognivara/applied-labs.js","utf8");
 const errors=[];
 const require=(ok,message)=>{if(!ok)errors.push(message)};
 require(html.includes("<title>Muhammad Ali Abid | AI Student & Builder</title>"),"Portfolio title and social identity must match.");
@@ -56,6 +58,9 @@ require(!/ai\.studio\/apps\//i.test(llms)&&!/current stage|third semester|3rd se
 require(readme.includes("curated static repository links")&&!readme.includes("GitHub repository details are loaded only when the evidence panel approaches the viewport"),"README must accurately describe the static GitHub workbench.");
 require(sitemap.includes("<lastmod>2026-12-17</lastmod>"),"Sitemap last-modified dates must reflect this content update.");
 require(readme.includes("https://ali-abid-ai.github.io/ali-ai-portfolio/cognivara/")&&sitemap.includes("<loc>https://ali-abid-ai.github.io/ali-ai-portfolio/cognivara/</loc>"),"Cognivara live URL must be documented in the README and sitemap.");
+require(cognivara.includes('id="applied-labs"')&&cognivara.includes('id="advanced-studios"')&&cognivara.includes("12 modules"),"Cognivara must retain its applied lab, advanced studio and expanded 12-module curriculum.");
+require(appliedLabs.includes("function minimax")&&appliedLabs.includes("function renderNeuron")&&appliedLabs.includes("function compareDocuments"),"Cognivara applied labs must implement minimax, a neuron forward pass and TF-IDF comparison.");
+require(cognivara.includes('src="applied-labs.js"'),"Cognivara must load its dedicated applied-labs interaction script.");
 
 if(errors.length){console.error("Portfolio quality checks FAILED:");errors.forEach(e=>console.error(" - "+e));process.exit(1)}
 console.log("Portfolio quality checks passed: six selected project cards, truthful provenance, two ML projects, navigation, static repository links, core interactions, responsive/accessibility hooks and CV.");
