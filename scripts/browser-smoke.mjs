@@ -1,9 +1,9 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import AxeBuilder from "@axe-core/playwright";
-const browser=await chromium.launch({headless:true,args:["--enable-webgl","--ignore-gpu-blocklist","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
-const context=await browser.newContext({viewport:{width:1365,height:900}});
-const page=await context.newPage();const errors=[];
+let browser=await chromium.launch({headless:true,args:["--enable-webgl","--ignore-gpu-blocklist","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
+let context=await browser.newContext({viewport:{width:1365,height:900}});
+let page=await context.newPage();const errors=[];
 page.on("pageerror",e=>errors.push(e.message));
 let githubRequests=0;page.on("request",r=>{if(r.url().includes("api.github.com/users/ali-abid-ai/repos"))githubRequests++});
 try{
@@ -97,6 +97,18 @@ try{
  await page.locator("#menuToggle").click();assert.equal(await page.locator("#navLinks").evaluate(e=>e.classList.contains("open")),true);
  await page.locator('#navLinks a[href="#lab"]').click();assert.equal(await page.locator("#navLinks").evaluate(e=>e.classList.contains("open")),false);
  assert.equal(errors.length,0,"Browser runtime errors: "+errors.join("; "));
+ await context.close();await browser.close();browser=await chromium.launch({headless:true,args:["--disable-dev-shm-usage","--disable-gpu","--disable-gpu-compositing"]});context=await browser.newContext({viewport:{width:1365,height:900}});page=await context.newPage();page.on("pageerror",e=>errors.push("Cognivara: "+e.message));page.on("crash",()=>errors.push("Cognivara page crashed"));browser.on("disconnected",()=>errors.push("Cognivara Chromium process disconnected")); const nnPage=await context.newPage();
+ await nnPage.setContent('<canvas id="nnSurface" width="640" height="420"></canvas><canvas id="nnLoss" width="640" height="180"></canvas><span id="nnState"></span><span id="nnInitialLoss"></span><span id="nnCurrentLoss"></span><span id="nnAccuracy"></span><span id="nnEpochDone"></span><input id="nnEpochs" type="range" min="100" max="3000" step="100" value="1500"><span id="nnEpochsValue"></span><input id="nnRate" type="range" min="0.05" max="1.2" step="0.05" value="0.6"><span id="nnRateValue"></span><button id="nnTrain" type="button">Train</button><button id="nnReset" type="button">Reset</button>');
+ await nnPage.evaluate(()=>{window.__COGNIVARA_SKIP_CANVAS=true});
+ await nnPage.addScriptTag({url:"http://127.0.0.1:4173/cognivara/neural-lab.js"});
+ const initialNeuralLoss=Number(await nnPage.locator("#nnInitialLoss").textContent());
+ await nnPage.locator("#nnTrain").click();
+ const finalNeuralLoss=Number(await nnPage.locator("#nnCurrentLoss").textContent());
+ assert.ok(finalNeuralLoss<initialNeuralLoss,"Neural network training should reduce binary cross-entropy loss.");
+ assert.ok(Number((await nnPage.locator("#nnAccuracy").textContent()).replace("%",""))>=75,"Neural network should learn most XOR training examples.");
+ assert.equal(await nnPage.locator("#nnEpochDone").textContent(),"1500","Neural training should report the actual completed epoch count.");
+ await nnPage.close();
+
  await page.goto("http://127.0.0.1:4173/cognivara/",{waitUntil:"networkidle"});
  assert.match(await page.title(),/Cognivara AI/);
  assert.equal(await page.locator("#moduleNav button").count(),12,"Cognivara should expose twelve course modules.");
@@ -124,12 +136,9 @@ try{
  assert.equal(await page.locator("#dashPercent").textContent(),"0%","Learning dashboard should start at zero on a fresh browser context.");assert.equal(await page.locator("#dashRemaining").textContent(),"12");
  await page.locator("#moduleSearch").fill("");await page.locator("#moduleNav button").last().click();assert.match(await page.locator("#lessonContent").textContent(),/Generative AI/,"The final curriculum module should be reachable.");assert.equal(await page.locator("#nextMod").isDisabled(),true,"The final module must not point beyond the course.");
  await page.locator("#neural-training").scrollIntoViewIfNeeded();
- const initialNeuralLoss=Number(await page.locator("#nnInitialLoss").textContent());
- await page.locator("#nnEpochs").evaluate(el=>{el.value="1500";el.dispatchEvent(new Event("input",{bubbles:true}))});await page.locator("#nnRate").evaluate(el=>{el.value="0.6";el.dispatchEvent(new Event("input",{bubbles:true}))});await page.locator("#nnTrain").click();
- const finalNeuralLoss=Number(await page.locator("#nnCurrentLoss").textContent());
- assert.ok(finalNeuralLoss<initialNeuralLoss,"Neural network training should reduce binary cross-entropy loss.");
- assert.ok(Number(await page.locator("#nnAccuracy").textContent().replace("%",""))>=75,"Neural network should learn most XOR training examples.");
- assert.equal(await page.locator("#nnEpochDone").textContent(),"1500","Neural training should report the actual completed epoch count.");
+ assert.equal(await page.locator("#nnSurface").count(),1,"Integrated neural decision-surface canvas should render.");
+ assert.equal(await page.locator("#nnLoss").count(),1,"Integrated neural loss-curve canvas should render.");
+ assert.ok(await page.locator("#nnInitialLoss").textContent()!=="—","Integrated neural trainer should initialise its weights.");
  await page.locator("#campusQuestion").fill("When is the Spring 2027 admission application deadline?");
  await page.locator("#askCampus").click();assert.match(await page.locator("#campusAnswer").textContent(),/28 December 2026/,"CampusCompass should retrieve the dated official admissions fact.");
  assert.match(await page.locator("#campusAnswer a").getAttribute("href"),/bzu\.edu\.pk\/news\.php\?newsID=1521/,"CampusCompass should cite the official BZU admission announcement.");

@@ -66,6 +66,7 @@ jobs:
         timeout-minutes: 4
         run: mkdir -p artifacts && node scripts/browser-smoke.mjs
       - name: Publish verified project prototype screenshots
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           mkdir -p assets/project-evidence
           cp artifacts/bus-reservation-demo.png assets/project-evidence/
