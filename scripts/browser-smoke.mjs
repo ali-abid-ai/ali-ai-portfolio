@@ -129,6 +129,7 @@ try{
  assert.ok(await page.locator("#nnInitialLoss").textContent()!=="—","Integrated neural trainer should initialise its weights.");
  const nnPage=await context.newPage();
  await nnPage.setContent('<canvas id="nnSurface" width="640" height="420"></canvas><canvas id="nnLoss" width="640" height="180"></canvas><span id="nnState"></span><span id="nnInitialLoss"></span><span id="nnCurrentLoss"></span><span id="nnAccuracy"></span><span id="nnEpochDone"></span><input id="nnEpochs" type="range" min="100" max="3000" step="100" value="1500"><span id="nnEpochsValue"></span><input id="nnRate" type="range" min="0.05" max="1.2" step="0.05" value="0.6"><span id="nnRateValue"></span><button id="nnTrain" type="button">Train</button><button id="nnReset" type="button">Reset</button>');
+ await nnPage.evaluate(()=>{window.__COGNIVARA_SKIP_CANVAS=true});
  await nnPage.addScriptTag({url:"http://127.0.0.1:4173/cognivara/neural-lab.js"});
  const initialNeuralLoss=Number(await nnPage.locator("#nnInitialLoss").textContent());
  await nnPage.locator("#nnTrain").click();
