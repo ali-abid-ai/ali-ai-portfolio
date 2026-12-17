@@ -8,6 +8,7 @@ const readme=fs.readFileSync("README.md","utf8");
 const sitemap=fs.readFileSync("sitemap.xml","utf8");
 const cognivara=fs.readFileSync("cognivara/index.html","utf8");
 const appliedLabs=fs.readFileSync("cognivara/applied-labs.js","utf8");
+const pythonWorker=fs.readFileSync("cognivara/python-runner-worker.js","utf8");
 const errors=[];
 const require=(ok,message)=>{if(!ok)errors.push(message)};
 require(html.includes("<title>Muhammad Ali Abid | AI Student & Builder</title>"),"Portfolio title and social identity must match.");
@@ -59,6 +60,7 @@ require(readme.includes("curated static repository links")&&!readme.includes("Gi
 require(sitemap.includes("<lastmod>2026-12-17</lastmod>"),"Sitemap last-modified dates must reflect this content update.");
 require(readme.includes("https://ali-abid-ai.github.io/ali-ai-portfolio/cognivara/")&&sitemap.includes("<loc>https://ali-abid-ai.github.io/ali-ai-portfolio/cognivara/</loc>"),"Cognivara live URL must be documented in the README and sitemap.");
 require(cognivara.includes('id="dashPercent"')&&cognivara.includes('id="continueLearning"')&&cognivara.includes("dashRemaining"),"Cognivara must provide a live learning progress dashboard.");
+require(pythonWorker.includes("loadPyodide")&&pythonWorker.includes("runPythonAsync"),"Python worker must load and execute the Pyodide runtime.");
 require(cognivara.includes('id="pythonCode"')&&cognivara.includes('id="loadPython"')&&cognivara.includes("python-runner-worker.js"),"Cognivara must provide a browser Python practice studio.");
 require(cognivara.includes('option value="dfs"')&&cognivara.includes('option value="ucs"')&&cognivara.includes("routeTerrain"),"Cognivara route explorer must include DFS, UCS and weighted terrain.");
 require(cognivara.includes("modules.length-1,i+1")&&!cognivara.includes("Math.min(8,i+1)"),"Cognivara module navigation must support all twelve modules.");
