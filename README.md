@@ -27,6 +27,12 @@ These are educational experiments on small, curated datasets—not production mo
 - **C++ Programming:** topic-wise practice and coursework — https://github.com/ali-abid-ai/cpp-programming
 - **Interactive demos:** local browser prototypes for the bus and inventory workflows. They use sample data and do not connect to a production backend.
 
+### Cognivara AI — Interactive Learning Studio
+A browser-based AI learning experience with nine course modules, quick knowledge checks, search and reasoning labs, model and language experiments, and advanced visual studios. Learning progress and notes are stored locally in the visitor's browser; the CampusCompass section is an illustrative concept demo, not a live university service.
+
+- **Live website:** https://ali-abid-ai.github.io/ali-ai-portfolio/cognivara/
+- **Source:** [cognivara/index.html](cognivara/index.html)
+
 ## What the site includes
 
 - A reviewer-first layout that puts selected projects, AI Lab, skills, background, CV and contact information up front.
