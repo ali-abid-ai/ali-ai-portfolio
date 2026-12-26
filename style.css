@@ -702,9 +702,11 @@ body.dark .footer-build{color:#a3ada2}
 
 
 /* Explicit navigation contrast in dark mode */
-body.dark .nav-links a{color:#a3ada2!important}
+body.dark .nav-links a{color:#d2dced!important}
+body.dark .nav-more>summary{color:#d2dced!important}
 body.dark .nav-links a:hover,
-body.dark .nav-links a.active{color:#c4d0ff!important}
+body.dark .nav-links a.active,
+body.dark .nav-more>summary:hover{color:#ffffff!important}
 body.dark .focus-primary,
 body.dark .focus-primary h3{color:#f0f1e9}
 body.dark .focus-primary .focus-index,
