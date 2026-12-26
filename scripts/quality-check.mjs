@@ -14,7 +14,7 @@ const require=(ok,message)=>{if(!ok)errors.push(message)};
 require(html.includes("<title>Muhammad Ali Abid | AI Student & Builder</title>"),"Portfolio title and social identity must match.");
 require(html.includes('og:title" content="Muhammad Ali Abid | AI Student & Builder"'),"Open Graph title must match the page title.");
 require(html.includes('id="work"')&&html.includes('id="about"')&&html.includes('id="contact"'),"Core portfolio sections are required.");
-require((html.match(/class="project-card/g)||[]).length===7,"Selected work should contain six project cards.");
+require((html.match(/class="project-card/g)||[]).length===8,"Selected work should contain eight project cards.");
 require(!html.includes("ai.studio/apps/")&&!js.includes("ai.studio/apps/"),"Unpublished third-party BZU prototype must not be linked.");
 require(html.includes("not the original coursework submission"),"Coursework implementation provenance must be explicit.");
 require(html.includes("Curated list · public repository links."),"GitHub workbench must use curated static repository links.");
@@ -34,6 +34,7 @@ require(!js.includes("scheduleFeatureWebGL();"),"Heavy WebGL initialization shou
 require(html.includes('id="readiness" hidden')&&html.includes('id="project-builder" hidden')&&html.includes('id="learning" hidden')&&html.includes('id="guide" hidden'),"Generic visitor tools should remain out of the main portfolio flow.");
 require(html.includes('href="cv.html"')&&cv.includes("Relevant Coursework"),"CV link and relevant coursework should be present.");
 require(html.includes("Iris Classifier")&&html.includes("92.1%")&&cv.includes("Iris Classifier"),"A real, evidenced Iris machine-learning project must be featured.");
+require(html.includes("Handwritten Digits Classifier")&&cv.includes("Handwritten Digits Classifier")&&llms.includes("Handwritten Digits Classifier")&&fs.existsSync("ml-projects/digits-classifier/train.py"),"The multi-class handwritten-digits ML project must be present in the portfolio, CV, llms.txt and source tree.");
 require(html.includes("Wine Dataset Classifier")&&cv.includes("Wine Dataset Classifier")&&llms.includes("Wine Dataset Classifier"),"The second reproducible ML project must be consistently listed in the portfolio, CV, and llms.txt.");
 require(cv.includes("Python")&&cv.includes("scikit-learn")&&cv.includes("stratified five-fold cross-validation"),"CV must reflect the documented Python ML work.");
 require(cv.includes('href="cv.pdf"')&&html.includes('href="cv.pdf"'),"A direct CV PDF download must be linked.");
