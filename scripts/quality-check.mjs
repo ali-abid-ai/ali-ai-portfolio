@@ -17,7 +17,7 @@ require(html.includes('id="work"')&&html.includes('id="about"')&&html.includes('
 require((html.match(/class="project-card/g)||[]).length===7,"Selected work should contain six project cards.");
 require(!html.includes("ai.studio/apps/")&&!js.includes("ai.studio/apps/"),"Unpublished third-party BZU prototype must not be linked.");
 require(html.includes("not the original coursework submission"),"Coursework implementation provenance must be explicit.");
-require(html.includes("Static list · verified public repository links."),"GitHub workbench must use static repository links.");
+require(html.includes("Curated list · public repository links."),"GitHub workbench must use curated static repository links.");
 require(!js.includes("api.github.com/users/ali-abid-ai/repos"),"Portfolio must not depend on unauthenticated GitHub API calls.");
 require(!js.includes("loads recent public repositories from my GitHub profile"),"Portfolio guide must not describe the static repository list as live.");
 require((html.match(/class="contact-actions">([\s\S]*?)<\/div>/)?.[1].match(/class="btn/g)||[]).length===3,"Contact area should contain only three primary actions.");
@@ -41,10 +41,10 @@ require(!cv.includes("raoa99075@gmail.com")&&!html.includes("raoa99075@gmail.com
 require(html.includes("2025–2029")&&!html.includes("3RD SEMESTER")&&!cv.includes("3rd semester"),"Portfolio should avoid a semester-specific status.");
 require(html.includes("React · Vite · Supabase")||html.includes("React · Vite · Supabase · Git"),"Toolkit should reflect the published ALI HUB stack.");
 require(css.includes("@media")&&css.includes(":focus-visible"),"Responsive layout and visible keyboard focus styles are required.");
-require(css.includes("#projectsGrid .project-card.featured{grid-template-columns:minmax(0,1fr)!important}")&&css.includes("#projectsGrid .hub-screenshot-gallery{grid-template-columns:repeat(3,minmax(0,1fr))"),"ALI HUB screenshots must use a readable full-width three-column desktop gallery.");
+require(css.includes("#projectsGrid .project-card.featured{grid-template-columns:minmax(0,1fr)!important}")&&css.includes("#projectsGrid .hub-screenshot-gallery{grid-template-columns:repeat(4,minmax(0,1fr))"),"ALI HUB screenshots must use a readable full-width three-column desktop gallery.");
 require((html.match(/class="hub-screenshot-gallery"/g)||[]).length===1,"ALI HUB gallery must appear once.");
-const hubGalleryMarkup=html.match(/<div class="hub-screenshot-gallery"[\\s\\S]*?<\\/div>/)?.[0]||"";
-const hubGalleryAssets=[...hubGalleryMarkup.matchAll(/src="(assets\\/alihub-[^"]+\\.webp)"/g)].map(m=>m[1]);
+const hubGalleryMarkup=html.split('class="hub-screenshot-gallery"')[1]?.split("</div>")[0]||"";
+const hubGalleryAssets=[...hubGalleryMarkup.matchAll(/src="(assets\/alihub-[^"]+\.webp)"/g)].map(m=>m[1]);
 require(hubGalleryAssets.length===4,"ALI HUB gallery must show exactly four selected screenshots.");
 for(const asset of ["assets/alihub-dashboard.webp","assets/alihub-quick-access.webp","assets/alihub-learning-space.webp","assets/alihub-sidebar-tools.webp"]){require(fs.existsSync(asset),`Selected ALI HUB screenshot asset must exist: ${asset}`);require(hubGalleryAssets.includes(asset),`Selected ALI HUB screenshot must appear in the gallery: ${asset}`);}
 require(html.includes('href="ali-hub-demo/"')&&fs.existsSync("ali-hub-demo/index.html"),"No-login synthetic ALI HUB reviewer demo must be published.");
@@ -67,7 +67,7 @@ require(newTabLinks.every(tag=>/\brel=["'][^"']*noopener[^"']*["']/.test(tag)),"
 require(llms.includes("Muhammad Ali Abid")&&llms.includes("Bahauddin Zakariya University"),"llms.txt must identify the portfolio owner and university.");
 require(llms.includes("Iris Classifier")&&llms.includes("ALI HUB")&&llms.includes("Bus Reservation System")&&llms.includes("Inventory Management System"),"llms.txt must include the published featured projects.");
 require(!/ai\.studio\/apps\//i.test(llms)&&!/current stage|third semester|3rd semester/i.test(llms),"llms.txt must not expose the unpublished prototype or stale semester status.");
-require(readme.includes("curated static repository links")&&!readme.includes("GitHub repository details are loaded only when the evidence panel approaches the viewport"),"README must accurately describe the static GitHub workbench.");
+require(readme.includes("curated, static list of public GitHub repository links")&&!readme.includes("GitHub repository details are loaded only when the evidence panel approaches the viewport"),"README must accurately describe the static GitHub workbench.");
 require(sitemap.includes("<lastmod>2026-12-26</lastmod>"),"Sitemap last-modified dates must reflect this content update.");
 require(readme.includes("https://ali-abid-ai.github.io/ali-ai-portfolio/cognivara/")&&sitemap.includes("<loc>https://ali-abid-ai.github.io/ali-ai-portfolio/cognivara/</loc>"),"Cognivara live URL must be documented in the README and sitemap.");
 require(cognivara.includes('id="dashPercent"')&&cognivara.includes('id="continueLearning"')&&cognivara.includes("dashRemaining"),"Cognivara must provide a live learning progress dashboard.");
