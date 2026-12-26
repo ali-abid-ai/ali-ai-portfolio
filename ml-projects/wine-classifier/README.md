@@ -17,6 +17,7 @@ Can three common classifiers distinguish the dataset's three wine cultivars from
 4. Select the model with the highest mean cross-validation accuracy.
 5. Refit that model on the full training split and evaluate once on the untouched test split.
 6. Report test accuracy, macro F1, confusion matrix, and per-class precision/recall/F1.
+7. Run 20-repeat permutation feature importance on the untouched test set and rank the 13 measurements by their mean accuracy decrease. This is an interpretation aid, not causal evidence.
 
 ## Reproducibility
 ```bash
@@ -28,7 +29,7 @@ python train.py
 python -m pytest -q
 ```
 
-The program prints the selected model and measured metrics when run. No score is hard-coded into the project description.
+The program prints the selected model and measured metrics when run, plus a ranked permutation-importance table for the held-out set. No score or feature ranking is hard-coded into the project description.
 
 ## Limitations
 This is an educational benchmark using a small, curated dataset. Cross-validation and held-out metrics are dataset-specific, and do not establish real-world or production performance.
