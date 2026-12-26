@@ -16,6 +16,12 @@ A developing workspace for study resources, documents, assignments, quizzes, tas
 - **Live product:** https://ali-hub-six.vercel.app/
 - **Source:** https://github.com/ali-abid-ai/ali-hub
 
+### Cognivara AI — Interactive Learning Studio
+A standalone twelve-module AI learning experience with interactive graph search, applied labs, a browser-based Python workspace, an instructional XOR neural-network trainer, and advanced reasoning studios. CampusCompass is an extractive demo over a dated snapshot of public BZU webpages; it is not an official service or live university feed.
+
+- **Live studio:** https://ali-abid-ai.github.io/ali-ai-portfolio/cognivara/
+- **Source and labs:** https://github.com/ali-abid-ai/ali-ai-portfolio/tree/main/cognivara
+
 ### Machine-learning experiments
 - **Wine Dataset Classifier:** compares Logistic Regression, Random Forest and SVC with stratified five-fold cross-validation, followed by one held-out test evaluation. Includes macro F1, a confusion matrix and automated tests. See [source and report](ml-projects/wine-classifier/).
 - **Iris Classifier:** a reproducible scikit-learn pipeline with stratified hold-out evaluation, a confusion matrix and per-class metrics. See [source and report](ml-projects/iris-classifier/).
