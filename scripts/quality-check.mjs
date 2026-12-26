@@ -19,6 +19,7 @@ require(!html.includes("ai.studio/apps/")&&!js.includes("ai.studio/apps/"),"Unpu
 require(html.includes("not the original coursework submission"),"Coursework implementation provenance must be explicit.");
 require(html.includes("Static list · verified public repository links."),"GitHub workbench must use static repository links.");
 require(!js.includes("api.github.com/users/ali-abid-ai/repos"),"Portfolio must not depend on unauthenticated GitHub API calls.");
+require(!js.includes("loads recent public repositories from my GitHub profile"),"Portfolio guide must not describe the static repository list as live.");
 require((html.match(/class="contact-actions">([\s\S]*?)<\/div>/)?.[1].match(/class="btn/g)||[]).length===3,"Contact area should contain only three primary actions.");
 require(html.includes('id="themeToggle"')&&js.includes("function themeUpdate()"),"Theme toggle must remain functional.");
 require(html.includes("projectModal")&&html.includes('data-project="hub"'),"Project case studies must remain available.");
@@ -41,9 +42,15 @@ require(html.includes("2025–2029")&&!html.includes("3RD SEMESTER")&&!cv.includ
 require(html.includes("React · Vite · Supabase")||html.includes("React · Vite · Supabase · Git"),"Toolkit should reflect the published ALI HUB stack.");
 require(css.includes("@media")&&css.includes(":focus-visible"),"Responsive layout and visible keyboard focus styles are required.");
 require(css.includes("#projectsGrid .project-card.featured{grid-template-columns:minmax(0,1fr)!important}")&&css.includes("#projectsGrid .hub-screenshot-gallery{grid-template-columns:repeat(3,minmax(0,1fr))"),"ALI HUB screenshots must use a readable full-width three-column desktop gallery.");
-require(html.includes("assets/alihub-login.webp")&&html.includes("Mobile sign-in"),"Verified ALI HUB mobile login screenshot must be present in the project gallery.");
-require(fs.existsSync("assets/alihub-login.webp"),"ALI HUB mobile login screenshot asset must exist.");
-for(const asset of ["assets/alihub-dashboard.webp","assets/alihub-quick-access.webp","assets/alihub-learning-space.webp","assets/alihub-sidebar-workspace.webp","assets/alihub-sidebar-tools.webp"]){require(fs.existsSync(asset),`ALI HUB screenshot asset must exist: ${asset}`);require(html.includes(asset),`ALI HUB screenshot must be referenced in the gallery: ${asset}`);}
+require((html.match(/class="hub-screenshot-gallery"/g)||[]).length===1,"ALI HUB gallery must appear once.");
+const hubGalleryMarkup=html.match(/<div class="hub-screenshot-gallery"[\\s\\S]*?<\\/div>/)?.[0]||"";
+const hubGalleryAssets=[...hubGalleryMarkup.matchAll(/src="(assets\\/alihub-[^"]+\\.webp)"/g)].map(m=>m[1]);
+require(hubGalleryAssets.length===4,"ALI HUB gallery must show exactly four selected screenshots.");
+for(const asset of ["assets/alihub-dashboard.webp","assets/alihub-quick-access.webp","assets/alihub-learning-space.webp","assets/alihub-sidebar-tools.webp"]){require(fs.existsSync(asset),`Selected ALI HUB screenshot asset must exist: ${asset}`);require(hubGalleryAssets.includes(asset),`Selected ALI HUB screenshot must appear in the gallery: ${asset}`);}
+require(html.includes('href="ali-hub-demo/"')&&fs.existsSync("ali-hub-demo/index.html"),"No-login synthetic ALI HUB reviewer demo must be published.");
+require(html.includes("Curated list · public repository links.")&&!html.includes("Recent public repositories from my GitHub account, loaded directly from GitHub"),"GitHub repository panel must describe its curated static content truthfully.");
+require(html.includes("CSS-based, perspective feature-space illustration")&&!html.includes("WebGL-rendered 3D feature plot"),"Feature-space visualisation must describe the actual CSS implementation.");
+require(html.includes("05 / COURSE PROJECT")&&html.includes("06 / COURSE PROJECT")&&html.includes("04 / LEARNING REPOSITORY"),"Project visual numbering must follow card order.");
 
 const allMarkup=html+"\n"+cv;
 const ids=[...allMarkup.matchAll(/\bid=["']([^"']+)["']/g)].map(match=>match[1]);
