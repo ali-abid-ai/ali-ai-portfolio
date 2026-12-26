@@ -24,6 +24,7 @@ A standalone twelve-module AI learning experience with interactive graph search,
 - **Source and labs:** https://github.com/ali-abid-ai/ali-ai-portfolio/tree/main/cognivara
 
 ### Machine-learning experiments
+- **Handwritten Digits Classifier:** compares Logistic Regression, Random Forest and RBF SVC on 1,797 8×8 digit samples with 64 features and 10 classes. Stratified five-fold CV selects the model; held-out accuracy is 98.1% and macro F1 is 0.9805 on 360 samples. Includes a 10×10 confusion matrix, per-class report and automated tests. See [source and report](ml-projects/digits-classifier/).
 - **Wine Dataset Classifier:** compares Logistic Regression, Random Forest and SVC with stratified five-fold cross-validation, followed by one held-out test evaluation. Includes macro F1, a confusion matrix and automated tests. See [source and report](ml-projects/wine-classifier/).
 - **Iris Classifier:** a reproducible scikit-learn pipeline with stratified hold-out evaluation, a confusion matrix and per-class metrics. See [source and report](ml-projects/iris-classifier/).
 
