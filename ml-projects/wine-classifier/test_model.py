@@ -23,3 +23,6 @@ def test_cross_validation_and_holdout_metrics_are_valid():
     assert all(len(row) == 3 for row in result.confusion)
     assert sum(sum(row) for row in result.confusion) == result.test_samples
     assert "precision" in result.report
+    assert len(result.feature_importance) == 13
+    assert all(name and isinstance(score, float) for name, score in result.feature_importance)
+    assert result.feature_importance[0][1] >= result.feature_importance[-1][1]
