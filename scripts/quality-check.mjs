@@ -14,7 +14,7 @@ const require=(ok,message)=>{if(!ok)errors.push(message)};
 require(html.includes("<title>Muhammad Ali Abid | AI Student & Builder</title>"),"Portfolio title and social identity must match.");
 require(html.includes('og:title" content="Muhammad Ali Abid | AI Student & Builder"'),"Open Graph title must match the page title.");
 require(html.includes('id="work"')&&html.includes('id="about"')&&html.includes('id="contact"'),"Core portfolio sections are required.");
-require((html.match(/class="project-card/g)||[]).length===6,"Selected work should contain six project cards.");
+require((html.match(/class="project-card/g)||[]).length===7,"Selected work should contain six project cards.");
 require(!html.includes("ai.studio/apps/")&&!js.includes("ai.studio/apps/"),"Unpublished third-party BZU prototype must not be linked.");
 require(html.includes("not the original coursework submission"),"Coursework implementation provenance must be explicit.");
 require(html.includes("Static list · verified public repository links."),"GitHub workbench must use static repository links.");
@@ -22,6 +22,10 @@ require(!js.includes("api.github.com/users/ali-abid-ai/repos"),"Portfolio must n
 require((html.match(/class="contact-actions">([\s\S]*?)<\/div>/)?.[1].match(/class="btn/g)||[]).length===3,"Contact area should contain only three primary actions.");
 require(html.includes('id="themeToggle"')&&js.includes("function themeUpdate()"),"Theme toggle must remain functional.");
 require(html.includes("projectModal")&&html.includes('data-project="hub"'),"Project case studies must remain available.");
+require(html.includes('id="cognivara"')&&html.includes('href="#cognivara"')&&html.includes("ali-ai-portfolio/cognivara/"),"Dedicated Cognivara section and live link must be present.");
+require(html.includes('data-project="cognivara"')&&js.includes('cognivara:{title:"Cognivara AI'),"Cognivara project card and detailed case study must be available.");
+require(cv.includes("Cognivara AI")&&cv.includes("ali-ai-portfolio/cognivara/"),"CV must include the published Cognivara learning studio.");
+require(llms.includes("Cognivara AI")&&llms.includes("ali-ai-portfolio/cognivara/"),"llms.txt must include the Cognivara project and live URL.");
 require(html.includes('id="evalTp"')&&html.includes('id="evalF1"'),"Confusion-matrix model evaluation must remain available.");
 require(html.includes('id="searchStep"')&&html.includes('data-algorithm="bfs"'),"Graph search learning demo must remain available.");
 require(html.includes('id="featureSpaceHelp"')&&js.includes('featureStage.addEventListener("keydown"'),"Feature concept explorer must retain keyboard interaction.");
@@ -57,7 +61,7 @@ require(llms.includes("Muhammad Ali Abid")&&llms.includes("Bahauddin Zakariya Un
 require(llms.includes("Iris Classifier")&&llms.includes("ALI HUB")&&llms.includes("Bus Reservation System")&&llms.includes("Inventory Management System"),"llms.txt must include the published featured projects.");
 require(!/ai\.studio\/apps\//i.test(llms)&&!/current stage|third semester|3rd semester/i.test(llms),"llms.txt must not expose the unpublished prototype or stale semester status.");
 require(readme.includes("curated static repository links")&&!readme.includes("GitHub repository details are loaded only when the evidence panel approaches the viewport"),"README must accurately describe the static GitHub workbench.");
-require(sitemap.includes("<lastmod>2026-12-17</lastmod>"),"Sitemap last-modified dates must reflect this content update.");
+require(sitemap.includes("<lastmod>2026-12-26</lastmod>"),"Sitemap last-modified dates must reflect this content update.");
 require(readme.includes("https://ali-abid-ai.github.io/ali-ai-portfolio/cognivara/")&&sitemap.includes("<loc>https://ali-abid-ai.github.io/ali-ai-portfolio/cognivara/</loc>"),"Cognivara live URL must be documented in the README and sitemap.");
 require(cognivara.includes('id="dashPercent"')&&cognivara.includes('id="continueLearning"')&&cognivara.includes("dashRemaining"),"Cognivara must provide a live learning progress dashboard.");
 require(cognivara.includes('id="neural-training"')&&cognivara.includes('id="nnSurface"')&&cognivara.includes('id="nnLoss"'),"Cognivara must include the interactive multilayer neural-network training lab.");
@@ -74,4 +78,4 @@ require(appliedLabs.includes("function minimax")&&appliedLabs.includes("function
 require(cognivara.includes('src="applied-labs.js"'),"Cognivara must load its dedicated applied-labs interaction script.");
 
 if(errors.length){console.error("Portfolio quality checks FAILED:");errors.forEach(e=>console.error(" - "+e));process.exit(1)}
-console.log("Portfolio quality checks passed: six selected project cards, truthful provenance, two ML projects, navigation, static repository links, core interactions, responsive/accessibility hooks and CV.");
+console.log("Portfolio quality checks passed: seven selected project cards, truthful provenance, two ML projects, navigation, static repository links, core interactions, responsive/accessibility hooks and CV.");

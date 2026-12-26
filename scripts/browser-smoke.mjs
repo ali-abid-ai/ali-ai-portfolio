@@ -20,7 +20,17 @@ try{
  assert.ok(galleryImageDetails.every(x=>x.width>=280&&x.height>=620&&x.fit==="contain"&&Math.abs(x.renderedRatio-0.45)<0.03&&x.alt&&x.renderedWidth<=x.width+4),"ALI HUB screenshot clarity/crop/upscale check failed: "+JSON.stringify(galleryImageDetails));
  const galleryDesktopWidths=galleryImageDetails.map(x=>x.renderedWidth);
  assert.ok(galleryDesktopWidths.every(width=>width>=250),"ALI HUB gallery thumbnails are too narrow on desktop: "+JSON.stringify(galleryImageDetails));
- assert.equal(await page.locator(".project-card").count(),6);
+ assert.equal(await page.locator(".project-card").count(),7);
+ assert.equal(await page.locator(".project-card[data-type=personal]").count(),5);
+ assert.equal(await page.locator(".cognivara-feature-grid .cognivara-feature").count(),6);
+ await page.locator("#projectSearch").fill("cognivara");assert.equal(await page.locator(".project-card:not(.hidden)").count(),1);
+ await page.locator("#projectSearch").fill("");
+ await page.locator('[data-project="cognivara"]').click();assert.equal(await page.locator("#projectModal").isVisible(),true);
+ assert.match(await page.locator("#modalTitle").textContent(),/Cognivara AI/);
+ assert.match(await page.locator("#modalStory").textContent(),/twelve modules/i);
+ assert.match(await page.locator("#modalStory").textContent(),/not an official BZU service/i);
+ await page.keyboard.press("Escape");
+ assert.equal(await page.locator('#navLinks a[href="#cognivara"]').count(),1);
  assert.equal(await page.locator(".project-card[data-type=prototype]").count(),0);
  assert.equal(await page.locator("#githubRepos .github-repo").count(),3);
  assert.match(await page.locator("#githubStatus").textContent(),/Static list/);
