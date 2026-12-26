@@ -16,7 +16,7 @@ require(html.includes('og:title" content="Muhammad Ali Abid | AI Student & Build
 require(html.includes('id="work"')&&html.includes('id="about"')&&html.includes('id="contact"'),"Core portfolio sections are required.");
 require((html.match(/class="project-card/g)||[]).length===8,"Selected work should contain eight project cards.");
 const selectedCards=html.split('<article class="project-card').slice(1).map(card=>card.split("</article>")[0]);
-const selectedNumbers=selectedCards.map(card=>card.match(/project-meta"><span>[^<]+<\\/span><span>(\\d+)<\\/span>/)?.[1]);
+const selectedNumbers=selectedCards.map(card=>{const meta=(card.split('class="project-meta"')[1]||"").split("</div>")[0];return (meta.split("</span>")[1]||"").replace("<span>","");});
 require(selectedNumbers.join(",")==="01,02,03,04,05,06,07,08","Selected project numbers must run in visual order from 01 to 08.");
 require(!html.includes("ai.studio/apps/")&&!js.includes("ai.studio/apps/"),"Unpublished third-party BZU prototype must not be linked.");
 require(html.includes("not the original coursework submission"),"Coursework implementation provenance must be explicit.");
