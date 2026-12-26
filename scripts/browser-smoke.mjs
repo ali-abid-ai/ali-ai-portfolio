@@ -28,8 +28,8 @@ try{
  assert.ok(galleryImageDetails.every(x=>x.width>=280&&x.height>=620&&x.fit==="contain"&&Math.abs(x.renderedRatio-0.45)<0.03&&x.alt&&x.renderedWidth<=x.width+4),"ALI HUB screenshot clarity/crop/upscale check failed: "+JSON.stringify(galleryImageDetails));
  const galleryDesktopWidths=galleryImageDetails.map(x=>x.renderedWidth);
  assert.ok(galleryDesktopWidths.every(width=>width>=250),"ALI HUB gallery thumbnails are too narrow on desktop: "+JSON.stringify(galleryImageDetails));
- assert.equal(await page.locator(".project-card").count(),7);
- assert.equal(await page.locator(".project-card[data-type=personal]").count(),5);
+ assert.equal(await page.locator(".project-card").count(),8);
+ assert.equal(await page.locator(".project-card[data-type=personal]").count(),6);
  assert.equal(await page.locator(".cognivara-feature-grid .cognivara-feature").count(),6);
  await page.locator("#projectSearch").fill("cognivara");assert.equal(await page.locator(".project-card:not(.hidden)").count(),1);
  await page.locator("#projectSearch").fill("");
@@ -58,6 +58,7 @@ try{
  await page.locator("#projectSearch").fill("bus");await page.locator("#projectSearch").press("Escape");
  await page.locator('[data-project="iris"]').click();assert.equal(await page.locator("#projectModal").isVisible(),true);assert.match(await page.locator("#modalStory").textContent(),/92.1% accuracy/);await page.keyboard.press("Escape");
  await page.locator('[data-project="wine"]').click();assert.equal(await page.locator("#projectModal").isVisible(),true);assert.match(await page.locator("#modalStory").textContent(),/stratified five-fold cross-validation/i);await page.keyboard.press("Escape");
+ await page.locator('[data-project="digits"]').click();assert.equal(await page.locator("#projectModal").isVisible(),true);assert.match(await page.locator("#modalTitle").textContent(),/Handwritten Digits Classifier/);assert.match(await page.locator("#modalStory").textContent(),/98.1% accuracy/);await page.keyboard.press("Escape");
  await page.locator('[data-project="hub"]').click();assert.equal(await page.locator("#projectModal").isVisible(),true);
  assert.match(await page.locator("#modalStory").textContent(),/Scope & limitations/i);
  await page.keyboard.press("Escape");assert.equal(await page.locator("#projectModal").isHidden(),true);
