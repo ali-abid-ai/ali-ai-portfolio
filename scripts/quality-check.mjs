@@ -54,7 +54,7 @@ for(const asset of ["assets/alihub-dashboard.webp","assets/alihub-quick-access.w
 require(html.includes('href="ali-hub-demo/"')&&fs.existsSync("ali-hub-demo/index.html"),"No-login synthetic ALI HUB reviewer demo must be published.");
 require(html.includes("Curated list · public repository links.")&&!html.includes("Recent public repositories from my GitHub account, loaded directly from GitHub"),"GitHub repository panel must describe its curated static content truthfully.");
 require(html.includes("CSS-based, perspective feature-space illustration")&&!html.includes("WebGL-rendered 3D feature plot"),"Feature-space visualisation must describe the actual CSS implementation.");
-require(html.includes("05 / COURSE PROJECT")&&html.includes("06 / COURSE PROJECT")&&html.includes("04 / LEARNING REPOSITORY"),"Project visual numbering must follow card order.");
+require(html.includes("04 / IMAGE CLASSIFICATION")&&html.includes("05 / LEARNING REPOSITORY")&&html.includes("06 / COURSE PROJECT")&&html.includes("07 / COURSE PROJECT")&&html.includes("08 / FEATURED AI LEARNING BUILD"),"Project visual numbering must follow card order.");
 
 const allMarkup=html+"\n"+cv;
 const ids=[...allMarkup.matchAll(/\bid=["']([^"']+)["']/g)].map(match=>match[1]);
