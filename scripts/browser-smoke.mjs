@@ -14,6 +14,14 @@ try{
  assert.ok(imageChecks.every(x=>x.ok),"Broken or undecodable portfolio images: "+JSON.stringify(imageChecks.filter(x=>!x.ok)));
  const portfolioLightA11y=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
  assert.equal(portfolioLightA11y.violations.length,0,"Light-theme portfolio accessibility violations: "+JSON.stringify(portfolioLightA11y.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))));
+ const reviewerDemo=await context.newPage();
+ await reviewerDemo.goto("http://127.0.0.1:4173/ali-hub-demo/",{waitUntil:"networkidle"});
+ assert.match(await reviewerDemo.locator("body").textContent(),/Read-only reviewer demo/i);
+ assert.match(await reviewerDemo.locator("body").textContent(),/synthetic examples/i);
+ assert.equal(await reviewerDemo.locator("[data-demo-view]").count(),4);
+ await reviewerDemo.locator('[data-demo-view="learning"]').click();
+ assert.match(await reviewerDemo.locator("#demoPanel").textContent(),/Study resources, organised/);
+ await reviewerDemo.close();
  const hubGallery=page.locator(".hub-screenshot-gallery img");
  assert.equal(await hubGallery.count(),4,"Exactly four selected ALI HUB screens must render in the gallery.");
  const galleryImageDetails=await hubGallery.evaluateAll(imgs=>imgs.map(img=>{const r=img.getBoundingClientRect();return {src:img.getAttribute("src"),width:img.naturalWidth,height:img.naturalHeight,renderedWidth:r.width,fit:getComputedStyle(img).objectFit,renderedRatio:r.width/r.height,alt:!!img.alt}}));
