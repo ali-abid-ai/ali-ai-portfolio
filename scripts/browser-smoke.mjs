@@ -15,7 +15,7 @@ try{
  const portfolioLightA11y=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
  assert.equal(portfolioLightA11y.violations.length,0,"Light-theme portfolio accessibility violations: "+JSON.stringify(portfolioLightA11y.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))));
  const hubGallery=page.locator(".hub-screenshot-gallery img");
- assert.equal(await hubGallery.count(),6,"All six supplied ALI HUB screens must render in the gallery.");
+ assert.equal(await hubGallery.count(),4,"Exactly four selected ALI HUB screens must render in the gallery.");
  const galleryImageDetails=await hubGallery.evaluateAll(imgs=>imgs.map(img=>{const r=img.getBoundingClientRect();return {src:img.getAttribute("src"),width:img.naturalWidth,height:img.naturalHeight,renderedWidth:r.width,fit:getComputedStyle(img).objectFit,renderedRatio:r.width/r.height,alt:!!img.alt}}));
  assert.ok(galleryImageDetails.every(x=>x.width>=280&&x.height>=620&&x.fit==="contain"&&Math.abs(x.renderedRatio-0.45)<0.03&&x.alt&&x.renderedWidth<=x.width+4),"ALI HUB screenshot clarity/crop/upscale check failed: "+JSON.stringify(galleryImageDetails));
  const galleryDesktopWidths=galleryImageDetails.map(x=>x.renderedWidth);
@@ -33,7 +33,7 @@ try{
  assert.equal(await page.locator('#navLinks a[href="#cognivara"]').count(),2);
  assert.equal(await page.locator(".project-card[data-type=prototype]").count(),0);
  assert.equal(await page.locator("#githubRepos .github-repo").count(),3);
- assert.match(await page.locator("#githubStatus").textContent(),/Static list/);
+ assert.match(await page.locator("#githubStatus").textContent(),/Curated list/);
  assert.equal(githubRequests,0,"Static repository panel must not call GitHub's unauthenticated API.");
  assert.equal(await page.locator("#readiness").evaluate(e=>e.hidden),true);
  assert.equal(await page.locator("#learning").evaluate(e=>e.hidden),true);
