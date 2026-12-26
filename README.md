@@ -13,7 +13,8 @@ A responsive, evidence-led portfolio documenting my BS Artificial Intelligence l
 ### ALI HUB — Personal Digital Workspace
 A developing workspace for study resources, documents, assignments, quizzes, tasks, reminders and an AI assistant.
 
-- **Live product:** https://ali-hub-six.vercel.app/
+- **Read-only reviewer demo (no login; synthetic data):** https://ali-abid-ai.github.io/ali-ai-portfolio/ali-hub-demo/
+- **Authenticated live product:** https://ali-hub-six.vercel.app/
 - **Source:** https://github.com/ali-abid-ai/ali-hub
 
 ### Cognivara AI — Interactive Learning Studio
@@ -43,9 +44,9 @@ A browser-based AI learning experience with twelve course modules, quick knowled
 
 - A reviewer-first layout that puts selected projects, AI Lab, skills, background, CV and contact information up front.
 - Project filters and search, plus case-study dialogs explaining contribution, scope and limitations.
-- Browser-captured screenshots of the bus and inventory prototypes, and a six-screen ALI HUB gallery.
+- Browser-captured screenshots of the bus and inventory prototypes, and a four-screen ALI HUB gallery plus a no-login read-only reviewer demo built with synthetic sample data.
 - Interactive AI learning material: BFS/DFS graph exploration, a fundamentals quiz, a feature-space explorer and an illustrative model-evaluation workbench.
-- An ALI HUB architecture explorer and a curated workbench of **curated static repository links**; it does not depend on unauthenticated GitHub API calls.
+- An ALI HUB architecture explorer and a curated, static list of public GitHub repository links; it does not claim to fetch live repository updates.
 - Light/dark themes, four accent palettes, responsive navigation, keyboard support, visible focus states and reduced-motion handling.
 - A Portfolio Guide with curated fallback answers and optional Gemini-backed responses through a server-side Vercel endpoint. The public GitHub Pages site remains usable when that endpoint is unavailable.
 - A print-friendly CV, direct PDF download, contact card, custom 404 page, SEO metadata, structured profile data, sitemap, robots.txt and llms.txt.
