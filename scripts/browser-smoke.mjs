@@ -30,7 +30,7 @@ try{
  assert.match(await page.locator("#modalStory").textContent(),/twelve modules/i);
  assert.match(await page.locator("#modalStory").textContent(),/not an official BZU service/i);
  await page.keyboard.press("Escape");
- assert.equal(await page.locator('#navLinks a[href="#cognivara"]').count(),1);
+ assert.equal(await page.locator('#navLinks a[href="#cognivara"]').count(),2);
  assert.equal(await page.locator(".project-card[data-type=prototype]").count(),0);
  assert.equal(await page.locator("#githubRepos .github-repo").count(),3);
  assert.match(await page.locator("#githubStatus").textContent(),/Static list/);
