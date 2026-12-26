@@ -7,6 +7,7 @@ from sklearn.datasets import load_wine
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
+from sklearn.inspection import permutation_importance
 from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
@@ -29,6 +30,7 @@ class Evaluation:
     test_samples: int
     confusion: list[list[int]]
     report: str
+    feature_importance: list[tuple[str, float]]
 
 
 def build_models() -> dict[str, Pipeline]:
@@ -65,6 +67,8 @@ def train_and_evaluate() -> Evaluation:
     final_model = models[selected.name]
     final_model.fit(x_train, y_train)
     predictions = final_model.predict(x_test)
+    importance = permutation_importance(final_model, x_test, y_test, n_repeats=20, random_state=42, scoring="accuracy")
+    ranked_importance = sorted(zip(dataset.feature_names, importance.importances_mean), key=lambda item: item[1], reverse=True)
     return Evaluation(
         selected_model=selected.name,
         comparisons=comparisons,
@@ -73,6 +77,7 @@ def train_and_evaluate() -> Evaluation:
         test_samples=len(y_test),
         confusion=confusion_matrix(y_test, predictions).tolist(),
         report=classification_report(y_test, predictions, target_names=dataset.target_names, zero_division=0),
+        feature_importance=[(name, float(score)) for name, score in ranked_importance],
     )
 
 
@@ -91,3 +96,6 @@ if __name__ == "__main__":
         print(row)
     print("Classification report:")
     print(result.report)
+    print("Held-out permutation feature importance (mean accuracy decrease; 20 repeats):")
+    for feature, score in result.feature_importance[:5]:
+        print(f"- {feature}: {score:.3f}")
