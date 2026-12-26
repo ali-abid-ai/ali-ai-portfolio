@@ -53,7 +53,7 @@ try{
  await page.locator("#themeToggle").click();
  await page.locator("#accentToggle").click();await page.locator('.accent-choice[data-accent="violet"]').click();
  assert.equal(await page.locator("body").evaluate(e=>getComputedStyle(e).getPropertyValue("--cyan").trim()),"#6941a5");
- await page.locator("#projectSearch").fill("inventory");assert.equal(await page.locator(".project-card:not(.hidden)").count(),1);
+ await page.locator("#projectSearch").fill("handwritten digits");assert.equal(await page.locator(".project-card:not(.hidden)").count(),1);
  await page.locator("#projectSearch").fill("not-found");assert.equal(await page.locator("#emptyState").isVisible(),true);
  await page.locator("#projectSearch").fill("bus");await page.locator("#projectSearch").press("Escape");
  await page.locator('[data-project="iris"]').click();assert.equal(await page.locator("#projectModal").isVisible(),true);assert.match(await page.locator("#modalStory").textContent(),/92.1% accuracy/);await page.keyboard.press("Escape");
