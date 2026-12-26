@@ -924,3 +924,10 @@ body.dark .evaluation-inputs label,body.dark .evaluation-matrix td{background:va
 @media(max-width:900px){.cognivara-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cognivara-cta{align-items:flex-start;flex-direction:column}}
 @media(max-width:600px){.cognivara-feature-grid{grid-template-columns:1fr}.cognivara-feature{padding:19px}.cognivara-visual{min-height:205px}.cog-visual-core{width:108px;height:108px}.cog-visual-core strong{font-size:2.4rem}.cognivara-actions{width:100%}.cognivara-actions .btn{flex:1;text-align:center;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.cognivara-feature,.cognivara-visual *{animation:none!important;transition:none!important}}
+
+/* Handwritten-digits ML project visual */
+.visual-digits{background:radial-gradient(ellipse at 70% 20%,rgba(114,216,208,.18),transparent 55%),linear-gradient(145deg,#101b2a,#17283b)}
+.digits-art{width:min(78%,340px);margin:auto;padding:16px;border:1px solid rgba(145,180,210,.22);border-radius:14px;background:rgba(8,16,28,.55)}
+.digit-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.digit-grid span{display:grid;place-items:center;aspect-ratio:1;border:1px solid rgba(114,216,208,.24);border-radius:8px;background:rgba(114,216,208,.07);color:#c5f2ed;font:700 clamp(1rem,2vw,1.45rem) "Space Grotesk",sans-serif}
+.digits-caption{margin-top:12px;text-align:center;color:#91a9c4;font:600 .58rem monospace;letter-spacing:.1em}
