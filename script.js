@@ -303,7 +303,7 @@ let guideMode="profile",guideConversations=[],activeGuideId=null;
 const guideMessages=$("#guideMessages"),guideInput=$("#guideInput"),guideHistory=$("#guideHistory");
 guideAnswers.push(
 {mode:"projects",keys:["architecture","system map","how is ali hub built","technical design"],title:"Project architecture",answer:"The Engineering Evidence section includes component maps for ALI HUB, the BZU AI Assistant prototype, and the C++ practice workflow. ALI HUB's map reflects its React/Vite interface, Supabase authentication, PostgreSQL records with row-level security, private storage, server-side Edge Functions, and Gemini integration. The BZU source-grounding layer is marked as planned rather than complete."},
-{mode:"projects",keys:["github","repositories","source code","public repos"],title:"Public source code",answer:"The Live GitHub Workbench loads recent public repositories from my GitHub profile when the GitHub API is available. It keeps verified project links available as a fallback if the API is offline or rate-limited."},
+{mode:"projects",keys:["github","repositories","source code","public repos"],title:"Public source code",answer:"This section is a curated static list of public GitHub repositories. Links are maintained in the portfolio source and do not depend on a live GitHub API request."},
 {mode:"learning",keys:["self check","readiness","progress snapshot","confidence"],title:"Student self-check",answer:"The Student Self-Check is a private reflection tool. It lets you rate eight learning areas and suggests practical next steps based on the lowest ratings. Its average is self-reported and is not a validated hiring or career-readiness score."}
 );
 const GUIDE_STORAGE_KEY="portfolio-guide-v1";
@@ -348,7 +348,7 @@ function renderGithubRepos(repositories){const root=$("#githubRepos");if(!root)r
  const meta=document.createElement("div");meta.className="github-repo-meta";const language=document.createElement("span");language.textContent=repo.language||"Source code";const updated=document.createElement("span");updated.textContent=repo.updated_at?"Updated "+new Date(repo.updated_at).toLocaleDateString():"Verified project link";meta.append(language,updated);
  const link=document.createElement("a");link.href=repo.html_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open "+repo.name+" on GitHub ↗";card.append(top,title,description,meta,link);root.append(card);
 })}
-const githubStatus=$("#githubStatus");if(githubStatus)githubStatus.textContent="Static list · verified public repository links.";
+const githubStatus=$("#githubStatus");if(githubStatus)githubStatus.textContent="Curated list · public repository links.";
 const readinessAreas=[
 {id:"readinessProgramming",out:"readinessProgrammingValue",name:"Programming foundations",next:"Write a small C++ program, validate its inputs, and explain one edge case."},
 {id:"readinessDsa",out:"readinessDsaValue",name:"Data structures & algorithms",next:"Implement one structure or search algorithm and compare its time and space trade-offs."},
