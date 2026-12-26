@@ -872,7 +872,7 @@ body.dark .evaluation-inputs label,body.dark .evaluation-matrix td{background:va
 .project-access-note{margin:12px 0 0;padding:9px 11px;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:11px;line-height:1.5}
 
 /* ALI HUB gallery: preserve full screenshot ratio and show every supplied screen. */
-.hub-screenshot-gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0 6px;align-items:start}
+.hub-screenshot-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 6px;align-items:start}
 .hub-screenshot-gallery a{min-width:0;display:grid;align-content:start;gap:7px;text-decoration:none;color:var(--muted);font-size:.68rem;font-weight:750;line-height:1.4}
 .hub-screenshot-gallery img{display:block;width:100%;height:auto;aspect-ratio:9/20;object-fit:contain;object-position:center top;border:1px solid var(--line);border-radius:10px;background:var(--panel);filter:none;opacity:1;transition:transform .2s ease,border-color .2s ease}
 .hub-screenshot-gallery a:hover img{transform:translateY(-2px);border-color:var(--cyan)}
@@ -886,7 +886,7 @@ body.dark .evaluation-inputs label,body.dark .evaluation-matrix td{background:va
 #projectsGrid .project-card.featured{grid-template-columns:minmax(0,1fr)!important}
 #projectsGrid .project-card.featured>.project-visual{min-height:300px;width:100%}
 #projectsGrid .project-card.featured>.project-body{width:100%;min-width:0}
-#projectsGrid .hub-screenshot-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0 8px}
+#projectsGrid .hub-screenshot-gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:24px 0 8px}
 #projectsGrid .hub-screenshot-gallery a{font-size:.78rem;gap:9px}
 #projectsGrid .hub-screenshot-gallery img{width:auto;max-width:100%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center top;justify-self:center;image-rendering:auto;border-radius:13px;background:var(--panel);filter:none;opacity:1}
 @media(max-width:700px){#projectsGrid .hub-screenshot-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
