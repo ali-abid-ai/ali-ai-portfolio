@@ -15,6 +15,9 @@ require(html.includes("<title>Muhammad Ali Abid | AI Student & Builder</title>")
 require(html.includes('og:title" content="Muhammad Ali Abid | AI Student & Builder"'),"Open Graph title must match the page title.");
 require(html.includes('id="work"')&&html.includes('id="about"')&&html.includes('id="contact"'),"Core portfolio sections are required.");
 require((html.match(/class="project-card/g)||[]).length===8,"Selected work should contain eight project cards.");
+const selectedCards=[...html.matchAll(/<article class="project-card[\\s\\S]*?<\\/article>/g)].map(m=>m[0]);
+const selectedNumbers=selectedCards.map(card=>card.match(/project-meta">[\\s\\S]*?<span>(\\d+)<\\/span>/)?.[1]);
+require(selectedNumbers.join(",")==="01,02,03,04,05,06,07,08","Selected project numbers must run in visual order from 01 to 08.");
 require(!html.includes("ai.studio/apps/")&&!js.includes("ai.studio/apps/"),"Unpublished third-party BZU prototype must not be linked.");
 require(html.includes("not the original coursework submission"),"Coursework implementation provenance must be explicit.");
 require(html.includes("Curated list · public repository links."),"GitHub workbench must use curated static repository links.");
